@@ -779,6 +779,7 @@ const (
 	ErrReturnsErrorBlankTrackingNo                            = "returns.error_blank_tracking_no"                                  // Tracking Number field cannot be blank
 	ErrReturnsErrorFilenumber                                 = "returns.error_filenumber"                                         // Number of image files exceeds three. Please only upload max three image files
 	ErrReturnsErrorLogisticsStatusAudit                       = "returns.error_logistics_status_audit"                             // Failed to get return logistics status audit
+	ErrReturnsErrorOfferCurrencyMismatch                      = "returns.error_offer_currency_mismatch"                            // Currency must be empty or match the local currency of the region
 	ErrReturnsErrorOrderFulfilmentGroup                       = "returns.error_order_fulfilment_group"                             // Failed to get order fulfilment group
 	ErrReturnsErrorPostReturnLogisticsData                    = "returns.error_post_return_logistics_data"                         // Failed to get post return logistics data
 	ErrReturnsErrorReverseLogistics                           = "returns.error_reverse_logistics"                                  // The Return SN does not have reverse logistics status
