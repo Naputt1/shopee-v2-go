@@ -81,6 +81,22 @@ type DownloadInvoiceDocResponse struct {
 	BaseResponse             // Common response fields
 	InvoiceDoc   interface{} `json:"invoice_doc,omitempty"` //
 }
+type DownloadSellerInvoiceDocRequest struct {
+	Cycle    int64 `json:"cycle" url:"cycle"`         // [Required] <p>Invoice cycle of each month</p><p>sample data: 1 or 2</p><p>Details:</p><p>1: Monthly Invoice Issuance (ID Region)</p>
+	FileType int64 `json:"file_type" url:"file_type"` // [Required] <p>1 = pdf only</p><p>2 = itemized billing only</p><p>3 = both</p>
+	Month    int64 `json:"month" url:"month"`         // [Required] <p>Month of Invoice date</p><p>formatting: mm</p>
+	Year     int64 `json:"year" url:"year"`           // [Required] <p>Year of Invoice date</p><p>formatting: yyyy</p>
+}
+type DownloadSellerInvoiceDocResponse struct {
+	BaseResponse                                             // Common response fields
+	ResultList   *DownloadSellerInvoiceDocResponseDataResult `json:"result_list,omitempty"` //
+	Timestamp    string                                      `json:"timestamp,omitempty"`   // <p>timestamp of the response.</p>
+}
+type DownloadSellerInvoiceDocResponseDataResult struct {
+	CommercialInvoiceLink string   `json:"commercial_invoice_link"` // [Required] <p>Link to download the Commercial (Master) Invoice PDF</p>
+	TaxInvoiceLink        string   `json:"tax_invoice_link"`        // [Required] <p>Link to download the Tax Invoice PDF</p>
+	ItemizedBillingLinks  []string `json:"itemized_billing_links"`  // [Required] <p>Links to download Itemized Billing</p>
+}
 type DriverInfo struct {
 	DriverName   string `json:"driver_name"`    // [Required] <p>Driver Name</p>
 	DriverPhone  string `json:"driver_phone"`   // [Required] <p>Driver phone number</p>

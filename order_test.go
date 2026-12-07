@@ -83,6 +83,31 @@ func Test_Order_DownloadInvoiceDoc(t *testing.T) {
 
 	t.Logf("Order.DownloadInvoiceDoc response: %#v", res)
 }
+func Test_Order_DownloadSellerInvoiceDoc(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.order.download_seller_invoice_doc_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping DownloadSellerInvoiceDoc due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping DownloadSellerInvoiceDoc due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/order/download_seller_invoice_doc", app.APIURL), responder)
+
+	var req DownloadSellerInvoiceDocRequest
+	ctx := context.Background()
+	res, err := client.Order.DownloadSellerInvoiceDoc(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Order.DownloadSellerInvoiceDoc returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Order.DownloadSellerInvoiceDoc response: %#v", res)
+}
 func Test_Order_GenerateFbsInvoices(t *testing.T) {
 	setup()
 	defer teardown()

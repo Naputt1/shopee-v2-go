@@ -19,6 +19,10 @@ type OrderService interface {
 	// Path: /api/v2/order/download_invoice_doc
 	// https://open.shopee.com/documents/v2/v2.order.download_invoice_doc?module=94&type=1
 	DownloadInvoiceDoc(ctx context.Context, sid uint64, mid uint64, tok string, opt DownloadInvoiceDocRequest) (*DownloadInvoiceDocResponse, error)
+	// DownloadSellerInvoiceDoc {"content":"<p>This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated.</p>","raw_content":[{"name":"paragraph","children":[{"data":"This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated."}]}]}
+	// Path: /api/v2/order/download_seller_invoice_doc
+	// https://open.shopee.com/documents/v2/v2.order.download_seller_invoice_doc?module=94&type=1
+	DownloadSellerInvoiceDoc(ctx context.Context, sid uint64, mid uint64, tok string, opt DownloadSellerInvoiceDocRequest) (*DownloadSellerInvoiceDocResponse, error)
 	// GenerateFbsInvoices {"content":"<p>This API creates a task to download a specific tax document (e.g., sales invoice, remessa invoice) for the seller's account, available only after the document is issued by the system as part of the Fulfilled by Shopee (FBS) process.<br>The workflow is as follows: (1) v2.order.generate_fbs_invoices; (2) v2.order.get_fbs_invoices_result; (3) v2.order.download_fbs_invoices.<br>Please note: The download link for the document will expire 30 minutes after being generated.</p>","raw_content":[{"name":"paragraph","children":[{"data":"This API creates a task to download a specific tax document (e.g., sales invoice, remessa invoice) for the seller's account, available only after the document is issued by the system as part of the Fulfilled by Shopee (FBS) process."},{"name":"softBreak"},{"data":"The workflow is as follows: (1) v2.order.generate_fbs_invoices; (2) v2.order.get_fbs_invoices_result; (3) v2.order.download_fbs_invoices."},{"name":"softBreak"},{"data":"Please note: The download link for the document will expire 30 minutes after being generated."}]}]}
 	// Path: /api/v2/order/generate_fbs_invoices
 	// https://open.shopee.com/documents/v2/v2.order.generate_fbs_invoices?module=94&type=1
@@ -130,6 +134,16 @@ func (s *OrderServiceOp[T]) DownloadFbsInvoices(ctx context.Context, sid uint64,
 func (s *OrderServiceOp[T]) DownloadInvoiceDoc(ctx context.Context, sid uint64, mid uint64, tok string, opt DownloadInvoiceDocRequest) (*DownloadInvoiceDocResponse, error) {
 	path := "/order/download_invoice_doc"
 	resp := new(DownloadInvoiceDocResponse)
+	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
+	return resp, err
+}
+
+// DownloadSellerInvoiceDoc {"content":"<p>This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated.</p>","raw_content":[{"name":"paragraph","children":[{"data":"This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated."}]}]}
+// Path: /api/v2/order/download_seller_invoice_doc
+// https://open.shopee.com/documents/v2/v2.order.download_seller_invoice_doc?module=94&type=1
+func (s *OrderServiceOp[T]) DownloadSellerInvoiceDoc(ctx context.Context, sid uint64, mid uint64, tok string, opt DownloadSellerInvoiceDocRequest) (*DownloadSellerInvoiceDocResponse, error) {
+	path := "/order/download_seller_invoice_doc"
+	resp := new(DownloadSellerInvoiceDocResponse)
 	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
 	return resp, err
 }

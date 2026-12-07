@@ -303,6 +303,7 @@ const (
 	ErrErrorDescLenNoPass                                     = "error_desc_len_no_pass"                                           // {{.error_info}}
 	ErrErrorDescLengthMinLimit                                = "error_desc_length_min_limit"                                      // Description length is less than the min limit.
 	ErrErrorDisabled                                          = "error_disabled"                                                   // Core server error.
+	ErrErrorDownloadInvoiceFailed                             = "error_download_invoice_failed"                                    // download invoice failed
 	ErrErrorDtsRangeNotAllowed                                = "error_dts_range_not_allowed"                                      // {{.error_info}}
 	ErrErrorDuplicateModelid                                  = "error_duplicate_modelid"                                          // The model_id is duplicate, model_id:{{.model_id}}
 	ErrErrorDuplicatedBrand                                   = "error_duplicated_brand"                                           // Brand already exists
@@ -359,9 +360,11 @@ const (
 	ErrErrorInvalidPartSize                                   = "error_invalid_part_size"                                          // Invalid part_size.
 	ErrErrorInvalidPrice                                      = "error_invalid_price"                                              // Invalid price, please use the correct format
 	ErrErrorInvalidPriceForLogistic                           = "error_invalid_price_for_logistic"                                 // Shipping channel cannot be enabled as product price exceeds limit.
+	ErrErrorInvalidShopid                                     = "error_invalid_shopid"                                             // invalid shop_id
 	ErrErrorInvalidStatus                                     = "error_invalid_status"                                             // Invalid entity status.
 	ErrErrorInvalidUploadId                                   = "error_invalid_upload_id"                                          // Invalid upload_id.
 	ErrErrorInvitation                                        = "error_invitation"                                                 // Core server error.
+	ErrErrorInvoiceUnavailable                                = "error_invoice_unavailable"                                        // invoice unavailable
 	ErrErrorItemInPromotion                                   = "error_item_in_promotion"                                          // item is in promotion can not set category
 	ErrErrorItemInstallmentSetting                            = "error_item_installment_setting"                                   // The credit card installment tenures is wrong.
 	ErrErrorItemModelNotMatch                                 = "error_item_model_not_match"                                       // Input item_id and model_id are not match.
@@ -556,6 +559,7 @@ const (
 	ErrInvalidCode                                            = "invalid_code"                                                     // The code is expired or used or invalid, please check the code.
 	ErrInvalidMainAcountId                                    = "invalid_main_acount_id"                                           // The code or main_accoount_id is wrong, please check the code or the main_account_id.
 	ErrInvalidParam                                           = "invalid_param"                                                    // Parameters in the request are invalid, {msg}
+	ErrInvalidParameter                                       = "invalid_parameter"                                                // cycle period is required and must be valid
 	ErrInvalidRequest                                         = "invalid_request"                                                  // Parse the request failed
 	ErrInvalidShopId                                          = "invalid_shop_id"                                                  // The code or shop_id is wrong, please check the code or the shop_id.
 	ErrItemPriceTooLow                                        = "item_price_too_low"                                               // The credit card installment item's price should be grater than or equal to 1000.
