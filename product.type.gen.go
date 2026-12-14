@@ -24,7 +24,7 @@ type AddItemRequest struct {
 	ItemSku              *string            `json:"item_sku,omitempty"`               // [Optional] SKU tag of item
 	ItemStatus           *ItemStatus        `json:"item_status,omitempty"`            // [Optional] Item status, could be UNLIST or NORMAL
 	LogisticInfo         []Logistic         `json:"logistic_info"`                    // [Required] Logistic channel setting
-	MedicineId           *int64             `json:"medicine_id,omitempty"`            // [Optional] <p>[Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>
+	MedicineId           *int64             `json:"medicine_id,omitempty"`            // [Optional] <p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>
 	OriginalPrice        float64            `json:"original_price"`                   // [Required] Item price
 	PreOrder             *ItemPreOrder      `json:"pre_order,omitempty"`              // [Optional] Pre order setting
 	PromotionImages      *Image             `json:"promotion_images,omitempty"`       // [Optional] <p>Promotion Image<br />Currently only allow one promoton image<br />You could set promotion image only if the product images' ratio is 3:4<br /></p>
@@ -615,7 +615,7 @@ type GetItemBaseInfoResponseDataItem struct {
 	ItemDangerous         int64                  `json:"item_dangerous"`           // [Required] This field is only applicable for local sellers in Indonesia and Malaysia. Use this field to identify whether a product is a dangerous product. 0 for non-dangerous product and 1 for dangerous product. For more information, please visit the market's respective Seller Education Hub.
 	GtinCode              string                 `json:"gtin_code"`                // [Required] <p>gtin code for br region, will return this code only item has default model</p><p><br /></p><p>Note: gtin_code = "00" means that this item is&nbsp;“Item without GTIN”<br /></p>
 	SizeChartId           int64                  `json:"size_chart_id"`            // [Required] <p>id of new size chart.<br /></p>
-	MedicineId            int64                  `json:"medicine_id"`              // [Required] <p>[Only for ID local sellers] as a unique identifier for each standardized medicine.</p>
+	MedicineId            int64                  `json:"medicine_id"`              // [Required] <p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine.</p>
 	PromotionImage        *ItemImage             `json:"promotion_image"`          // [Required]
 	CompatibilityInfo     *CompatibilityInfo     `json:"compatibility_info"`       // [Required]
 	ScheduledPublishTime  int64                  `json:"scheduled_publish_time"`   // [Required] <p>Scheduled publish time of this item.</p>
@@ -1481,7 +1481,7 @@ type RequestTaxInfo struct {
 	Cest              *string        `json:"cest,omitempty"`                // [Optional] <p>Tax Replacement Specifying Code (CEST), to separate within the same NCM products that do or do not have ICMS tax substitution. (BR region)<br /><br />CEST must have 7 digits, OR, if your item doesn't have a CEST enter the value "00".<br /></p>
 	MeasureUnit       *string        `json:"measure_unit,omitempty"`        // [Optional] <p>(BR region)<br /><br /></p><p>The value must be provided in uppercase and must match one of the supported units below:<br /><br /></p><p>AMPOLA, BALDE, BANDEJ, BARRA, BISNAG, BLOCO, BOBINA, BOMB, CAPS, CART, CENTO, CJ, CM, CM2, CX, CX2, CX3, CX5, CX10, CX15, CX20, CX25, CX50, CX100, DISP, DUZIA, EMBAL, FARDO, FOLHA, FRASCO, GALAO, GF, GRAMAS, JOGO, KG, KIT, LATA, LITRO, M, M2, M3, MILHEI, ML, MWH, PACOTE, PALETE, PARES, PC, POTE, K, RESMA, ROLO, SACO, SACOLA, TAMBOR, TANQUE, TON, TUBO, UN, VASIL, VIDRO.</p>
 	InvoiceOption     *InvoiceOption `json:"invoice_option,omitempty"`      // [Optional] Value shuold be one of NO_INVOICES VAT_MARGIN_SCHEME_INVOICES VAT_INVOICES NON_VAT_INVOICES and if value is NON_VAT_INVOICE vat_rate should be null (PL region)
-	VatRate           *string        `json:"vat_rate,omitempty"`            // [Optional] Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)
+	VatRate           *string        `json:"vat_rate,omitempty"`            // [Optional] <p>Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)</p><p><strong>AR local shops:</strong> To change the VAT rate, submit an allowed rate for the shop as a percentage string, for example <code>21%</code> or <code>10.5%</code>. Omit this field to leave the current AR VAT rate unchanged.</p><p>AR request fragment: <code>{&quot;tax_info&quot;:{&quot;vat_rate&quot;:&quot;21%&quot;}}</code></p>
 	HsCode            *string        `json:"hs_code,omitempty"`             // [Optional] HS Code. (Only for IN region)
 	TaxCode           *string        `json:"tax_code,omitempty"`            // [Optional] Tax Code. (Only for IN region)
 	TaxType           *TaxType       `json:"tax_type,omitempty"`            // [Optional] <p>tax_type only for TW whitelist shop. Shopee will referred Tax type when substitute sellers for issuing e-receipts to buyers. All variations share the same tax type. The meaning of value:&nbsp;</p><p>0: no tax type</p><p>1: tax-able</p><p>2: tax-free</p>
@@ -1851,7 +1851,7 @@ type UpdateItemRequest struct {
 	ItemName             *string                   `json:"item_name,omitempty"`              // [Optional] Item name.
 	ItemSku              *string                   `json:"item_sku,omitempty"`               // [Optional] SKU tag for item.
 	ItemStatus           *ItemStatus               `json:"item_status,omitempty"`            // [Optional] Item status, could be UNLIST or NORMAL.
-	MedicineId           *int64                    `json:"medicine_id,omitempty"`            // [Optional] <p>[Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>
+	MedicineId           *int64                    `json:"medicine_id,omitempty"`            // [Optional] <p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>
 	PreOrder             *ItemPreOrder             `json:"pre_order,omitempty"`              // [Optional] Pre Order setting.
 	PromotionImages      *Image                    `json:"promotion_images,omitempty"`       // [Optional] <p>Promotion Image<br />Currently only allow one promoton image<br />You could set promotion image only if the product images' ratio is 3:4<br /></p>
 	PurchaseLimitInfo    *PurchaseLimitInfo        `json:"purchase_limit_info,omitempty"`    // [Optional] <p>purchase limit info</p>

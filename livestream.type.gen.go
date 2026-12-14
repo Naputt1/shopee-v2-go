@@ -7,13 +7,6 @@ type AddItemListRequest struct {
 type AddItemListResponse struct {
 	BaseResponse // Common response fields
 }
-type AffiliateInfo struct {
-	CommissionRate    float64 `json:"commission_rate"`     // [Required] <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
-	IsCampaign        bool    `json:"is_campaign"`         // [Required] <p>Whether participate in a campaign project (generally, the commission will be higher)</p>
-	CampaignMcnName   string  `json:"campaign_mcn_name"`   // [Required] <p>MCN agency that initiated this campaign</p>
-	CampaignStartTime int64   `json:"campaign_start_time"` // [Required] <p>Campaign start time, it's unix timestamp in seconds.</p>
-	CampaignEndTime   int64   `json:"campaign_end_time"`   // [Required] <p>Campaign end time, it's unix timestamp in seconds.</p>
-}
 type ApplyItemSetRequest struct {
 	ItemSetIds []int64 `json:"item_set_ids"` // [Required] <p>List of item set id to apply.</p>
 	SessionId  int64   `json:"session_id"`   // [Required] <p>The identifier of livestream session.</p>
@@ -90,13 +83,13 @@ type GetItemListResponseData struct {
 	List       []GetItemListResponseDataList `json:"list"`        // [Required]
 }
 type GetItemListResponseDataList struct {
-	ItemNo        int64          `json:"item_no"`        // [Required] <p>The order of this item in the shopping bag of current session, start from 1.</p>
-	ItemId        int64          `json:"item_id"`        // [Required] <p>Shopee's unique identifier for an item.</p>
-	ShopId        int64          `json:"shop_id"`        // [Required] <p>The shop id of this item.</p>
-	Name          string         `json:"name"`           // [Required] <p>Name of the item in local language.<br /></p>
-	ImageUrl      string         `json:"image_url"`      // [Required] <p>The image url of this item.</p>
-	PriceInfo     *ListPriceInfo `json:"price_info"`     // [Required]
-	AffiliateInfo *AffiliateInfo `json:"affiliate_info"` // [Required]
+	ItemNo    int64          `json:"item_no"`   // [Required] <p>The order of this item in the shopping bag of current session, start from 1. Only return item_no when showing item is in the shopping bag of current session.</p>
+	ItemId    int64          `json:"item_id"`   // [Required] <p>Shopee's unique identifier for an item.</p>
+	ShopId    int64          `json:"shop_id"`   // [Required] <p>The shop id of this item.</p>
+	Name      string         `json:"name"`      // [Required] <p>Name of the item in local language.<br /></p>
+	ImageUrl  string         `json:"image_url"` // [Required] <p>The image url of this item.</p>
+	Price     *ListPrice     `json:"price"`     // [Required]
+	Affiliate *ListAffiliate `json:"affiliate"` // [Required]
 }
 type GetItemSetItemListRequest struct {
 	ItemSetId int64 `json:"item_set_id" url:"item_set_id"` // [Required] <p>The identifier of the item set.</p>
@@ -113,12 +106,12 @@ type GetItemSetItemListResponseData struct {
 	List       []GetItemSetItemListResponseDataList `json:"list"`        // [Required]
 }
 type GetItemSetItemListResponseDataList struct {
-	ItemId        int64          `json:"item_id"`        // [Required] <p>Shopee's unique identifier for an item.</p>
-	ShopId        int64          `json:"shop_id"`        // [Required] <p>The shop id of this item.</p>
-	Name          string         `json:"name"`           // [Required] <p>Name of the item in local language.<br /></p>
-	ImageUrl      string         `json:"image_url"`      // [Required] <p>The image url of this item.</p>
-	PriceInfo     *ListPriceInfo `json:"price_info"`     // [Required]
-	AffiliateInfo *AffiliateInfo `json:"affiliate_info"` // [Required]
+	ItemId    int64          `json:"item_id"`   // [Required] <p>Shopee's unique identifier for an item.</p>
+	ShopId    int64          `json:"shop_id"`   // [Required] <p>The shop id of this item.</p>
+	Name      string         `json:"name"`      // [Required] <p>Name of the item in local language.<br /></p>
+	ImageUrl  string         `json:"image_url"` // [Required] <p>The image url of this item.</p>
+	Price     *ListPrice     `json:"price"`     // [Required]
+	Affiliate *ListAffiliate `json:"affiliate"` // [Required]
 }
 type GetItemSetListRequest struct {
 	Keyword  *string `json:"keyword,omitempty" url:"keyword,omitempty"` // [Optional] <p>Search the item set with it's name matching the keyword.</p>
@@ -181,9 +174,18 @@ type GetRecentItemListResponse struct {
 	Response     GetRecentItemListResponseData `json:"response"` // Response data
 }
 type GetRecentItemListResponseData struct {
-	More       bool                                 `json:"more"`        // [Required] <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>
-	NextOffset int64                                `json:"next_offset"` // [Required] <p>If more is true, this value need set to next request offset.</p>
-	List       []GetItemSetItemListResponseDataList `json:"list"`        // [Required]
+	More       bool                                `json:"more"`        // [Required] <p>This is to indicate whether the list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>
+	NextOffset int64                               `json:"next_offset"` // [Required] <p>If more is true, this value need set to next request offset.</p>
+	List       []GetRecentItemListResponseDataList `json:"list"`        // [Required]
+}
+type GetRecentItemListResponseDataList struct {
+	ItemId    int64          `json:"item_id"`   // [Required] <p>Shopee's unique identifier for an item.</p>
+	ShopId    int64          `json:"shop_id"`   // [Required] <p>The shop id of this item.</p>
+	Name      string         `json:"name"`      // [Required] <p>Name of the item in local language.<br /></p>
+	ImageUrl  string         `json:"image_url"` // [Required] <p>The image url of this item.</p>
+	ItemNo    uint64         `json:"item_no"`   // [Required] <p>The item's sequence number in the livestream shopping bag, starting from 1.</p>
+	Price     *ListPrice     `json:"price"`     // [Required]
+	Affiliate *ListAffiliate `json:"affiliate"` // [Required]
 }
 type GetSessionDetailRequest struct {
 	SessionId int64 `json:"session_id" url:"session_id"` // [Required] <p>The identifier of livestream session.</p>
@@ -193,18 +195,18 @@ type GetSessionDetailResponse struct {
 	Response     GetSessionDetailResponseData `json:"response"` // Response data
 }
 type GetSessionDetailResponseData struct {
-	SessionId     int64      `json:"session_id"`      // [Required] <p>The identifier of livestream session.</p>
-	Title         string     `json:"title"`           // [Required] <p>The title of the livestream session.</p>
-	Description   string     `json:"description"`     // [Required] <p>The description of the livestream session.</p>
-	CoverImageUrl string     `json:"cover_image_url"` // [Required] <p>The cover image URL of the livestream session.</p>
-	Status        int64      `json:"status"`          // [Required] <p>The status of the livestream session, the enumeration values are as follows:</p><p>0 - Initial</p><p>1 - Ongoing</p><p>2 - Ended</p>
-	ShareUrl      string     `json:"share_url"`       // [Required] <p>The share link of the livestream session.</p>
-	IsTest        bool       `json:"is_test"`         // [Required] <p>Indicate whether this livestream session if for testing purpose only.</p>
-	CreateTime    int64      `json:"create_time"`     // [Required] <p>The creation time of the livestream session. It's unix timestamp in seconds.</p>
-	UpdateTime    int64      `json:"update_time"`     // [Required] <p>The update time of the livestream session. It's unix timestamp in seconds.</p>
-	StartTime     int64      `json:"start_time"`      // [Required] <p>The start time of the livestream session, 0 if session is not started yet.&nbsp;It's unix timestamp in seconds.</p>
-	EndTime       int64      `json:"end_time"`        // [Required] <p>The end time of livestream session, 0 if session is not ended yet.&nbsp;It's unix timestamp in seconds.</p>
-	StreamUrlList *StreamUrl `json:"stream_url_list"` // [Required]
+	SessionId     int64       `json:"session_id"`      // [Required] <p>The identifier of livestream session.</p>
+	Title         string      `json:"title"`           // [Required] <p>The title of the livestream session.</p>
+	Description   string      `json:"description"`     // [Required] <p>The description of the livestream session.</p>
+	CoverImageUrl string      `json:"cover_image_url"` // [Required] <p>The cover image URL of the livestream session.</p>
+	Status        int64       `json:"status"`          // [Required] <p>The status of the livestream session, the enumeration values are as follows:</p><p>0 - Initial</p><p>1 - Ongoing</p><p>2 - Ended</p>
+	ShareUrl      string      `json:"share_url"`       // [Required] <p>The share link of the livestream session.</p>
+	IsTest        bool        `json:"is_test"`         // [Required] <p>Indicate whether this livestream session if for testing purpose only.</p>
+	CreateTime    int64       `json:"create_time"`     // [Required] <p>The creation time of the livestream session. It's unix timestamp in seconds.</p>
+	UpdateTime    int64       `json:"update_time"`     // [Required] <p>The update time of the livestream session. It's unix timestamp in seconds.</p>
+	StartTime     int64       `json:"start_time"`      // [Required] <p>The start time of the livestream session, 0 if session is not started yet.&nbsp;It's unix timestamp in seconds.</p>
+	EndTime       int64       `json:"end_time"`        // [Required] <p>The end time of livestream session, 0 if session is not ended yet.&nbsp;It's unix timestamp in seconds.</p>
+	StreamUrlList []StreamUrl `json:"stream_url_list"` // [Required]
 }
 type GetSessionItemMetricRequest struct {
 	Offset    int64 `json:"offset" url:"offset"`         // [Required] <p>Specifies the starting entry of data to return in the current call. Default is 0, if data is more than one page, the offset can be some entry to start next call.</p>
@@ -255,29 +257,28 @@ type GetShowItemResponse struct {
 }
 type GetShowItemResponseData struct {
 	HasShowItem bool                         `json:"has_show_item"` // [Required] <p>Whether has the showing item.</p>
-	Item        *GetShowItemResponseDataItem `json:"item"`          // [Required]
+	Item        *GetItemListResponseDataList `json:"item"`          // [Required]
 }
-type GetShowItemResponseDataItem struct {
-	ItemNo    int64          `json:"item_no"`    // [Required] <p>The order of this item in the shopping bag of current session, start from 1. Only return item_no when showing item is in the shopping bag of current session.</p>
-	ItemId    int64          `json:"item_id"`    // [Required] <p>Shopee's unique identifier for an item.</p>
-	ShopId    int64          `json:"shop_id"`    // [Required] <p>The shop id of this item.</p>
-	Name      string         `json:"name"`       // [Required] <p>Name of the item in local language.<br /></p>
-	ImageUrl  string         `json:"image_url"`  // [Required] <p>The image url of this item.</p>
-	PriceInfo *ListPriceInfo `json:"price_info"` // [Required]
+type ListAffiliate struct {
+	CommissionRate    float64 `json:"commission_rate"`     // [Required] <p>The commission rate that the streamer can get, for example, 0.1 means 10%.</p>
+	IsCampaign        bool    `json:"is_campaign"`         // [Required] <p>Whether participate in a campaign project (generally, the commission will be higher)</p>
+	CampaignMcnName   string  `json:"campaign_mcn_name"`   // [Required] <p>MCN agency that initiated this campaign</p>
+	CampaignStartTime int64   `json:"campaign_start_time"` // [Required] <p>Campaign start time, it's unix timestamp in seconds.</p>
+	CampaignEndTime   int64   `json:"campaign_end_time"`   // [Required] <p>Campaign end time, it's unix timestamp in seconds.</p>
 }
 type ListItem struct {
-	ItemId    int64          `json:"item_id"`    // [Required] <p>Shopee's unique identifier for an item.<br /></p>
-	ShopId    int64          `json:"shop_id"`    // [Required] <p>The shop id of the item.</p>
-	Name      string         `json:"name"`       // [Required] <p>Name of the item in local language.<br /></p>
-	ImageUrl  string         `json:"image_url"`  // [Required] <p>The image url of the item.</p>
-	PriceInfo *ListPriceInfo `json:"price_info"` // [Required]
+	ItemId   int64      `json:"item_id"`   // [Required] <p>Shopee's unique identifier for an item.<br /></p>
+	ShopId   int64      `json:"shop_id"`   // [Required] <p>The shop id of the item.</p>
+	Name     string     `json:"name"`      // [Required] <p>Name of the item in local language.<br /></p>
+	ImageUrl string     `json:"image_url"` // [Required] <p>The image url of the item.</p>
+	Price    *ListPrice `json:"price"`     // [Required]
 }
 type ListMetric struct {
 	ItemClicks int64 `json:"item_clicks"` // [Required] <p>Number of product clicks.</p>
 	Atc        int64 `json:"atc"`         // [Required] <p>Number of "Add To Cart" button clicked for all products in the orange bag during livestream.<br /></p>
 	SoldItems  int64 `json:"sold_items"`  // [Required] <p>Number of product sold.</p>
 }
-type ListPriceInfo struct {
+type ListPrice struct {
 	Currency      string  `json:"currency"`       // [Required] <p>The three-digit code representing the currency unit used for the item.</p>
 	CurrentPrice  float64 `json:"current_price"`  // [Required] <p>The current price of the item in the listing currency. If product under an ongoing promotion, current_price will be the promotion price.</p>
 	OriginalPrice float64 `json:"original_price"` // [Required] <p>The original price of the item in the listing currency.</p>

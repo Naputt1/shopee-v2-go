@@ -1,0 +1,111 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a872660-498442-1323505588",
+  "response": {
+    "basic_info": {
+      "inbound_request_id": "FBSINID2026110600001",
+      "is_cancelling": false,
+      "warehouse_id": "IDG",
+      "shipping_method": "PICKUP",
+      "creation_source": "SELLER",
+      "request_inbound_time": 1796493840,
+      "approved_inbound_time": 1796493840,
+      "request_pickup_time": 1795971600,
+      "approved_pickup_time": 1795971600,
+      "created_time": 1793938358,
+      "updated_time": 1793938669,
+      "is_cross_dock": false,
+      "destination_warehouse_id_list": [],
+      "inbound_request_status": "APPROVED",
+      "seller_remark": "",
+      "cancel_or_reject_reason": "",
+      "shopee_remark": ""
+    },
+    "qty_summary": {
+      "request_total_qty": 30,
+      "approved_total_qty": 30,
+      "inbound_total_qty": 0
+    },
+    "inbound_order_list": [
+      {
+        "inbound_id": "INIDG0002611060001",
+        "warehouse_id": "IDG",
+        "expected_delivery_time": 1796493840,
+        "inbound_order_status": "SCHEDULED"
+      }
+    ],
+    "sku_list": [
+      {
+        "warehouse_sku_id": "2444877518_1017043170",
+        "shop_sku_list": [
+          {
+            "shop_sku_id": "2444877519_1017043171",
+            "shop_item_id": 2444877519,
+            "shop_model_id": 1017043171
+          }
+        ],
+        "request_qty": 30,
+        "approved_qty": 30,
+        "shipped_qty": 30,
+        "inbound_qty": 0,
+        "is_removed": false,
+        "shopee_remark": ""
+      }
+    ],
+    "warehouse_qty": {
+      "received_total_qty": 0,
+      "putaway_total_qty": 0,
+      "sku_breakdown": [
+        {
+          "warehouse_sku_id": "2444877518_1017043170",
+          "received_qty": 0,
+          "putaway_qty": 0,
+          "shortage_qty": 0,
+          "damaged_qty": 0,
+          "surplus_qty": 0,
+          "wrong_sku_qty": 0
+        }
+      ]
+    },
+    "shopee_remark_list": [
+      {
+        "shopee_remark": "",
+        "updated_time": 1793938358,
+        "inbound_request_status": "PENDING_APPROVAL"
+      },
+      {
+        "shopee_remark": "",
+        "updated_time": 1793938603,
+        "inbound_request_status": "APPROVED"
+      },
+      {
+        "shopee_remark": "",
+        "updated_time": 1793938442,
+        "inbound_request_status": "PENDING_SHIPMENT_INFO"
+      }
+    ],
+    "inbound_request_status_history": [
+      {
+        "updated_time": 1793938358,
+        "inbound_request_status": "PENDING_APPROVAL"
+      },
+      {
+        "updated_time": 1793938442,
+        "inbound_request_status": "PENDING_SHIPMENT_INFO"
+      },
+      {
+        "updated_time": 1793938520,
+        "inbound_request_status": "PENDING_APPROVAL"
+      },
+      {
+        "updated_time": 1793938603,
+        "inbound_request_status": "APPROVED"
+      }
+    ],
+    "operation_info": {
+      "can_cancel": false
+    }
+  }
+}

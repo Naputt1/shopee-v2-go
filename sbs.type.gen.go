@@ -47,10 +47,10 @@ type GetCurrentInventoryResponseData struct {
 	ItemList []GetCurrentInventoryResponseDataItem `json:"item_list"` // [Required] <p>Data list of item sku</p>
 }
 type GetCurrentInventoryResponseDataItem struct {
-	WarehouseItemId string `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br /><br />one warehouse item id can match with multiple shop_item_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</p>
-	ItemName        string `json:"item_name"`         // [Required] <p>item name</p>
-	ItemImage       string `json:"item_image"`        // [Required] <p>item image</p>
-	SkuList         []Sku  `json:"sku_list"`          // [Required] <p>Data list of mtsku</p>
+	WarehouseItemId string    `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br /><br />one warehouse item id can match with multiple shop_item_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</p>
+	ItemName        string    `json:"item_name"`         // [Required] <p>item name</p>
+	ItemImage       string    `json:"item_image"`        // [Required] <p>item image</p>
+	SkuList         []ItemSku `json:"sku_list"`          // [Required] <p>Data list of mtsku</p>
 }
 type GetExpiryReportRequest struct {
 	CategoryIdL1 *int64  `json:"category_id_l1,omitempty"` // [Optional] <p>Only <b>Level 1 Category</b> can be filtered</p>
@@ -72,10 +72,10 @@ type GetExpiryReportResponseData struct {
 	ItemList []GetExpiryReportResponseDataItem `json:"item_list"` // [Required]
 }
 type GetExpiryReportResponseDataItem struct {
-	WarehouseItemId string    `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_item_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</p>
-	ItemName        string    `json:"item_name"`         // [Required]
-	ItemImage       string    `json:"item_image"`        // [Required]
-	SkuList         []ItemSku `json:"sku_list"`          // [Required]
+	WarehouseItemId string                `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_item_id<br /><br />For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</p>
+	ItemName        string                `json:"item_name"`         // [Required]
+	ItemImage       string                `json:"item_image"`        // [Required]
+	SkuList         []ResponseDataItemSku `json:"sku_list"`          // [Required]
 }
 type GetFulfillmentMappingInventoryListRequest struct {
 	MtskuIds   *string `json:"mtsku_ids,omitempty" url:"mtsku_ids,omitempty"`     // [Optional] <p>The MTSKU ID of either a Bundle SKU or a Parent SKU in a fulfillment mapping relationship.</p><p>Up to 100 comma-separated MTSKU IDs can be queried in one request.</p><p>All MTSKU IDs must belong to the specified&nbsp;shop_id.</p><p>When&nbsp;mtsku_ids&nbsp;is omitted, the API returns all fulfillment mapping records with available Bundle SKU stock under the shop.&nbsp;</p><p>When&nbsp;mtsku_ids&nbsp;is provided, the API returns all matching fulfillment mapping records for the specified Bundle or Parent MTSKUs.For example, given the mapping relationship&nbsp;MTSKU A = MTSKU B + MTSKU C, MTSKU A is the Bundle SKU, while MTSKU B and MTSKU C are its Parent SKUs. The API can be queried using the MTSKU ID of A, B, or C. Regardless of which SKU is queried, the API returns the fulfillment mapping inventory information of MTSKU A and its Parent SKUs.</p>
@@ -117,10 +117,19 @@ type GetStockAgingResponseData struct {
 	ItemList []GetStockAgingResponseDataItem `json:"item_list"` // [Required] <p>Data list of item sku<br /></p>
 }
 type GetStockAgingResponseDataItem struct {
-	WarehouseItemId string                `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_item_id<br /><br /><b>For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</b></p>
-	ItemName        string                `json:"item_name"`         // [Required] <p>item name<br /></p>
-	ItemImage       string                `json:"item_image"`        // [Required] <p>item image<br /></p>
-	SkuList         []ResponseDataItemSku `json:"sku_list"`          // [Required] <p>Data list of mtsku<br /></p>
+	WarehouseItemId string                             `json:"warehouse_item_id"` // [Required] <p>Warehouse item id; To indicate an unique item in a warehouse<br />one warehouse item id can match with multiple shop_item_id<br /><br /><b>For Global Item,&nbsp;warehouse_item_id=Global Item id<br />For Local Item, shop_item_id=item_id</b></p>
+	ItemName        string                             `json:"item_name"`         // [Required] <p>item name<br /></p>
+	ItemImage       string                             `json:"item_image"`        // [Required] <p>item image<br /></p>
+	SkuList         []GetStockAgingResponseDataItemSku `json:"sku_list"`          // [Required] <p>Data list of mtsku<br /></p>
+}
+type GetStockAgingResponseDataItemSku struct {
+	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>mtsku id<br /></p>
+	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
+	FulfillMappingMode int64        `json:"fulfill_mapping_mode"` // [Required] <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
+	ModelName          string       `json:"model_name"`           // [Required] <p>model name<br /></p>
+	Barcode            string       `json:"barcode"`              // [Required]
+	WhsList            []ItemSkuWhs `json:"whs_list"`             // [Required] <p>Info of whs<br /></p>
+	ShopSkuList        []SkuShopSku `json:"shop_sku_list"`        // [Required]
 }
 type GetStockMovementRequest struct {
 	CategoryIdL1 *int64  `json:"category_id_l1,omitempty"` // [Optional] <p>L1-level category_id. You need to call the get_category API to retrieve the first-level category_id.<br /></p>
@@ -172,12 +181,13 @@ type InboundQty struct {
 	InboundReturned int64 `json:"inbound_returned"` // [Required] <p>Total number of SKUs returned by buyers and received into the warehouse during the selected time period.<br /></p>
 }
 type ItemSku struct {
-	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>Unique ID for a warehouse SKU<br />"warehouse_item_id"_"warehouse_model_id"</p>
-	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p><br /></p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
-	FulfillMappingMode int64        `json:"fulfill_mapping_mode"` // [Required] <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
-	Variation          string       `json:"variation"`            // [Required]
+	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>mtsku id</p>
+	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>      </p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
+	FulfillMappingMode int64        `json:"fulfill_mapping_mode"` // [Required] <p>0-Null；1-Bundle SKU；2-Parent SKU</p>
+	ModelName          string       `json:"model_name"`           // [Required] <p>model name</p>
+	NotMovingTag       int64        `json:"not_moving_tag"`       // [Required]
+	WhsList            []Whs        `json:"whs_list"`             // [Required] <p>Info of whs</p>
 	ShopSkuList        []SkuShopSku `json:"shop_sku_list"`        // [Required]
-	WhsList            []SkuWhs     `json:"whs_list"`             // [Required]
 }
 type ItemSkuWhs struct {
 	WhsId              string `json:"whs_id"`                 // [Required] <p>Whs id<br /></p>
@@ -201,13 +211,12 @@ type ParentMtsku struct {
 	ParentMtskuStock int64  `json:"parent_mtsku_stock"` // [Required] <p>Physical sellable stock of the parent MTSKU in the specified warehouse. It is the original quantity, not multiplied by mapping_formula. Example: mapping_formula = 2*MTSKU_A + 1*MTSKU_B; MTSKU_A stock = 14; returned parent_mtsku_stock = 14. Each Bundle SKU needs two MTSKU_A, so it supports floor(14/2)=7 bundles. The returned stock remains 14, not 28.</p>
 }
 type ResponseDataItemSku struct {
-	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>mtsku id<br /></p>
-	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
+	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>Unique ID for a warehouse SKU<br />"warehouse_item_id"_"warehouse_model_id"</p>
+	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p><br /></p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
 	FulfillMappingMode int64        `json:"fulfill_mapping_mode"` // [Required] <p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>
-	ModelName          string       `json:"model_name"`           // [Required] <p>model name<br /></p>
-	Barcode            string       `json:"barcode"`              // [Required]
-	WhsList            []ItemSkuWhs `json:"whs_list"`             // [Required] <p>Info of whs<br /></p>
+	Variation          string       `json:"variation"`            // [Required]
 	ShopSkuList        []SkuShopSku `json:"shop_sku_list"`        // [Required]
+	WhsList            []SkuWhs     `json:"whs_list"`             // [Required]
 }
 type ResponseDataItemSkuWhs struct {
 	WhsId            string `json:"whs_id"`              // [Required] <p>Whs id<br /></p>
@@ -216,15 +225,6 @@ type ResponseDataItemSkuWhs struct {
 	OutboundTotal    int64  `json:"outbound_total"`      // [Required] <p>Outbound quantity from the warehouse during the selected time period<br /></p>
 	AdjustTotal      int64  `json:"adjust_total"`        // [Required] <p>Inventory adjustment quantity in the warehouse during the selected time period<br /></p>
 	EndOnHandTotal   int64  `json:"end_on_hand_total"`   // [Required] <p>Total warehouse inventory at the end time.<br /></p>
-}
-type Sku struct {
-	MtskuId            string       `json:"mtsku_id"`             // [Required] <p>mtsku id</p>
-	ModelId            string       `json:"model_id"`             // [Required] <p>Warehouse model SKU ID</p><p>For CB global items, this is equal to the global model_id.</p><p>      </p><p>For local items, it differs from model_id; use shop_model_id to match the model_id</p>
-	FulfillMappingMode int64        `json:"fulfill_mapping_mode"` // [Required] <p>0-Null；1-Bundle SKU；2-Parent SKU</p>
-	ModelName          string       `json:"model_name"`           // [Required] <p>model name</p>
-	NotMovingTag       int64        `json:"not_moving_tag"`       // [Required]
-	WhsList            []Whs        `json:"whs_list"`             // [Required] <p>Info of whs</p>
-	ShopSkuList        []SkuShopSku `json:"shop_sku_list"`        // [Required]
 }
 type SkuShopSku struct {
 	ShopSkuId   string `json:"shop_sku_id"`   // [Required] <p>shop level sku_id  shop_sku_id="item_id" _ "model_id"</p>

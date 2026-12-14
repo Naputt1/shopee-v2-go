@@ -75,7 +75,7 @@ type OrderService interface {
 	// Path: /api/v2/order/handle_buyer_cancellation
 	// https://open.shopee.com/documents/v2/v2.order.handle_buyer_cancellation?module=94&type=1
 	HandleBuyerCancellation(ctx context.Context, sid uint64, mid uint64, tok string, req HandleBuyerCancellationRequest) (*HandleBuyerCancellationResponse, error)
-	// HandlePrescriptionCheck Use this API to approve or reject a prescription
+	// HandlePrescriptionCheck {"content":"<p>Use this API to approve or reject a prescription</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this API to approve or reject a prescription"}]}]}
 	// Path: /api/v2/order/handle_prescription_check
 	// https://open.shopee.com/documents/v2/v2.order.handle_prescription_check?module=94&type=1
 	HandlePrescriptionCheck(ctx context.Context, sid uint64, mid uint64, tok string, req HandlePrescriptionCheckRequest) (*HandlePrescriptionCheckResponse, error)
@@ -278,7 +278,7 @@ func (s *OrderServiceOp[T]) HandleBuyerCancellation(ctx context.Context, sid uin
 	return resp, err
 }
 
-// HandlePrescriptionCheck Use this API to approve or reject a prescription
+// HandlePrescriptionCheck {"content":"<p>Use this API to approve or reject a prescription</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this API to approve or reject a prescription"}]}]}
 // Path: /api/v2/order/handle_prescription_check
 // https://open.shopee.com/documents/v2/v2.order.handle_prescription_check?module=94&type=1
 func (s *OrderServiceOp[T]) HandlePrescriptionCheck(ctx context.Context, sid uint64, mid uint64, tok string, req HandlePrescriptionCheckRequest) (*HandlePrescriptionCheckResponse, error) {

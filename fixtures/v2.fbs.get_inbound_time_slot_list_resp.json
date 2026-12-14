@@ -1,0 +1,159 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a874ca8-498444-489864691",
+  "response": {
+    "warehouse_id": "IDE",
+    "time_zone": "Asia/Jakarta",
+    "shipping_method": "DROPOFF",
+    "dropoff_schedule": {
+      "available_date_list": [
+        {
+          "date": "2026-11-13",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794535200
+            }
+          ]
+        },
+        {
+          "date": "2026-11-14",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794621600
+            },
+            {
+              "request_inbound_time": 1794650400
+            },
+            {
+              "request_inbound_time": 1794654000
+            }
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794708000
+            },
+            {
+              "request_inbound_time": 1794740400
+            }
+          ]
+        },
+        {
+          "date": "2026-11-16",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794794400
+            },
+            {
+              "request_inbound_time": 1794823200
+            }
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794880800
+            },
+            {
+              "request_inbound_time": 1794909600
+            }
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1794967200
+            },
+            {
+              "request_inbound_time": 1794996000
+            }
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795053600
+            }
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795140000
+            }
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795226400
+            },
+            {
+              "request_inbound_time": 1795255200
+            },
+            {
+              "request_inbound_time": 1795258800
+            }
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795312800
+            },
+            {
+              "request_inbound_time": 1795345200
+            }
+          ]
+        },
+        {
+          "date": "2026-11-23",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795399200
+            },
+            {
+              "request_inbound_time": 1795428000
+            }
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795485600
+            },
+            {
+              "request_inbound_time": 1795514400
+            }
+          ]
+        },
+        {
+          "date": "2026-11-25",
+          "available_time_slot_list": [
+            {
+              "request_inbound_time": 1795572000
+            },
+            {
+              "request_inbound_time": 1795600800
+            }
+          ]
+        }
+      ],
+      "recommended": {
+        "date": "2026-11-13",
+        "request_inbound_time": 1794535200
+      }
+    }
+  }
+}

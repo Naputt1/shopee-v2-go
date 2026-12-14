@@ -55,9 +55,9 @@ type GetMerchantWarehouseListResponse struct {
 	Response     GetMerchantWarehouseListResponseData `json:"response"` // Response data
 }
 type GetMerchantWarehouseListResponseData struct {
-	TotalCount    int64       `json:"total_count"`    // [Required] <p>Total count of all warehouses.<br /></p>
-	WarehouseList []Warehouse `json:"warehouse_list"` // [Required]
-	Cursor        *Cursor     `json:"cursor"`         // [Required]
+	TotalCount    int64                   `json:"total_count"`    // [Required] <p>Total count of all warehouses.<br /></p>
+	WarehouseList []ResponseDataWarehouse `json:"warehouse_list"` // [Required]
+	Cursor        *Cursor                 `json:"cursor"`         // [Required]
 }
 type GetMerchantWarehouseLocationListResponse struct {
 	BaseResponse                                              // Common response fields
@@ -97,10 +97,7 @@ type ResponseDataShop struct {
 	ShopId       int64          `json:"shop_id"`        // [Required] Shopee's unique identifier for a shop.
 	SipAffiShops []SipAffiShops `json:"sip_affi_shops"` // [Required] List of SIP affiliate shops.Only primary shop will return this parameter
 }
-type SipAffiShops struct {
-	AffiShopId int64 `json:"affi_shop_id"` // [Required]  Affiliate shop's id.
-}
-type Warehouse struct {
+type ResponseDataWarehouse struct {
 	WarehouseId     int64             `json:"warehouse_id"`     // [Required] <p>Warehouse address identifier.<br /></p>
 	WarehouseName   string            `json:"warehouse_name"`   // [Required] <p>The warehouse name filled in when creating the warehouse.<br /></p>
 	WarehouseType   int64             `json:"warehouse_type"`   // [Required] <p>1 means pickup warehouse</p><p>2 means return warehouse<br /></p>
@@ -108,6 +105,9 @@ type Warehouse struct {
 	LocationId      string            `json:"location_id"`      // [Required] <p>Location identifier for stocks. Different location_ids represent that your addresses are in different item stocks.<br /></p>
 	Address         *WarehouseAddress `json:"address"`          // [Required]
 	EnterpriseInfo  *EnterpriseInfo   `json:"enterprise_info"`  // [Required]
+}
+type SipAffiShops struct {
+	AffiShopId int64 `json:"affi_shop_id"` // [Required]  Affiliate shop's id.
 }
 type WarehouseAddress struct {
 	AddressName string `json:"address_name"` // [Required] <p>The address name filled in when creating the warehouse.<br /></p>

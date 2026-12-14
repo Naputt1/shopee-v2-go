@@ -31,10 +31,28 @@
 						"item_sku": "-",
 						"model_sku": "-",
 						"model_quantity": 1,
+						"is_fulfillment_mapping": true,
+						"bundle_sku_id": "-",
+						"components": [
+							{
+								"parent_sku_id": "-",
+								"barcode_upc": "-",
+								"quantity": 0,
+								"warehouse_id": "-",
+								"mapping_type": "-"
+							}
+						],
 						"order_item_id": 2200149592,
 						"promotion_group_id": 0,
 						"product_location_id": "-",
-						"consultation_id": "-"
+						"consultation_id": "-",
+						"is_prescription_item": true,
+						"error_in_fetching_is_prescription_item": true,
+						"prescription_check_status": 0,
+						"prescription_reject_reason": "-",
+						"imei_list": [
+							"-"
+						]
 					}
 				],
 				"recipient_address": {
@@ -65,27 +83,37 @@
 				"can_split_order": false,
 				"can_unsplit_order": false,
 				"is_pre_order": false,
+				"pharmacist_name": "-",
 				"prescription_images": [
 					"-"
 				],
-				"pharmacist_name": "-",
-				"prescription_approval_time": 1767679728656,
-				"prescription_rejection_time": 1767679728656,
+				"prescription_id": "10468",
+				"prescription_approval_time": 1794534178004,
+				"prescription_rejection_time": 1794534178004,
 				"is_buyer_shop_collection": true,
 				"buyer_proof_of_collection": [
 					"-"
 				],
 				"preparation_end_time": 1772276400,
 				"driver_info": {
-					"driver_name": "",
-					"driver_phone": "",
-					"vehicle_type": "",
-					"license_plate": "",
-					"courier_photo": "",
+					"driver_name": "-",
+					"driver_phone": "-",
+					"vehicle_type": "-",
+					"license_plate": "-",
+					"courier_photo": "-",
 					"eta_start_time": 0,
 					"eta_end_time": 0,
 					"driver_status": "Driver is on the way"
-				}
+				},
+				"can_full_cancel_order": true,
+				"can_partial_cancel_order": false,
+				"buyer_preference_for_partial_cancellation": 1,
+				"invoice_pending": {
+					"status": "-",
+					"pending_reason": "-"
+				},
+				"latest_pickup_time_change_source": "seller",
+				"pickup_time": 1772276400
 			}
 		]
 	},

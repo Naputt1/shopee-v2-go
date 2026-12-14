@@ -1,0 +1,10 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a874ca8-498444-522076932",
+  "response": {
+    "client_request_id": "fbs-id-inbound-20261112-001",
+    "inbound_request_id": "FBSINID2026111100001"
+  }
+}

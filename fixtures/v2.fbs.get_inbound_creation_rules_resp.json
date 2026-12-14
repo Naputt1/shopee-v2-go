@@ -1,0 +1,99 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "example-request-id",
+  "response": {
+    "warehouse_id": "IDE",
+    "seller_type": "LOCAL",
+    "general_rules": {
+      "can_create": true,
+      "block_reason": "",
+      "request_limit": {
+        "max_sku_count": 3000,
+        "min_sku_count": 1,
+        "min_total_qty": 1,
+        "max_total_qty": 99999
+      },
+      "supported_vas_list": [
+        {
+          "vas_type": "LABELING",
+          "required_fields": []
+        },
+        {
+          "vas_type": "REPACKAGING",
+          "required_fields": []
+        },
+        {
+          "vas_type": "BUNDLING",
+          "required_fields": [
+            "bundle_component_qty",
+            "vas_remark"
+          ]
+        },
+        {
+          "vas_type": "TEAR_BUNDLE",
+          "required_fields": []
+        }
+      ]
+    },
+    "local_rules": {
+      "dropoff_rules": {
+        "carton_required": false,
+        "carton_constraints": {
+          "length_unit": "cm",
+          "weight_unit": "kg",
+          "dimensions_required": true,
+          "weight_required": true,
+          "item_declaration_required": true,
+          "allow_mixed_skus": true,
+          "sku_price_required": true,
+          "max_carton_count": 1000,
+          "max_length": 10000,
+          "max_width": 10000,
+          "max_height": 10000,
+          "max_weight": 10000,
+          "max_sku_count_per_carton": 10000,
+          "max_qty_per_carton": 100,
+          "max_goods_value_per_carton": 10001,
+          "currency": "IDR"
+        }
+      },
+      "pickup_rules": {
+        "carton_required": false,
+        "carton_constraints": {
+          "length_unit": "cm",
+          "weight_unit": "kg",
+          "dimensions_required": true,
+          "weight_required": true,
+          "item_declaration_required": true,
+          "allow_mixed_skus": true,
+          "sku_price_required": true,
+          "max_carton_count": 1000,
+          "max_length": 10000,
+          "max_width": 10000,
+          "max_height": 10000,
+          "max_weight": 10000,
+          "max_sku_count_per_carton": 10000,
+          "max_qty_per_carton": 100,
+          "max_goods_value_per_carton": 10001,
+          "currency": "IDR"
+        },
+        "available_pickup_address_list": [
+          {
+            "country": "Indonesia",
+            "province": "***",
+            "city": "***",
+            "district": "***",
+            "sub_district": "***",
+            "detail_address": "***",
+            "contact_name": "***",
+            "contact_phone": "***",
+            "zipcode": "***",
+            "pickup_address_id": "PAG9R8N5UV6060"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a872660-498442-1293679431",
+  "response": {
+    "warehouse_list": [
+      {
+        "warehouse_id": "IDE",
+        "warehouse_name": "IDE",
+        "warehouse_address": ""
+      },
+      {
+        "warehouse_id": "IDG",
+        "warehouse_name": "IDG",
+        "warehouse_address": ""
+      },
+      {
+        "warehouse_id": "IDM",
+        "warehouse_name": "IDM",
+        "warehouse_address": ""
+      },
+      {
+        "warehouse_id": "IDN",
+        "warehouse_name": "IDN",
+        "warehouse_address": ""
+      },
+      {
+        "warehouse_id": "IDP",
+        "warehouse_name": "IDP",
+        "warehouse_address": ""
+      }
+    ]
+  }
+}

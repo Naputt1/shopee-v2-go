@@ -1,0 +1,37 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a872660-498442-1304416843",
+  "response": {
+    "total_count": 1,
+    "page_no": 1,
+    "item_list": [
+      {
+        "warehouse_item_id": "2303875510",
+        "item_name": "do modify test product 2602111050/1770783659",
+        "model_list": [
+          {
+            "warehouse_sku_id": "2303875510_260002185217",
+            "model_name": "color0,size1",
+            "shop_sku_list": [
+              {
+                "shop_sku_id": "2303875511_310002182758",
+                "shop_item_id": 2303875511,
+                "shop_model_id": 310002182758
+              }
+            ],
+            "selling_type": "PCS",
+            "is_available": true,
+            "unavailable_reason_list": [],
+            "default_vas_list": [
+              {
+                "vas_type": "LABELING"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

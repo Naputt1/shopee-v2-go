@@ -1,0 +1,44 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "FBS-API-PFB-DMS-DEV-24691-TEST-SG-0a872660-498442-1458916300",
+  "response": {
+    "total_count": 1,
+    "page_no": 1,
+    "inbound_request_list": [
+      {
+        "inbound_request_id": "FBSINID2026110600001",
+        "is_cancelling": false,
+        "warehouse_id": "IDG",
+        "shipping_method": "PICKUP",
+        "creation_source": "SELLER",
+        "request_total_qty": 30,
+        "approved_total_qty": 30,
+        "inbound_total_qty": 0,
+        "request_inbound_time": 1796493840,
+        "approved_inbound_time": 1796493840,
+        "request_pickup_time": 1795971600,
+        "approved_pickup_time": 1795971600,
+        "created_time": 1793938358,
+        "updated_time": 1793938669,
+        "inbound_order_list": [
+          {
+            "inbound_id": "INIDG0002611060001",
+            "warehouse_id": "IDG"
+          }
+        ],
+        "is_cross_dock": false,
+        "destination_warehouse_id_list": [],
+        "inbound_request_status": "APPROVED"
+      }
+    ],
+    "warehouse_qty_list": [
+      {
+        "inbound_request_id": "FBSINID2026110600001",
+        "received_total_qty": 0,
+        "putaway_total_qty": 0
+      }
+    ]
+  }
+}

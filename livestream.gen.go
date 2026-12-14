@@ -38,11 +38,11 @@ type LivestreamService interface {
 	// Path: /api/v2/livestream/get_item_count
 	// https://open.shopee.com/documents/v2/v2.livestream.get_item_count?module=125&type=1
 	GetItemCount(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemCountRequest) (*GetItemCountResponse, error)
-	// GetItemList Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)
+	// GetItemList {"content":"<p>Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_item_list
 	// https://open.shopee.com/documents/v2/v2.livestream.get_item_list?module=125&type=1
 	GetItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemListRequest) (*GetItemListResponse, error)
-	// GetItemSetItemList Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)
+	// GetItemSetItemList {"content":"<p>Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_item_set_item_list
 	// https://open.shopee.com/documents/v2/v2.livestream.get_item_set_item_list?module=125&type=1
 	GetItemSetItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemSetItemListRequest) (*GetItemSetItemListResponse, error)
@@ -54,19 +54,19 @@ type LivestreamService interface {
 	// Path: /api/v2/livestream/get_latest_comment_list
 	// https://open.shopee.com/documents/v2/v2.livestream.get_latest_comment_list?module=125&type=1
 	GetLatestCommentList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetLatestCommentListRequest) (*GetLatestCommentListResponse, error)
-	// GetLikeItemList Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)
+	// GetLikeItemList {"content":"<p>Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_like_item_list
 	// https://open.shopee.com/documents/v2/v2.livestream.get_like_item_list?module=125&type=1
 	GetLikeItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetLikeItemListRequest) (*GetLikeItemListResponse, error)
-	// GetRecentItemList Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)
+	// GetRecentItemList {"content":"<p>Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_recent_item_list
 	// https://open.shopee.com/documents/v2/v2.livestream.get_recent_item_list?module=125&type=1
 	GetRecentItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetRecentItemListRequest) (*GetRecentItemListResponse, error)
-	// GetSessionDetail Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)
+	// GetSessionDetail {"content":"<p>Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_session_detail
 	// https://open.shopee.com/documents/v2/v2.livestream.get_session_detail?module=125&type=1
 	GetSessionDetail(ctx context.Context, sid uint64, mid uint64, tok string, opt GetSessionDetailRequest) (*GetSessionDetailResponse, error)
-	// GetSessionItemMetric Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)
+	// GetSessionItemMetric {"content":"<p>Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_session_item_metric
 	// https://open.shopee.com/documents/v2/v2.livestream.get_session_item_metric?module=125&type=1
 	GetSessionItemMetric(ctx context.Context, sid uint64, mid uint64, tok string, opt GetSessionItemMetricRequest) (*GetSessionItemMetricResponse, error)
@@ -74,7 +74,7 @@ type LivestreamService interface {
 	// Path: /api/v2/livestream/get_session_metric
 	// https://open.shopee.com/documents/v2/v2.livestream.get_session_metric?module=125&type=1
 	GetSessionMetric(ctx context.Context, sid uint64, mid uint64, tok string, opt GetSessionMetricRequest) (*GetSessionMetricResponse, error)
-	// GetShowItem Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)
+	// GetShowItem {"content":"<p>Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 	// Path: /api/v2/livestream/get_show_item
 	// https://open.shopee.com/documents/v2/v2.livestream.get_show_item?module=125&type=1
 	GetShowItem(ctx context.Context, sid uint64, mid uint64, tok string, opt GetShowItemRequest) (*GetShowItemResponse, error)
@@ -193,7 +193,7 @@ func (s *LivestreamServiceOp[T]) GetItemCount(ctx context.Context, sid uint64, m
 	return resp, err
 }
 
-// GetItemList Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)
+// GetItemList {"content":"<p>Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_item_list
 // https://open.shopee.com/documents/v2/v2.livestream.get_item_list?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemListRequest) (*GetItemListResponse, error) {
@@ -203,7 +203,7 @@ func (s *LivestreamServiceOp[T]) GetItemList(ctx context.Context, sid uint64, mi
 	return resp, err
 }
 
-// GetItemSetItemList Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)
+// GetItemSetItemList {"content":"<p>Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of the product set, including item name, id, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_item_set_item_list
 // https://open.shopee.com/documents/v2/v2.livestream.get_item_set_item_list?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetItemSetItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemSetItemListRequest) (*GetItemSetItemListResponse, error) {
@@ -233,7 +233,7 @@ func (s *LivestreamServiceOp[T]) GetLatestCommentList(ctx context.Context, sid u
 	return resp, err
 }
 
-// GetLikeItemList Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)
+// GetLikeItemList {"content":"<p>Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_like_item_list
 // https://open.shopee.com/documents/v2/v2.livestream.get_like_item_list?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetLikeItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetLikeItemListRequest) (*GetLikeItemListResponse, error) {
@@ -243,7 +243,7 @@ func (s *LivestreamServiceOp[T]) GetLikeItemList(ctx context.Context, sid uint64
 	return resp, err
 }
 
-// GetRecentItemList Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)
+// GetRecentItemList {"content":"<p>Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the item list of the Recently tab. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_recent_item_list
 // https://open.shopee.com/documents/v2/v2.livestream.get_recent_item_list?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetRecentItemList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetRecentItemListRequest) (*GetRecentItemListResponse, error) {
@@ -253,7 +253,7 @@ func (s *LivestreamServiceOp[T]) GetRecentItemList(ctx context.Context, sid uint
 	return resp, err
 }
 
-// GetSessionDetail Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)
+// GetSessionDetail {"content":"<p>Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_session_detail
 // https://open.shopee.com/documents/v2/v2.livestream.get_session_detail?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetSessionDetail(ctx context.Context, sid uint64, mid uint64, tok string, opt GetSessionDetailRequest) (*GetSessionDetailResponse, error) {
@@ -263,7 +263,7 @@ func (s *LivestreamServiceOp[T]) GetSessionDetail(ctx context.Context, sid uint6
 	return resp, err
 }
 
-// GetSessionItemMetric Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)
+// GetSessionItemMetric {"content":"<p>Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_session_item_metric
 // https://open.shopee.com/documents/v2/v2.livestream.get_session_item_metric?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetSessionItemMetric(ctx context.Context, sid uint64, mid uint64, tok string, opt GetSessionItemMetricRequest) (*GetSessionItemMetricResponse, error) {
@@ -283,7 +283,7 @@ func (s *LivestreamServiceOp[T]) GetSessionMetric(ctx context.Context, sid uint6
 	return resp, err
 }
 
-// GetShowItem Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)
+// GetShowItem {"content":"<p>Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the showing item. (For TW, ID, TH, PH, MY, SG, VN)"}]}]}
 // Path: /api/v2/livestream/get_show_item
 // https://open.shopee.com/documents/v2/v2.livestream.get_show_item?module=125&type=1
 func (s *LivestreamServiceOp[T]) GetShowItem(ctx context.Context, sid uint64, mid uint64, tok string, opt GetShowItemRequest) (*GetShowItemResponse, error) {
