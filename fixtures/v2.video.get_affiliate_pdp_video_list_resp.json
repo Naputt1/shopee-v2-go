@@ -1,0 +1,41 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "9af7f71f-184b-4c22-95cb-21588964714d",
+  "response": {
+    "total_count": 1,
+    "has_more": false,
+    "list": [
+      {
+        "post_id": "YwOo_gZqCACXbM0UAAAAAA==",
+        "caption": "Running shoes for everyday training",
+        "cover_image_url": "https://cf.shopee.sg/file/example-cover",
+        "post_time": "1701234567890",
+        "duration": 4567,
+        "views": 320,
+        "likes": 21,
+        "placed_orders": 5,
+        "confirmed_orders": 4,
+        "placed_sales": 98.7,
+        "confirmed_sales": 75.25,
+        "related_item_count": 1,
+        "affiliate_info": {
+          "user_id": 349006999,
+          "affiliate_name": "Ann",
+          "affiliate_avatar": "https://cf.shopee.sg/file/example-avatar"
+        },
+        "item_list": [
+          {
+            "shop_id": 123,
+            "item_id": 8,
+            "item_name": "Running shoes",
+            "item_cover_image_url": "https://cf.shopee.sg/file/example-shoes"
+          }
+        ],
+        "grass_date": "2024-12-11",
+        "metrics_source": "candidate_snapshot"
+      }
+    ]
+  }
+}

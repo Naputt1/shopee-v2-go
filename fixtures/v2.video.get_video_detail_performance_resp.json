@@ -26,7 +26,25 @@
 			"product_clicks": 1,
 			"product_click_rate": 2,
 			"sales_per_order": 1,
-			"sales_per_buyer": 1
+			"sales_per_buyer": 1,
+			"order_trends": [
+				{
+					"date_time": "2025-10-23",
+					"placed_orders": 1,
+					"confirmed_orders": 1,
+					"placed_discovery_orders": 1,
+					"confirmed_discovery_orders": 1
+				}
+			],
+			"sales_trends": [
+				{
+					"date_time": "2025-10-23",
+					"placed_sales": 1,
+					"confirmed_sales": 1,
+					"placed_discovery_sales": 1,
+					"confirmed_discovery_sales": 1
+				}
+			]
 		}
 	}
 }

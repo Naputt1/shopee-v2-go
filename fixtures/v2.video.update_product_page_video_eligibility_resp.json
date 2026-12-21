@@ -1,0 +1,16 @@
+{
+  "error": "",
+  "message": "",
+  "warning": "",
+  "request_id": "9af7f71f-184b-4c22-95cb-21588964714d",
+  "response": {
+    "post_id": "YwOo_gZqCACXbM0UAAAAAA==",
+    "action": "remove",
+    "product_page_display_status": "removed",
+    "item_id_list": [
+      8
+    ],
+    "operation_status": "succeeded",
+    "update_time": 1734000000000
+  }
+}

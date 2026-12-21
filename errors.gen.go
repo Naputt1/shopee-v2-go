@@ -750,6 +750,7 @@ const (
 	ErrNoProof                                                = "no.proof"                                                         // no proof
 	ErrNOTALLOWTOEDITADDRESSREGION                            = "NOT_ALLOW_TO_EDIT_ADDRESS_REGION"                                 // The param is invalid. not allow to edit address region.
 	ErrNumberError                                            = "number.error"                                                     // not support entry count
+	ErrOperationFailed                                        = "operation_failed"                                                 // Could not confirm the update. Check the current status before retrying.
 	ErrOptionalFieldsNotSupported                             = "optional_fields_not_supported"                                    // The response_optional_fields contains an unsupported value: %s.
 	ErrOrderErrorServer                                       = "order_error_server"                                               // The escrow order extinfo decoded failed.
 	ErrOrderNotFound                                          = "order_not_found"                                                  // Order SN provided is invalid or does not belong to you. Please enter a valid Order SN.
@@ -861,6 +862,7 @@ const (
 	ErrSmidNotVerified                                        = "smid_not_verified"                                                // Your SMID has not verified.
 	ErrSupplierAccessExpired                                  = "supplier_access_expired"                                          // Your access to supplier has expired.
 	ErrSupplierNoLinked                                       = "supplier_no_linked"                                               // Partner and Supplier has no linked.
+	ErrSystemError                                            = "system_error"                                                     // Internal server error.
 	ErrTenuresInvalid                                         = "tenures_invalid"                                                  // The credit card installment tenures is wrong.
 	ErrTimeInvalid                                            = "time_invalid"                                                     // The param error: create_time_from bigger than create_time_to.
 	ErrTimePeriodTooLarge                                     = "time_period_too_large"                                            // The param error: time period too large.
@@ -876,9 +878,11 @@ const (
 	ErrUnsupportRegionForRegisterBrand                        = "unsupport_region_for_register_brand"                              // The market this shop belongs to do not support brand registration.
 	ErrUploadVideoLessThan1Min                                = "upload video less than 1 min"                                     // upload video less than 1 min
 	ErrUseridInvalid                                          = "userid_invalid"                                                   // Userid is invalid.
+	ErrValidationFailed                                       = "validation_failed"                                                // Could not verify video eligibility.
 	ErrVasBundleComponentInvalid                              = "vas_bundle_component_invalid"                                     // The bundle_component_qty must be greater than 0.
 	ErrVasRemarkRequired                                      = "vas_remark_required"                                              // The vas_remark is required for bundling.
 	ErrVasUnavailable                                         = "vas_unavailable"                                                  // The vas_type is not available.
+	ErrVideoNotEligible                                       = "video_not_eligible"                                               // The video is not eligible for this action.
 	ErrVoucherOversizeList                                    = "voucher_oversize_list"                                            // You can only add up to 1000 products
 	ErrVoucherDeleteVoucherError                              = "voucher.delete_voucher_error"                                     // Can only delete upcoming voucher.
 	ErrVoucherEndVoucherStatusError                           = "voucher.end_voucher_status_error"                                 // Can only end the ongoing voucher.

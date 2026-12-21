@@ -58,6 +58,31 @@ func Test_Video_EditVideoInfo(t *testing.T) {
 
 	t.Logf("Video.EditVideoInfo response: %#v", res)
 }
+func Test_Video_GetAffiliatePdpVideoList(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.video.get_affiliate_pdp_video_list_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetAffiliatePdpVideoList due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetAffiliatePdpVideoList due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/video/get_affiliate_pdp_video_list", app.APIURL), responder)
+
+	var req GetAffiliatePdpVideoListRequest
+	ctx := context.Background()
+	res, err := client.Video.GetAffiliatePdpVideoList(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Video.GetAffiliatePdpVideoList returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Video.GetAffiliatePdpVideoList response: %#v", res)
+}
 func Test_Video_GetCoverList(t *testing.T) {
 	setup()
 	defer teardown()
@@ -157,6 +182,31 @@ func Test_Video_GetProdcutPerformanceList(t *testing.T) {
 	}
 
 	t.Logf("Video.GetProdcutPerformanceList response: %#v", res)
+}
+func Test_Video_GetProductPageVideoEligibility(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.video.get_product_page_video_eligibility_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetProductPageVideoEligibility due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetProductPageVideoEligibility due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/video/get_product_page_video_eligibility", app.APIURL), responder)
+
+	var req GetProductPageVideoEligibilityRequest
+	ctx := context.Background()
+	res, err := client.Video.GetProductPageVideoEligibility(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Video.GetProductPageVideoEligibility returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Video.GetProductPageVideoEligibility response: %#v", res)
 }
 func Test_Video_GetUserDemographics(t *testing.T) {
 	setup()
@@ -381,4 +431,29 @@ func Test_Video_PostVideo(t *testing.T) {
 	}
 
 	t.Logf("Video.PostVideo response: %#v", res)
+}
+func Test_Video_UpdateProductPageVideoEligibility(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.video.update_product_page_video_eligibility_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping UpdateProductPageVideoEligibility due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping UpdateProductPageVideoEligibility due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("POST", fmt.Sprintf("%s/api/v2/video/update_product_page_video_eligibility", app.APIURL), responder)
+
+	var req UpdateProductPageVideoEligibilityRequest
+	ctx := context.Background()
+	res, err := client.Video.UpdateProductPageVideoEligibility(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Video.UpdateProductPageVideoEligibility returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Video.UpdateProductPageVideoEligibility response: %#v", res)
 }

@@ -5,7 +5,7 @@ import (
 )
 
 type FollowPrizeService interface {
-	// AddFollowPrize OpenAPI add Follow Prize
+	// AddFollowPrize {"content":"<p>OpenAPI add Follow Prize</p>","raw_content":[{"name":"paragraph","children":[{"data":"OpenAPI add Follow Prize"}]}]}
 	// Path: /api/v2/follow_prize/add_follow_prize
 	// https://open.shopee.com/documents/v2/v2.follow_prize.add_follow_prize?module=113&type=1
 	AddFollowPrize(ctx context.Context, sid uint64, mid uint64, tok string, req AddFollowPrizeRequest) (*AddFollowPrizeResponse, error)
@@ -35,7 +35,7 @@ type FollowPrizeServiceOp[T any] struct {
 	client *Client[T]
 }
 
-// AddFollowPrize OpenAPI add Follow Prize
+// AddFollowPrize {"content":"<p>OpenAPI add Follow Prize</p>","raw_content":[{"name":"paragraph","children":[{"data":"OpenAPI add Follow Prize"}]}]}
 // Path: /api/v2/follow_prize/add_follow_prize
 // https://open.shopee.com/documents/v2/v2.follow_prize.add_follow_prize?module=113&type=1
 func (s *FollowPrizeServiceOp[T]) AddFollowPrize(ctx context.Context, sid uint64, mid uint64, tok string, req AddFollowPrizeRequest) (*AddFollowPrizeResponse, error) {

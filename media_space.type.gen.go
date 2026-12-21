@@ -38,9 +38,10 @@ type MediaSpaceInitVideoUploadResponseData struct {
 	VideoUploadId string `json:"video_upload_id"` // [Required] The identifier of this upload session, used in following video upload request and item creating and/or updating
 }
 type MediaSpaceUploadImageRequest struct {
-	Image interface{} `json:"image"`           // [Required] <p>image files. Max 10.0 MB each. Image format accepted: JPG, JPEG, PNG. image number should be less than 9<br /></p>
-	Ratio *string     `json:"ratio,omitempty"` // [Optional] <p>only applicable to whitelisted sellers.<br />only support 1:1 and 3:4;&nbsp;</p><p>1:1 by default.<br /></p>
-	Scene *string     `json:"scene,omitempty"` // [Optional] The scene where the picture is used, The value range is normal or desc; normal: we will process the image as a square image, it is recommended to use when uploading item image; desc: we will not process the image, it is recommended to use when uploading the image of extend_description, if you do not upload this field, it will be normal.
+	Image    interface{} `json:"image"`               // [Required] <p>image files. Max 10.0 MB each. Image format accepted: JPG, JPEG, PNG. image number should be less than 9<br /></p>
+	ProcMode *string     `json:"proc_mode,omitempty"` // [Optional] <p>padding / crop, if not pass, will use platform default value.</p>
+	Ratio    *string     `json:"ratio,omitempty"`     // [Optional] <p>only applicable to whitelisted sellers.<br />only support 1:1 and 3:4;&nbsp;</p><p>1:1 by default.<br /></p>
+	Scene    *string     `json:"scene,omitempty"`     // [Optional] The scene where the picture is used, The value range is normal or desc; normal: we will process the image as a square image, it is recommended to use when uploading item image; desc: we will not process the image, it is recommended to use when uploading the image of extend_description, if you do not upload this field, it will be normal.
 }
 type MediaSpaceUploadImageResponse struct {
 	BaseResponse                                   // Common response fields
@@ -65,6 +66,7 @@ type ReportData struct {
 type ResponseDataImageInfo struct {
 	ImageId      string         `json:"image_id"`       // [Required] <p>Id of image</p>
 	ImageUrlList []ThumbnailUrl `json:"image_url_list"` // [Required] <p>Image URL of each region<br /></p>
+	ProcMode     string         `json:"proc_mode"`      // [Required] <p>image actually proc mode, padding / crop</p>
 }
 type ResponseDataVideoInfo struct {
 	VideoUrlList     []VideoUrl     `json:"video_url_list"`     // [Required] Video playback URL list.

@@ -16,7 +16,7 @@ type AddFollowPrizeResponse struct {
 	Response     AddFollowPrizeResponseData `json:"response"` // Response data
 }
 type AddFollowPrizeResponseData struct {
-	CampaginId int64 `json:"campagin_id"` // [Required] <p>The unique identifier for the created follow prize.<br /></p>
+	CampaignId int64 `json:"campaign_id"` // [Required] <p>The unique identifier for the created follow prize.<br /></p>
 }
 type DeleteFollowPrizeRequest struct {
 	CampaignId int64 `json:"campaign_id"` // [Required] <p>The unique identifier for the created follow prize.<br /></p>

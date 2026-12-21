@@ -17,8 +17,8 @@
 		"has_performance": false,
 		"item_list": [
 			{
-				"shop_id": 0,
-				"item_id": 34002,
+				"shop_id": "0",
+				"item_id": "34002",
 				"item_name": "seller discount",
 				"custom_item_name": "-",
 				"item_cover_image_url": "-",

@@ -26,7 +26,7 @@ type MediaSpaceService interface {
 	// https://open.shopee.com/documents/v2/v2.media_space.init_video_upload?module=91&type=1
 	InitVideoUpload(ctx context.Context, sid uint64, mid uint64, tok string, filename string) (*MediaSpaceInitVideoUploadResponse, error)
 	InitVideoUploadFromReader(ctx context.Context, sid uint64, mid uint64, tok string, filename string, reader io.Reader) (*MediaSpaceInitVideoUploadResponse, error)
-	// UploadImage Use this API to upload multiple image files (less than 9 images).
+	// UploadImage {"content":"<p>Use this API to upload multiple image files (less than 9 images).</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this API to upload multiple image files (less than 9 images)."}]}]}
 	// Path: /api/v2/media_space/upload_image
 	// https://open.shopee.com/documents/v2/v2.media_space.upload_image?module=91&type=1
 	UploadImage(ctx context.Context, sid uint64, mid uint64, tok string, filename string) (*MediaSpaceUploadImageResponse, error)
@@ -110,7 +110,7 @@ func (s *MediaSpaceServiceOp[T]) InitVideoUploadFromReader(ctx context.Context, 
 	return resp, err
 }
 
-// UploadImage Use this API to upload multiple image files (less than 9 images).
+// UploadImage {"content":"<p>Use this API to upload multiple image files (less than 9 images).</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this API to upload multiple image files (less than 9 images)."}]}]}
 // Path: /api/v2/media_space/upload_image
 // https://open.shopee.com/documents/v2/v2.media_space.upload_image?module=91&type=1
 func (s *MediaSpaceServiceOp[T]) UploadImage(ctx context.Context, sid uint64, mid uint64, tok string, filename string) (*MediaSpaceUploadImageResponse, error) {

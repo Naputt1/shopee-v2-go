@@ -9,7 +9,7 @@
 			{
 				"shop_id": 1,
 				"item_id": 1,
-				"item_name": "test item name",
+				"name": "test item name",
 				"item_cover_image_url": "-",
 				"item_description": "desc",
 				"placed_orders": 1,

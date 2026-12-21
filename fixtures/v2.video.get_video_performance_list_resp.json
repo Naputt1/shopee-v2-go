@@ -27,7 +27,8 @@
 				"confirmed_sales": 1,
 				"placed_item_sold": 1,
 				"confirmed_item_sold": 1,
-				"fetched_date_range": "2025-10-30"
+				"fetched_date_range": "2025-10-30",
+				"post_type": 0
 			}
 		]
 	}

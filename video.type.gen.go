@@ -1,5 +1,10 @@
 package goshopee
 
+type AffiliateInfo struct {
+	UserId          int64  `json:"user_id"`          // [Required] <p>User ID of the affiliate who published the video.</p>
+	AffiliateName   string `json:"affiliate_name"`   // [Required] <p>Affiliate username. Empty if unavailable.</p>
+	AffiliateAvatar string `json:"affiliate_avatar"` // [Required] <p>Affiliate avatar URL. Empty if unavailable.</p>
+}
 type AllowInfo struct {
 	AllowStitch bool `json:"allow_stitch"` // [Required] <p>Whether allow stitch.</p>
 	AllowDuet   bool `json:"allow_duet"`   // [Required] <p>Whether allow duet.</p>
@@ -41,7 +46,6 @@ type DeleteVideoResponseDataSuccess struct {
 	SuccessPostId        string `json:"success_post_id"`         // [Required] <p>The post_id delete successfully.</p>
 }
 type EditVideoInfoRequest struct {
-	AigcLabel       bool          `json:"aigc_label"`        // [Required] <p>Indicates whether the video contains AI-generated or AI-assisted content, such as visuals, voice, avatars, or scripts. Set to true if it does; otherwise, set to false. An AI label will be shown to viewers when set to true.</p>
 	VideoUploadList []VideoUpload `json:"video_upload_list"` // [Required] <p>Video information collection, no more than 5.</p>
 }
 type EditVideoInfoResponse struct {
@@ -62,6 +66,44 @@ type Engagement struct {
 	TotalShares       int64 `json:"total_shares"`        // [Required] <p>Number of shares from all videos</p>
 	TotalComments     int64 `json:"total_comments"`      // [Required] <p>Number of comments from all videos</p>
 	VideoNewFollowers int64 `json:"video_new_followers"` // [Required] <p>Number of new followers from all videos</p>
+}
+type GetAffiliatePdpVideoListRequest struct {
+	ItemId        *int64  `json:"item_id,omitempty" url:"item_id,omitempty"`                 // [Optional] <p>Filter by the exact positive ID of a product in this shop. Do not pass item_name in the same request.</p>
+	ItemName      *string `json:"item_name,omitempty" url:"item_name,omitempty"`             // [Optional] <p>Filter by a product name in this shop. Use 1 to 100 characters after trimming whitespace. Matching is case-insensitive. Omit item_id when using this filter.</p>
+	OrderType     *string `json:"order_type,omitempty" url:"order_type,omitempty"`           // [Optional] <p>Sort by placed sales (placed_order, default) or confirmed sales (confirmed_order), highest first. Ties are sorted by newest publication time and then by ascending video ID.</p>
+	PageNo        int64   `json:"page_no" url:"page_no"`                                     // [Required] <p>Page number starting at 1. Only the first 10,000 videos are accessible. Stop when has_more is false. The first page can be empty.</p>
+	PageSize      int64   `json:"page_size" url:"page_size"`                                 // [Required] <p>Number of videos per page, from 1 to 10 inclusive.</p>
+	PostTimeEnd   *int64  `json:"post_time_end,omitempty" url:"post_time_end,omitempty"`     // [Optional] <p>Exclusive end of the publication time range in Unix milliseconds. Must be greater than post_time_start. These bounds filter publication time only.</p>
+	PostTimeStart *int64  `json:"post_time_start,omitempty" url:"post_time_start,omitempty"` // [Optional] <p>Inclusive start of the publication time range in Unix milliseconds. Must be nonnegative. Provide both post_time_start and post_time_end or omit both.</p>
+	UserName      *string `json:"user_name,omitempty" url:"user_name,omitempty"`             // [Optional] <p>Filter by affiliate username, ignoring case. Use 1 to 100 characters after trimming whitespace. Can be combined with either product filter.</p>
+	VideoListType string  `json:"video_list_type" url:"video_list_type"`                     // [Required] <p>Use product_page_videos for PDP candidates or removed_videos for videos removed by this shop.</p>
+}
+type GetAffiliatePdpVideoListResponse struct {
+	BaseResponse                                      // Common response fields
+	Response     GetAffiliatePdpVideoListResponseData `json:"response"` // Response data
+}
+type GetAffiliatePdpVideoListResponseData struct {
+	TotalCount int64                                      `json:"total_count"` // [Required] <p>Total distinct matching videos, including matches beyond the first 10,000.</p>
+	HasMore    bool                                       `json:"has_more"`    // [Required] <p>True if another page is accessible within the first 10,000 results. Stop requesting pages when false.</p>
+	List       []GetAffiliatePdpVideoListResponseDataList `json:"list"`        // [Required] <p>Videos on the current page. Returns an empty array on page 1 if no videos match.</p>
+}
+type GetAffiliatePdpVideoListResponseDataList struct {
+	PostId           string                 `json:"post_id"`            // [Required] <p>Encoded video ID. Pass this value unchanged to the eligibility and update APIs.</p>
+	Caption          string                 `json:"caption"`            // [Required] <p>Video caption from the snapshot.</p>
+	CoverImageUrl    string                 `json:"cover_image_url"`    // [Required] <p>Video cover URL. Empty if unavailable.</p>
+	PostTime         string                 `json:"post_time"`          // [Required] <p>Publication time as a string containing a Unix timestamp in milliseconds.</p>
+	Duration         int64                  `json:"duration"`           // [Required] <p>Duration in milliseconds. Returns 0 if unavailable.</p>
+	Views            int64                  `json:"views"`              // [Required] <p>Cumulative video views in the snapshot.</p>
+	Likes            int64                  `json:"likes"`              // [Required] <p>Cumulative video likes in the snapshot.</p>
+	PlacedOrders     int64                  `json:"placed_orders"`      // [Required] <p>Cumulative orders placed through this video.</p>
+	ConfirmedOrders  int64                  `json:"confirmed_orders"`   // [Required] <p>Cumulative confirmed orders attributed to this video.</p>
+	PlacedSales      float64                `json:"placed_sales"`       // [Required] <p>Cumulative sales from placed orders for this video, in local currency. Returned as a double-precision JSON number.</p>
+	ConfirmedSales   float64                `json:"confirmed_sales"`    // [Required] <p>Cumulative sales from confirmed orders for this video, in local currency. Returned as a double-precision JSON number.</p>
+	RelatedItemCount int64                  `json:"related_item_count"` // [Required] <p>Number of linked products across all shops. Null if the total is unavailable. This may exceed the size of item_list.</p>
+	AffiliateInfo    *AffiliateInfo         `json:"affiliate_info"`     // [Required] <p>Affiliate who published the video.</p>
+	ItemList         []ResponseDataListItem `json:"item_list"`          // [Required] <p>Up to six distinct products currently linked to this video in the authorized shop. Empty if no product details are available.</p>
+	GrassDate        string                 `json:"grass_date"`         // [Required] <p>Source snapshot date in YYYY-MM-DD format. An unavailable date produces an empty string and a warning.</p>
+	MetricsSource    string                 `json:"metrics_source"`     // [Required] <p>candidate_snapshot for product_page_videos or removal_snapshot for removed_videos.</p>
 }
 type GetCoverListRequest struct {
 	VideoUploadId string `json:"video_upload_id" url:"video_upload_id"` // [Required] <p>ID of uploaded video. Obtain from v2.media.get_video_upload_result.</p>
@@ -120,7 +162,7 @@ type GetProdcutPerformanceListResponseData struct {
 type GetProdcutPerformanceListResponseDataList struct {
 	ShopId                int64   `json:"shop_id"`                 // [Required] <p>Shopee's unique identifier for a shop.</p>
 	ItemId                int64   `json:"item_id"`                 // [Required] <p>Shopee's unique identifier for an item.</p>
-	ItemName              string  `json:"item_name"`               // [Required] <p>Name of the item.</p>
+	Name                  string  `json:"name"`                    // [Required] <p>Name of the item.</p>
 	ItemCoverImageUrl     string  `json:"item_cover_image_url"`    // [Required] <p>Cover image url of the item.</p>
 	ItemDescription       string  `json:"item_description"`        // [Required] <p>Description of the item.</p>
 	PlacedOrders          int64   `json:"placed_orders"`           // [Required] <p>The number of placed orders for the item.</p>
@@ -130,6 +172,23 @@ type GetProdcutPerformanceListResponseDataList struct {
 	PlacedUniqueBuyers    int64   `json:"placed_unique_buyers"`    // [Required] <p>Number of unique buyers who placed order for the item.</p>
 	ConfirmedUniqueBuyers int64   `json:"confirmed_unique_buyers"` // [Required] <p>Number of unique buyers who confirmed order for the item.</p>
 	FetchedDateRange      string  `json:"fetched_date_range"`      // [Required] <p>Data Date Range.</p>
+}
+type GetProductPageVideoEligibilityRequest struct {
+	Action string `json:"action" url:"action"`   // [Required] <p>Use remove to hide the video from this shop’s product pages or undo_remove to undo its removal. You cannot select individual products.</p>
+	PostId string `json:"post_id" url:"post_id"` // [Required] <p>Encoded video ID from get_affiliate_pdp_video_list. Pass it unchanged without leading or trailing spaces.</p>
+}
+type GetProductPageVideoEligibilityResponse struct {
+	BaseResponse                                            // Common response fields
+	Response     GetProductPageVideoEligibilityResponseData `json:"response"` // Response data
+}
+type GetProductPageVideoEligibilityResponseData struct {
+	PostId                   string  `json:"post_id"`                     // [Required] <p>Encoded video ID from the request.</p>
+	Action                   string  `json:"action"`                      // [Required] <p>Requested action, either remove or undo_remove.</p>
+	ProductPageDisplayStatus string  `json:"product_page_display_status"` // [Required] <p>Current status for this shop. available means the shop has not removed the video. removed means the shop has removed it. Availability does not guarantee display.</p>
+	ItemIdList               []int64 `json:"item_id_list"`                // [Required] <p>Distinct IDs of all products currently linked to this video in the authorized shop.</p>
+	IsEligible               bool    `json:"is_eligible"`                 // [Required] <p>True if the action can be performed now. False is a successful check with a reason, not a request failure.</p>
+	ReasonCode               string  `json:"reason_code"`                 // [Required] <p>Empty when eligible. already_removed means remove was requested for a removed video. not_removed means undo_remove was requested for an available video. video_not_eligible means the video is no longer a candidate or failed the eligibility check.</p>
+	ReasonMessage            string  `json:"reason_message"`              // [Required] <p>Empty when eligible. Otherwise one of the following messages is returned. The video has already been removed. / The video has not been removed. / The video is no longer a PDP candidate. / The video is not eligible for this action.</p>
 }
 type GetUserDemographicsResponse struct {
 	BaseResponse                                 // Common response fields
@@ -253,8 +312,8 @@ type GetVideoDetailResponseData struct {
 	UpdateTime     int64                            `json:"update_time"`     // [Required] <p>The lasted update time the video.</p>
 }
 type GetVideoDetailResponseDataItem struct {
-	ShopId            int64   `json:"shop_id"`              // [Required] <p>Shopee's unique identifier for a shop of the item.</p>
-	ItemId            int64   `json:"item_id"`              // [Required] <p>Shopee's unique identifier for an item.</p>
+	ShopId            string  `json:"shop_id"`              // [Required] <p>Shopee's unique identifier for a shop of the item.</p>
+	ItemId            string  `json:"item_id"`              // [Required] <p>Shopee's unique identifier for an item.</p>
 	ItemName          string  `json:"item_name"`            // [Required] <p>Name of the item.</p>
 	CustomItemName    string  `json:"custom_item_name"`     // [Required] <p>Name of the item displayed on Shopee Video (max 255 characters).</p>
 	ItemCoverImageUrl string  `json:"item_cover_image_url"` // [Required] <p>Cover image url of the item.</p>
@@ -272,27 +331,37 @@ type GetVideoListResponse struct {
 	Response     GetVideoListResponseData `json:"response"` // Response data
 }
 type GetVideoListResponseData struct {
-	TotalCount int64                         `json:"total_count"` // [Required] <p>The total count of video that match the condition.</p>
-	HasMore    bool                          `json:"has_more"`    // [Required] <p>This is to indicate whether the video list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>
-	List       *GetVideoListResponseDataList `json:"list"`        // [Required] <p>The list of video that match the condition.</p>
+	TotalCount int64                          `json:"total_count"` // [Required] <p>The total count of video that match the condition.</p>
+	HasMore    bool                           `json:"has_more"`    // [Required] <p>This is to indicate whether the video list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>
+	List       []GetVideoListResponseDataList `json:"list"`        // [Required] <p>The list of video that match the condition.</p>
 }
 type GetVideoListResponseDataList struct {
-	VideoUploadId  string                          `json:"video_upload_id"` // [Required] <p>ID of uploaded video.</p>
-	PostId         string                          `json:"post_id"`         // [Required] <p>The unique identifier for post Shopee Video. Only have value when the video status is 300 (POSTED).</p>
-	PostTime       int64                           `json:"post_time"`       // [Required] <p>The time when the video post to Shopee Video. Only have value when the video status is 300 (POSTED).</p>
-	VideoUrl       string                          `json:"video_url"`       // [Required] <p>Video play url.</p>
-	Status         int64                           `json:"status"`          // [Required] <p>Video current status. Applicable values:</p><p>200: DRAFT<br />300: POSTED</p><p>400: DELETED</p><p>500: SCHEDULED<br />600: SCHEDULED_FAILED</p>
-	CoverImageUrl  string                          `json:"cover_image_url"` // [Required] <p>Cover image url of the Shopee Video.</p>
-	Caption        string                          `json:"caption"`         // [Required] <p>Description of the Shopee Video.</p>
-	Duration       int64                           `json:"duration"`        // [Required] <p>Video duration time in millisecond.</p>
-	Views          int64                           `json:"views"`           // [Required] <p>View count of post Shopee Video. Only have value when the video status is 300 (POSTED).</p>
-	Likes          int64                           `json:"likes"`           // [Required] <p>Like count the post Shopee Video.&nbsp;Only have value when the video status is 300 (POSTED).</p>
-	Comments       int64                           `json:"comments"`        // [Required] <p>Comment count the post Shopee Video.&nbsp;Only have value when the video status is 300 (POSTED).</p>
-	HasPerformance bool                            `json:"has_performance"` // [Required] <p>Whether there is video metric data.</p>
-	ItemList       *GetVideoDetailResponseDataItem `json:"item_list"`       // [Required] <p>List of products linked with the Shopee Video.</p>
-	AllowInfo      *AllowInfo                      `json:"allow_info"`      // [Required] <p>Whether allow stitch and duet.</p>
-	ScheduledInfo  *ScheduledInfo                  `json:"scheduled_info"`  // [Required] <p>When&nbsp;scheduled_post is true, scheduled_post_time must not empty.</p><p>When&nbsp;scheduled_post is false, scheduled_post_time must empty.</p>
-	UpdateTime     int64                           `json:"update_time"`     // [Required] <p>The lasted update time the video.</p>
+	VideoUploadId  string                             `json:"video_upload_id"` // [Required] <p>ID of uploaded video.</p>
+	PostId         string                             `json:"post_id"`         // [Required] <p>The unique identifier for post Shopee Video. Only have value when the video status is 300 (POSTED).</p>
+	PostTime       int64                              `json:"post_time"`       // [Required] <p>The time when the video post to Shopee Video. Only have value when the video status is 300 (POSTED).</p>
+	VideoUrl       string                             `json:"video_url"`       // [Required] <p>Video play url.</p>
+	Status         int64                              `json:"status"`          // [Required] <p>Video current status. Applicable values:</p><p>200: DRAFT<br />300: POSTED</p><p>400: DELETED</p><p>500: SCHEDULED<br />600: SCHEDULED_FAILED</p>
+	CoverImageUrl  string                             `json:"cover_image_url"` // [Required] <p>Cover image url of the Shopee Video.</p>
+	Caption        string                             `json:"caption"`         // [Required] <p>Description of the Shopee Video.</p>
+	Duration       int64                              `json:"duration"`        // [Required] <p>Video duration time in millisecond.</p>
+	Views          int64                              `json:"views"`           // [Required] <p>View count of post Shopee Video. Only have value when the video status is 300 (POSTED).</p>
+	Likes          int64                              `json:"likes"`           // [Required] <p>Like count the post Shopee Video.&nbsp;Only have value when the video status is 300 (POSTED).</p>
+	Comments       int64                              `json:"comments"`        // [Required] <p>Comment count the post Shopee Video.&nbsp;Only have value when the video status is 300 (POSTED).</p>
+	HasPerformance bool                               `json:"has_performance"` // [Required] <p>Whether there is video metric data.</p>
+	ItemList       []GetVideoListResponseDataListItem `json:"item_list"`       // [Required] <p>List of products linked with the Shopee Video.</p>
+	AllowInfo      *AllowInfo                         `json:"allow_info"`      // [Required] <p>Whether allow stitch and duet.</p>
+	ScheduledInfo  *ScheduledInfo                     `json:"scheduled_info"`  // [Required] <p>When&nbsp;scheduled_post is true, scheduled_post_time must not empty.</p><p>When&nbsp;scheduled_post is false, scheduled_post_time must empty.</p>
+	UpdateTime     int64                              `json:"update_time"`     // [Required] <p>The lasted update time the video.</p>
+}
+type GetVideoListResponseDataListItem struct {
+	ShopId            int64   `json:"shop_id"`              // [Required] <p>Shopee's unique identifier for a shop of the item.</p>
+	ItemId            int64   `json:"item_id"`              // [Required] <p>Shopee's unique identifier for an item.</p>
+	ItemName          string  `json:"item_name"`            // [Required] <p>Name of the item.</p>
+	CustomItemName    string  `json:"custom_item_name"`     // [Required] <p>Name of the item displayed on Shopee Video (max 255 characters).</p>
+	ItemCoverImageUrl string  `json:"item_cover_image_url"` // [Required] <p>Cover image url of the item.</p>
+	MinPrice          float64 `json:"min_price"`            // [Required] <p>Min price of the item.</p>
+	MaxPrice          float64 `json:"max_price"`            // [Required] <p>Max price of the item.</p>
+	Stock             int64   `json:"stock"`                // [Required] <p>Stock of the item.</p>
 }
 type GetVideoPerformanceListRequest struct {
 	Caption    *string `json:"caption,omitempty" url:"caption,omitempty"` // [Optional] <p>Description of the Shopee Video.</p>
@@ -334,17 +403,36 @@ type GetVideoPerformanceListResponseDataList struct {
 	PlacedItemSold    int64   `json:"placed_item_sold"`    // [Required] <p>Number of item sold from placed orders in the video.</p>
 	ConfirmedItemSold int64   `json:"confirmed_item_sold"` // [Required] <p>Number of item sold from confirmed orders in the video.</p>
 	FetchedDateRange  string  `json:"fetched_date_range"`  // [Required] <p>Data Date Range.</p>
+	PostType          int64   `json:"post_type"`           // [Required] <p>Post content type. 0 = video, 1 = image post (one or more images).</p>
 }
 type KeyMetric struct {
-	PlacedSales       float64 `json:"placed_sales"`        // [Required] <p>The placed value of orders from all videos in the period selected.</p>
-	ConfirmedSales    float64 `json:"confirmed_sales"`     // [Required] <p>The confirmed value of orders from all videos in the period selected.</p>
-	PlacedOrders      int64   `json:"placed_orders"`       // [Required] <p>The number of placed orders from all videos in the period selected.&nbsp;</p>
-	ConfirmedOrders   int64   `json:"confirmed_orders"`    // [Required] <p>The number of confirmed orders from all videos in the period selected.</p>
-	PlacedItemSold    int64   `json:"placed_item_sold"`    // [Required] <p>Number of item sold from placed orders in the video.</p>
-	ConfirmedItemSold int64   `json:"confirmed_item_sold"` // [Required] <p>Number of item sold from confirmed orders in the video.</p>
-	TotalViewers      int64   `json:"total_viewers"`       // [Required] <p>Number of viewers of the video.</p>
-	EffectiveViews    int64   `json:"effective_views"`     // [Required] <p>Number of views for the video that lasted for more than 3 seconds.</p>
-	AvgViewDuration   int64   `json:"avg_view_duration"`   // [Required] <p>Total watch duration per video.</p>
+	PlacedSales               float64       `json:"placed_sales"`                // [Required] <p>The placed value of orders from all videos in the period selected.</p>
+	ConfirmedSales            float64       `json:"confirmed_sales"`             // [Required] <p>The confirmed value of orders from all videos in the period selected.</p>
+	PlacedOrders              int64         `json:"placed_orders"`               // [Required] <p>The number of placed orders from all videos in the period selected.&nbsp;</p>
+	ConfirmedOrders           int64         `json:"confirmed_orders"`            // [Required] <p>The number of confirmed orders from all videos in the period selected.</p>
+	PlacedItemSold            int64         `json:"placed_item_sold"`            // [Required] <p>Number of item sold from placed orders in the video.</p>
+	ConfirmedItemSold         int64         `json:"confirmed_item_sold"`         // [Required] <p>Number of item sold from confirmed orders in the video.</p>
+	TotalViewers              int64         `json:"total_viewers"`               // [Required] <p>Number of viewers of the video.</p>
+	EffectiveViews            int64         `json:"effective_views"`             // [Required] <p>Number of views for the video that lasted for more than 3 seconds.</p>
+	AvgViewDuration           int64         `json:"avg_view_duration"`           // [Required] <p>Total watch duration per video.</p>
+	PlacedDiscoveryOrders     int64         `json:"placed_discovery_orders"`     // [Required] <p>Number of placed discovery orders from all videos in the period selected.</p>
+	PlacedDiscoverySales      float64       `json:"placed_discovery_sales"`      // [Required] <p>GMV of placed discovery orders from all videos in the period selected.</p>
+	ConfirmedDiscoveryOrders  int64         `json:"confirmed_discovery_orders"`  // [Required] <p>Number of confirmed discovery orders from all videos in the period selected.</p>
+	ConfirmedDiscoverySales   float64       `json:"confirmed_discovery_sales"`   // [Required] <p>GMV of confirmed discovery orders from all videos in the period selected.</p>
+	PlacedConversionOrders    int64         `json:"placed_conversion_orders"`    // [Required] <p>Number of placed conversion orders from all videos in the period selected.</p>
+	PlacedConversionSales     float64       `json:"placed_conversion_sales"`     // [Required] <p>GMV of placed conversion orders from all videos in the period selected.</p>
+	ConfirmedConversionOrders int64         `json:"confirmed_conversion_orders"` // [Required] <p>Number of confirmed conversion orders from all videos in the period selected.</p>
+	ConfirmedConversionSales  float64       `json:"confirmed_conversion_sales"`  // [Required] <p>GMV of confirmed conversion orders from all videos in the period selected.</p>
+	SalesTrends               []SalesTrends `json:"sales_trends"`                // [Required] <p>Sales trend by time bucket. Returned only when AMS Max offline is enabled for the query start date. May be null.</p>
+	OrderTrends               []OrderTrends `json:"order_trends"`                // [Required] <p>Order trend by time bucket. Returned only when AMS Max offline is enabled for the query start date. May be null.</p>
+	Atc                       int64         `json:"atc"`                         // [Required] <p>Number of times viewers added a product to their cart from a video during the selected period.</p>
+}
+type OrderTrends struct {
+	DateTime                 string `json:"date_time"`                  // [Required] <p>Reporting date in YYYY-MM-DD format.</p>
+	PlacedOrders             int64  `json:"placed_orders"`              // [Required] <p>Number of placed orders for the day.</p>
+	ConfirmedOrders          int64  `json:"confirmed_orders"`           // [Required] <p>Number of confirmed orders for the day.</p>
+	PlacedDiscoveryOrders    int64  `json:"placed_discovery_orders"`    // [Required] <p>Number of placed discovery orders for the day.</p>
+	ConfirmedDiscoveryOrders int64  `json:"confirmed_discovery_orders"` // [Required] <p>Number of confirmed discovery orders for the day.</p>
 }
 type PostVideoRequest struct {
 	VideoUploadIdList []string `json:"video_upload_id_list"` // [Required] <p>ID of uploaded video. Obtain from v2.media.get_video_upload_result. No more than 5.</p>
@@ -361,25 +449,56 @@ type PostVideoResponseDataSuccess struct {
 	SuccessVideoUploadId string `json:"success_video_upload_id"` // [Required] <p>The video_upload_id post successfully.</p>
 	PostId               string `json:"post_id"`                 // [Required] <p>The unique identifier for post Shopee Video.</p>
 }
+type ResponseDataListItem struct {
+	ShopId            int64  `json:"shop_id"`              // [Required] <p>ID of the authorized shop.</p>
+	ItemId            int64  `json:"item_id"`              // [Required] <p>ID of the linked product.</p>
+	ItemName          string `json:"item_name"`            // [Required] <p>Product name.</p>
+	ItemCoverImageUrl string `json:"item_cover_image_url"` // [Required] <p>Product cover URL. Empty if unavailable.</p>
+}
+type SalesTrends struct {
+	DateTime                string  `json:"date_time"`                 // [Required] <p>Reporting date in YYYY-MM-DD format.</p>
+	PlacedSales             float64 `json:"placed_sales"`              // [Required] <p>Value of placed orders for the day.</p>
+	ConfirmedSales          float64 `json:"confirmed_sales"`           // [Required] <p>Value of confirmed orders for the day.</p>
+	PlacedDiscoverySales    float64 `json:"placed_discovery_sales"`    // [Required] <p>Value of placed discovery orders for the day.</p>
+	ConfirmedDiscoverySales float64 `json:"confirmed_discovery_sales"` // [Required] <p>Value of confirmed discovery orders for the day.</p>
+}
 type ScheduledInfo struct {
 	ScheduledPost     bool  `json:"scheduled_post"`      // [Required] <p>Whether post it to Shopee Video at scheduled time.</p>
 	ScheduledPostTime int64 `json:"scheduled_post_time"` // [Required] <p>Scheduled post time, millisecond timestamp.</p>
 }
+type UpdateProductPageVideoEligibilityRequest struct {
+	Action string `json:"action"`  // [Required] <p>JSON body only. Use remove to hide the video from this shop’s product pages or undo_remove to undo its removal. You cannot select individual products.</p>
+	PostId string `json:"post_id"` // [Required] <p>JSON body only. Use the encoded video ID from get_affiliate_pdp_video_list unchanged, without leading or trailing spaces.</p>
+}
+type UpdateProductPageVideoEligibilityResponse struct {
+	BaseResponse                                               // Common response fields
+	Response     UpdateProductPageVideoEligibilityResponseData `json:"response"` // Response data
+}
+type UpdateProductPageVideoEligibilityResponseData struct {
+	PostId                   string  `json:"post_id"`                     // [Required] <p>Encoded video ID from the request.</p>
+	Action                   string  `json:"action"`                      // [Required] <p>Requested action, either remove or undo_remove.</p>
+	ProductPageDisplayStatus string  `json:"product_page_display_status"` // [Required] <p>Status after the request. removed means the shop has removed this video. available means the shop has not removed it or has undone the removal.</p>
+	ItemIdList               []int64 `json:"item_id_list"`                // [Required] <p>Distinct IDs of all products currently linked to this video in the authorized shop.</p>
+	OperationStatus          string  `json:"operation_status"`            // [Required] <p>succeeded means the status changed. unchanged means the video was already in the requested state. Both are successful results.</p>
+	UpdateTime               int64   `json:"update_time"`                 // [Required] <p>Unix timestamp in milliseconds when the status changed. For unchanged results, a repeated remove returns the original removal time if available, or 0 otherwise. A repeated undo_remove returns 0, including after a successful undo.</p>
+}
 type VideoPerformance struct {
-	Views            int64   `json:"views"`              // [Required] <p>Amount of views from the video.</p>
-	Likes            int64   `json:"likes"`              // [Required] <p>Total likes from the video.</p>
-	Comments         int64   `json:"comments"`           // [Required] <p>Total comments from the video.</p>
-	Shares           int64   `json:"shares"`             // [Required] <p>Total shares from the video.</p>
-	FollowersGrowth  int64   `json:"followers_growth"`   // [Required] <p>Amount of new followers from the Video.</p>
-	PlacedOrders     int64   `json:"placed_orders"`      // [Required] <p>Amount of product orders from the video.</p>
-	PlacedSales      float64 `json:"placed_sales"`       // [Required] <p>Amount of product sales from the video.</p>
-	UniqueBuyers     int64   `json:"unique_buyers"`      // [Required] <p>Buyers of the products in the video.</p>
-	ConversionRate   float64 `json:"conversion_rate"`    // [Required] <p>Amount of products sold from the video/amount of views from the video.</p>
-	SoldItems        int64   `json:"sold_items"`         // [Required] <p>Amount of products sold from the video.</p>
-	ProductClicks    int64   `json:"product_clicks"`     // [Required] <p>The product click value of orders for item.</p>
-	ProductClickRate float64 `json:"product_click_rate"` // [Required] <p>The product click rate value of orders for item.</p>
-	SalesPerOrder    float64 `json:"sales_per_order"`    // [Required] <p>Amount of product sales from the video/amount of product orders from the video.</p>
-	SalesPerBuyer    float64 `json:"sales_per_buyer"`    // [Required] <p>Amount of product sales from the video/amount of buyers from the video.</p>
+	Views            int64         `json:"views"`              // [Required] <p>Amount of views from the video.</p>
+	Likes            int64         `json:"likes"`              // [Required] <p>Total likes from the video.</p>
+	Comments         int64         `json:"comments"`           // [Required] <p>Total comments from the video.</p>
+	Shares           int64         `json:"shares"`             // [Required] <p>Total shares from the video.</p>
+	FollowersGrowth  int64         `json:"followers_growth"`   // [Required] <p>Amount of new followers from the Video.</p>
+	PlacedOrders     int64         `json:"placed_orders"`      // [Required] <p>Amount of product orders from the video.</p>
+	PlacedSales      float64       `json:"placed_sales"`       // [Required] <p>Amount of product sales from the video.</p>
+	UniqueBuyers     int64         `json:"unique_buyers"`      // [Required] <p>Buyers of the products in the video.</p>
+	ConversionRate   float64       `json:"conversion_rate"`    // [Required] <p>Amount of products sold from the video/amount of views from the video.</p>
+	SoldItems        int64         `json:"sold_items"`         // [Required] <p>Amount of products sold from the video.</p>
+	ProductClicks    int64         `json:"product_clicks"`     // [Required] <p>The product click value of orders for item.</p>
+	ProductClickRate float64       `json:"product_click_rate"` // [Required] <p>The product click rate value of orders for item.</p>
+	SalesPerOrder    float64       `json:"sales_per_order"`    // [Required] <p>Amount of product sales from the video/amount of product orders from the video.</p>
+	SalesPerBuyer    float64       `json:"sales_per_buyer"`    // [Required] <p>Amount of product sales from the video/amount of buyers from the video.</p>
+	OrderTrends      []OrderTrends `json:"order_trends"`       // [Required] <p>Daily order counts for the video over the latest 30-day reporting period. May be null.</p>
+	SalesTrends      []SalesTrends `json:"sales_trends"`       // [Required] <p>Daily sales for the video over the latest 30-day reporting period. May be null.</p>
 }
 type VideoTotalMetric struct {
 	PlacedSales                      float64 `json:"placed_sales"`                        // [Required] <p>The placed value of orders from all videos in the period selected.</p>
@@ -412,12 +531,13 @@ type VideoTotalMetric struct {
 	DataPeriod                       string  `json:"data_period"`                         // [Required] <p>Data offline computation time.</p>
 }
 type VideoUpload struct {
-	VideoUploadId string                `json:"video_upload_id"`     // [Required] <p>ID of uploaded video. Obtain from v2.media.get_video_upload_result.</p>
-	Caption       *string               `json:"caption,omitempty"`   // [Optional] <p>Description of the Shopee Video.</p>
-	CoverImageUrl string                `json:"cover_image_url"`     // [Required] <p>Selected cover image url of the Shopee Video. Obtain from v2.video.get_cover_list.</p>
-	ItemInfo      []VideoUploadItemInfo `json:"item_info,omitempty"` // [Optional] <p>List of products to be linked with the Shopee Video, no more than 6.</p>
-	AllowInfo     *AllowInfo            `json:"allow_info"`          // [Required] <p>Whether allow stitch and duet.</p>
-	ScheduledInfo *ScheduledInfo        `json:"scheduled_info"`      // [Required] <p>When&nbsp;scheduled_post is true, scheduled_post_time must not empty.</p><p>When&nbsp;scheduled_post is false, scheduled_post_time must empty.</p>
+	VideoUploadId string                `json:"video_upload_id"`      // [Required] <p>ID of uploaded video. Obtain from v2.media.get_video_upload_result.</p>
+	Caption       *string               `json:"caption,omitempty"`    // [Optional] <p>Description of the Shopee Video.</p>
+	CoverImageUrl string                `json:"cover_image_url"`      // [Required] <p>Selected cover image url of the Shopee Video. Obtain from v2.video.get_cover_list.</p>
+	ItemInfo      []VideoUploadItemInfo `json:"item_info,omitempty"`  // [Optional] <p>List of products to be linked with the Shopee Video, no more than 6.</p>
+	AllowInfo     *AllowInfo            `json:"allow_info"`           // [Required] <p>Whether allow stitch and duet.</p>
+	ScheduledInfo *ScheduledInfo        `json:"scheduled_info"`       // [Required] <p>When&nbsp;scheduled_post is true, scheduled_post_time must not empty.</p><p>When&nbsp;scheduled_post is false, scheduled_post_time must empty.</p>
+	AigcLabel     *bool                 `json:"aigc_label,omitempty"` // [Optional] <p>Indicates whether the video contains AI-generated or AI-assisted content, such as visuals, voice, avatars, or scripts. Set to true if it does; otherwise, set to false. An AI label will be shown to viewers when set to true. Omit this field to keep the current label for this video.</p>
 }
 type VideoUploadItemInfo struct {
 	ItemId         int64   `json:"item_id"`                    // [Required] <p>Shopee's unique identifier for an item.</p>
