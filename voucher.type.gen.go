@@ -108,19 +108,25 @@ type UpdateVoucherResponseData struct {
 	VoucherId int64 `json:"voucher_id"` // [Required] The unique identifier of the voucher which is being updated.
 }
 type Voucher struct {
-	VoucherId        int64   `json:"voucher_id"`         // [Required] The unique identifier for a voucher.
-	VoucherCode      string  `json:"voucher_code"`       // [Required] Voucher Code
-	VoucherName      string  `json:"voucher_name"`       // [Required] Voucher Name
-	VoucherType      int64   `json:"voucher_type"`       // [Required] The type of the voucher. The available values are: 1: shop voucher, 2: product voucher.
-	RewardType       int64   `json:"reward_type"`        // [Required] The reward type of the voucher. The available values are: 1: fix_amount voucher, 2: discount_percentage voucher, 3: coin_cashback voucher.
-	UsageQuantity    int64   `json:"usage_quantity"`     // [Required] The number of times for this particular voucher could be used.
-	CurrentUsage     int64   `json:"current_usage"`      // [Required] Up till now, how many times has this particular voucher already been used.
-	StartTime        int64   `json:"start_time"`         // [Required] The timing from when the voucher is valid; so buyer is allowed to claim and to use.
-	EndTime          int64   `json:"end_time"`           // [Required] The timing until when the voucher is still valid. Any time after this end_time, buyer is not allowed to claim or to use.
-	IsAdmin          bool    `json:"is_admin"`           // [Required] If the voucher is created by Shopee or not.
-	VoucherPurpose   int64   `json:"voucher_purpose"`    // [Required] The use case for the voucher. The available values are: 0: normal; 1: welcome, 2: referral; 3: shop_follow; 4:shop_game, 5: free_gift, 6: membership
-	DiscountAmount   float64 `json:"discount_amount"`    // [Required] The discount amount set for this particular voucher. Only when it is a fix amount voucher, api will return a value.
-	Percentage       int64   `json:"percentage"`         // [Required] The discount percentage set for this particular voucher. Only when it is a discount percentage voucher or coins cashback voucher, api will return a value.
-	CmtVoucherStatus int64   `json:"cmt_voucher_status"` // [Required] The voucher status in CMT. The available values are: 1:review, 2: approved, 3:reject. Only when this voucher is attending CMT campaign and not being rejected, api will return a value.
-	DisplayStartTime int64   `json:"display_start_time"` // [Required] The timing of when voucher is displayed on shop pages; so buyer is allowed to claim.
+	VoucherId          int64       `json:"voucher_id"`           // [Required] The unique identifier for a voucher.
+	VoucherCode        string      `json:"voucher_code"`         // [Required] Voucher Code
+	VoucherName        string      `json:"voucher_name"`         // [Required] Voucher Name
+	VoucherType        int64       `json:"voucher_type"`         // [Required] The type of the voucher. The available values are: 1: shop voucher, 2: product voucher.
+	RewardType         int64       `json:"reward_type"`          // [Required] The reward type of the voucher. The available values are: 1: fix_amount voucher, 2: discount_percentage voucher, 3: coin_cashback voucher.
+	UsageQuantity      int64       `json:"usage_quantity"`       // [Required] The number of times for this particular voucher could be used.
+	CurrentUsage       int64       `json:"current_usage"`        // [Required] Up till now, how many times has this particular voucher already been used.
+	StartTime          int64       `json:"start_time"`           // [Required] The timing from when the voucher is valid; so buyer is allowed to claim and to use.
+	EndTime            int64       `json:"end_time"`             // [Required] The timing until when the voucher is still valid. Any time after this end_time, buyer is not allowed to claim or to use.
+	IsAdmin            bool        `json:"is_admin"`             // [Required] If the voucher is created by Shopee or not.
+	VoucherPurpose     int64       `json:"voucher_purpose"`      // [Required] The use case for the voucher. The available values are: 0: normal; 1: welcome, 2: referral; 3: shop_follow; 4:shop_game, 5: free_gift, 6: membership
+	DiscountAmount     float64     `json:"discount_amount"`      // [Required] The discount amount set for this particular voucher. Only when it is a fix amount voucher, api will return a value.
+	Percentage         int64       `json:"percentage"`           // [Required] The discount percentage set for this particular voucher. Only when it is a discount percentage voucher or coins cashback voucher, api will return a value.
+	CmtVoucherStatus   int64       `json:"cmt_voucher_status"`   // [Required] The voucher status in CMT. The available values are: 1:review, 2: approved, 3:reject. Only when this voucher is attending CMT campaign and not being rejected, api will return a value.
+	DisplayStartTime   int64       `json:"display_start_time"`   // [Required] The timing of when voucher is displayed on shop pages; so buyer is allowed to claim.
+	DisplayChannelList interface{} `json:"display_channel_list"` // [Required]
+	ItemIdList         interface{} `json:"item_id_list"`         // [Required]
+	MaxPrice           interface{} `json:"max_price"`            // [Required]
+	MinBasketPrice     interface{} `json:"min_basket_price"`     // [Required]
+	TargetVoucher      interface{} `json:"target_voucher"`       // [Required]
+	Usecase            interface{} `json:"usecase"`              // [Required]
 }

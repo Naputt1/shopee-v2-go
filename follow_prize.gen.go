@@ -21,7 +21,7 @@ type FollowPrizeService interface {
 	// Path: /api/v2/follow_prize/get_follow_prize_detail
 	// https://open.shopee.com/documents/v2/v2.follow_prize.get_follow_prize_detail?module=113&type=1
 	GetFollowPrizeDetail(ctx context.Context, sid uint64, mid uint64, tok string, req GetFollowPrizeDetailRequest) (*GetFollowPrizeDetailResponse, error)
-	// GetFollowPrizeList OpenAPI get_follow_prize_list
+	// GetFollowPrizeList {"content":"<p>OpenAPI get_follow_prize_list</p>","raw_content":[{"name":"paragraph","children":[{"data":"OpenAPI get_follow_prize_list"}]}]}
 	// Path: /api/v2/follow_prize/get_follow_prize_list
 	// https://open.shopee.com/documents/v2/v2.follow_prize.get_follow_prize_list?module=113&type=1
 	GetFollowPrizeList(ctx context.Context, sid uint64, mid uint64, tok string, req GetFollowPrizeListRequest) (*GetFollowPrizeListResponse, error)
@@ -75,7 +75,7 @@ func (s *FollowPrizeServiceOp[T]) GetFollowPrizeDetail(ctx context.Context, sid 
 	return resp, err
 }
 
-// GetFollowPrizeList OpenAPI get_follow_prize_list
+// GetFollowPrizeList {"content":"<p>OpenAPI get_follow_prize_list</p>","raw_content":[{"name":"paragraph","children":[{"data":"OpenAPI get_follow_prize_list"}]}]}
 // Path: /api/v2/follow_prize/get_follow_prize_list
 // https://open.shopee.com/documents/v2/v2.follow_prize.get_follow_prize_list?module=113&type=1
 func (s *FollowPrizeServiceOp[T]) GetFollowPrizeList(ctx context.Context, sid uint64, mid uint64, tok string, req GetFollowPrizeListRequest) (*GetFollowPrizeListResponse, error) {

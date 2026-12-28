@@ -19,14 +19,15 @@ type Activity struct {
 	RefundAmount    string          `json:"refund_amount"`    // [Required] <p>item's refund amount for bundle deal cases, only for shops whitelisted for Partial Qty RR.</p>
 }
 type ActivityItems struct {
-	ItemId            int64  `json:"item_id"`            // [Required] The id of item.
-	VariationId       int64  `json:"variation_id"`       // [Required] Shopee's unique identifier for a variation of an item.
-	QuantityPurchased int64  `json:"quantity_purchased"` // [Required] item's quantity purchase
-	OriginalPrice     string `json:"original_price"`     // [Required] item's origin price
+	ItemId            int64       `json:"item_id"`            // [Required] The id of item.
+	VariationId       int64       `json:"variation_id"`       // [Required] Shopee's unique identifier for a variation of an item.
+	QuantityPurchased int64       `json:"quantity_purchased"` // [Required] item's quantity purchase
+	OriginalPrice     string      `json:"original_price"`     // [Required] item's origin price
+	Amount            interface{} `json:"amount"`             // [Required]
 }
 type BuyerVideos struct {
-	ThumbnailUrl string `json:"thumbnail_url"` // [Required] <p>The thumbnail url of video</p>
-	VideoUrl     string `json:"video_url"`     // [Required] <p>The url of video</p>
+	ThumbnailUrl string `json:"thumbnail_url"` // [Required]
+	VideoUrl     string `json:"video_url"`     // [Required]
 }
 type CancelDisputeRequest struct {
 	Email    string `json:"email"`     // [Required] <p>The operator's email address. For operation record keeping purposes (same as v2.returns.dispute API).</p>
@@ -53,6 +54,7 @@ type ConfirmResponse struct {
 }
 type ConfirmResponseData struct {
 	ReturnSn string `json:"return_sn"` // [Required] The identifier for an API request for error tracking
+	Msg      string `json:"msg"`       // [Required]
 }
 type ConvertImageRequest struct {
 	ReturnSn    string      `json:"return_sn"`    // [Required] <p>The serial number of return.<br /></p>
@@ -67,7 +69,7 @@ type ConvertImageResponseData struct {
 	Thumbnail string `json:"thumbnail"` // [Required] <p>The image thumbnail.</p>
 }
 type DisputeReason struct {
-	DisputeReason      string           `json:"dispute_reason"`       // [Required] <p>The dispute_reason for one specific case. See Data Definition - DisputeReason.<br /></p>
+	DisputeReason      interface{}      `json:"dispute_reason"`       // [Required] <p>The dispute_reason for one specific case. See Data Definition - DisputeReason.<br /></p>
 	DisputeRequirement string           `json:"dispute_requirement"`  // [Required] <p>Indicate the importance of uploading required proof.<br /></p>
 	SampleEvidence     []SampleEvidence `json:"sample_evidence"`      // [Required] <p>The URL of sample evidence to upload.<br /></p>
 	EvidenceModuleList []EvidenceModule `json:"evidence_module_list"` // [Required] <p>The associated evidence module list for current dispute reason.</p>
@@ -98,12 +100,13 @@ type EvidenceModule struct {
 	IsRequired  bool   `json:"is_required"`  // [Required] <p>Indicate if current evidence module is mandatory or not.<br /></p>
 }
 type FollowUpAction struct {
-	ItemId               int64    `json:"item_id"`                 // [Required] <p>Unique identifier of the item.</p>
-	ModelId              int64    `json:"model_id"`                // [Required] <p>Unique identifier of the model under the item.</p>
-	Qty                  int64    `json:"qty"`                     // [Required] <p>Quantity of items or models under the same current status.</p>
-	CurrentStatus        int64    `json:"current_status"`          // [Required] <p>Current status for the item/model within the warehouse.</p><p><br /></p><p>Applicable values:</p><p>1：Dispose</p><p>2：Return to Seller</p><p>7：Received and Putaway</p><p>8：Return to Buyer</p><p>9：Shortage</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, the following values will not be returned for now, and will be returned once Resell becomes applicable to Return Refund parcels in the future:</p><p>3：Putaway for Resell</p><p>4：Resell Outbound</p><p>5：Resell Failed</p><p>6：Resell Exit</p>
-	RelatedOrderSnList   []string `json:"related_order_sn_list"`   // [Required] <p>List of order_sn generated from the Resell process. Returned only when current_status = 4 (Resell Outbound).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>
-	ResellFailedNextStep string   `json:"resell_failed_next_step"` // [Required] <p>Next step after a Resell failure. Returned only when current_status = 5 (Resell Failed).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>
+	ItemId                   int64       `json:"item_id"`                      // [Required] <p>Unique identifier of the item.</p>
+	ModelId                  int64       `json:"model_id"`                     // [Required] <p>Unique identifier of the model under the item.</p>
+	Qty                      int64       `json:"qty"`                          // [Required] <p>Quantity of items or models under the same current status.</p>
+	CurrentStatus            int64       `json:"current_status"`               // [Required] <p>Current status for the item/model within the warehouse.</p><p><br /></p><p>Applicable values:</p><p>1：Dispose</p><p>2：Return to Seller</p><p>7：Received and Putaway</p><p>8：Return to Buyer</p><p>9：Shortage</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, the following values will not be returned for now, and will be returned once Resell becomes applicable to Return Refund parcels in the future:</p><p>3：Putaway for Resell</p><p>4：Resell Outbound</p><p>5：Resell Failed</p><p>6：Resell Exit</p>
+	RelatedOrderSnList       []string    `json:"related_order_sn_list"`        // [Required] <p>List of order_sn generated from the Resell process. Returned only when current_status = 4 (Resell Outbound).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>
+	ResellFailedNextStep     string      `json:"resell_failed_next_step"`      // [Required] <p>Next step after a Resell failure. Returned only when current_status = 5 (Resell Failed).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>
+	ResellFailedNextStepEnum interface{} `json:"resell_failed_next_step_enum"` // [Required]
 }
 type GetAvailableSolutionsRequest struct {
 	ReturnSn string `json:"return_sn" url:"return_sn"` // [Required] The serial number of return.
@@ -172,20 +175,22 @@ type GetReturnDetailResponseData struct {
 	IsRefundAmountAdjusted              bool                              `json:"is_refund_amount_adjusted"`               // [Required] <p>To indicate whether the actual refund amount is less than the maximum allowable refund.</p>
 	ShippingFeeResponsibility           string                            `json:"shipping_fee_responsibility"`             // [Required] <p><b>[Only for Local BR Sellers]&nbsp;</b>To indicate the party responsible for the applicable shipping fees before accounting for Shopee Easy Return Programme coverage.&nbsp;Applicable Values: Pending, Seller, Shopee</p>
 	ShippingFeeResponsibilityReason     string                            `json:"shipping_fee_responsibility_reason"`      // [Required] <p><b>[Only for Local BR Sellers]&nbsp;</b>To indicate the reason corresponding to the Shipping Fee Responsibility. Applicable values: See Data Definition- Shipping Fee Responsibility Reason</p>
+	HotListingOrder                     bool                              `json:"hot_listing_order"`                       // [Required]
 }
 type GetReturnDetailResponseDataItem struct {
-	ModelId      int64    `json:"model_id"`       // [Required] Shopee's unique identifier for a variation of an item.
-	Name         string   `json:"name"`           // [Required] Name of item in local language.
-	Images       []string `json:"images"`         // [Required] Image URLs of item.
-	Amount       int64    `json:"amount"`         // [Required] Amount of this item.
-	ItemPrice    float64  `json:"item_price"`     // [Required] The price of item.
-	IsAddOnDeal  bool     `json:"is_add_on_deal"` // [Required] To indicate if this item belongs to an addon deal.
-	IsMainItem   bool     `json:"is_main_item"`   // [Required] To indicate if this item is main item or sub item. True means main item, false means sub item.
-	AddOnDealId  int64    `json:"add_on_deal_id"` // [Required] The unique identity of an addon deal.
-	ItemId       int64    `json:"item_id"`        // [Required] The id of item.
-	ItemSku      string   `json:"item_sku"`       // [Required] The sku of item.
-	VariationSku string   `json:"variation_sku"`  // [Required] the variation sku of item
-	RefundAmount float64  `json:"refund_amount"`  // [Required] <p>item's refund amount.&nbsp;only for shops whitelisted for Partial Qty RR.</p><p>If not available, refer to item_price</p>
+	ModelId        int64    `json:"model_id"`         // [Required] Shopee's unique identifier for a variation of an item.
+	Name           string   `json:"name"`             // [Required] Name of item in local language.
+	Images         []string `json:"images"`           // [Required] Image URLs of item.
+	Amount         int64    `json:"amount"`           // [Required] Amount of this item.
+	ItemPrice      float64  `json:"item_price"`       // [Required] The price of item.
+	IsAddOnDeal    bool     `json:"is_add_on_deal"`   // [Required] To indicate if this item belongs to an addon deal.
+	IsMainItem     bool     `json:"is_main_item"`     // [Required] To indicate if this item is main item or sub item. True means main item, false means sub item.
+	AddOnDealId    int64    `json:"add_on_deal_id"`   // [Required] The unique identity of an addon deal.
+	ItemId         int64    `json:"item_id"`          // [Required] The id of item.
+	ItemSku        string   `json:"item_sku"`         // [Required] The sku of item.
+	VariationSku   string   `json:"variation_sku"`    // [Required] the variation sku of item
+	RefundAmount   float64  `json:"refund_amount"`    // [Required] <p>item's refund amount.&nbsp;only for shops whitelisted for Partial Qty RR.</p><p>If not available, refer to item_price</p>
+	HotListingItem bool     `json:"hot_listing_item"` // [Required]
 }
 type GetReturnDisputeReasonRequest struct {
 	ReturnSn string `json:"return_sn" url:"return_sn"` // [Required] <p>The serial number of return.</p>
@@ -305,57 +310,66 @@ type ResponseDataImage struct {
 	Thumbnail string `json:"thumbnail"` // [Required] <p>The proof image&nbsp;thumbnail.</p>
 }
 type Return struct {
-	Image                     []string         `json:"image"`                       // [Required] Image URLs of return.
-	Reason                    string           `json:"reason"`                      // [Required] <p>Indicates the original return reason submitted by the buyer when initiating the return request.</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason.</p><p><br /></p><p>Note: There may be cases where Shopee Agent updates the return request with a "Reassessed Return Reason" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;If the platform updates the return reason during this process, the reassessed outcome will be provided separately in the&nbsp;<b>reassessed_request_reason</b>&nbsp;field.</p>
-	TextReason                string           `json:"text_reason"`                 // [Required] Reason that buyer provide.
-	ReassessedRequestReason   string           `json:"reassessed_request_reason"`   // [Required] <p>Indicates the return reason reassessed by the platform as more suitable.</p><p><br /></p><p>There may be cases where Shopee Agent updates the return request with a "Reassessed Return Reason" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason. If no reassessment has been made, the value will be NONE.</p>
-	ReturnSn                  string           `json:"return_sn"`                   // [Required] The serial number of return.
-	RefundAmount              float64          `json:"refund_amount"`               // [Required] Amount of the refund.
-	Currency                  string           `json:"currency"`                    // [Required] Currency of the return.
-	CreateTime                int64            `json:"create_time"`                 // [Required] The time of return create.
-	UpdateTime                int64            `json:"update_time"`                 // [Required] The time of modify return.
-	Status                    string           `json:"status"`                      // [Required] Enumerated type that defines the current status of the return. Applicable values: See Data Definition- ReturnStatus.
-	DueDate                   int64            `json:"due_date"`                    // [Required] The last time seller deal with this return.
-	TrackingNumber            string           `json:"tracking_number"`             // [Required] The tracking number assigned by the shipping carrier for item shipment.
-	DisputeReason             []string         `json:"dispute_reason"`              // [Required] The reason of seller dispute return. While the return has been disputed, this field is useful. Applicable values: See Data Definition- ReturnDisputeReason.
-	DisputeTextReason         []string         `json:"dispute_text_reason"`         // [Required] The reason that seller provide. While the return has been disputed, this field is useful.
-	NeedsLogistics            bool             `json:"needs_logistics"`             // [Required] Items to be sent back to seller. Can be either integrated/non-integrated.
-	AmountBeforeDiscount      float64          `json:"amount_before_discount"`      // [Required] Order price before discount.
-	User                      *User            `json:"user"`                        // [Required]
-	Item                      []ReturnItem     `json:"item"`                        // [Required]
-	OrderSn                   string           `json:"order_sn"`                    // [Required] Shopee's unique identifier for an order.
-	ReturnShipDueDate         int64            `json:"return_ship_due_date"`        // [Required] The due date for buyer to ship order.
-	ReturnSellerDueDate       int64            `json:"return_seller_due_date"`      // [Required] The due date for seller to deal with this return when buyer have shipped order.
-	NegotiationStatus         string           `json:"negotiation_status"`          // [Required] Counter status. See "Data Definition - NegotiationStatus"
-	SellerProofStatus         string           `json:"seller_proof_status"`         // [Required] <p>Proof status. See "Data Definition - SellerProofStatus"</p>
-	SellerCompensationStatus  string           `json:"seller_compensation_status"`  // [Required] Compensation status. See "Data Definition - SellerCompensationStatus"
-	ReturnRefundType          string           `json:"return_refund_type"`          // [Required] <p>To indicate whether the return is RRBOC (Return/Refund request raised before Order Complete) or RRAOC&nbsp;(Return/Refund request raised after Order Complete).<br /></p>
-	ReturnSolution            int64            `json:"return_solution"`             // [Required] <p>To indicate the most updated solution of the Return/Refund request (NOTE: this is not the solution during negotiation). Applicable value:&nbsp;</p><p>- 0: Return and Refund</p><p>- 1: Refund Only</p>
-	IsSellerArrange           bool             `json:"is_seller_arrange"`           // [Required] <p>To indicate whether the return_sn is using the “Seller Arrange” return method. This would only be True for TW and BR.</p>
-	IsShippingProofMandatory  bool             `json:"is_shipping_proof_mandatory"` // [Required] <p>To indicate whether uploading shipping proof is mandatory for seller to confirm "Arrange Pickup" when is_seller_arrange = true.</p>
-	ReturnRefundRequestType   int64            `json:"return_refund_request_type"`  // [Required] <p>To indicate the type of return refund request, whether it is a Normal RR request, an In-transit RR request, and a Return on the Spot:&nbsp;</p><p style>0:&nbsp;Normal RR (RR is raised by the buyer after delivery done / estimated delivery date)</p><p style>1: In-transit RR (RR is raised by the buyer while item is still in-transit to buyer)</p><p style>2: Return-on-the-Spot (RR is raised by the driver after buyer rejected parcel at delivery)</p><p><br /></p><p>For more details, see Data Definition- Return Refund Request Type.</p>
-	ValidationType            string           `json:"validation_type"`             // [Required] <p>To indicate whether seller or warehouse will expect to receive the return parcel from buyer and validate the condition of the parcel:&nbsp;</p><p>- seller_validation&nbsp;</p><p>- warehouse_validation</p><p><br /></p><p>For more details, see Data Definition- ValidationType.</p>
-	IsArrivedAtWarehouse      int64            `json:"is_arrived_at_warehouse"`     // [Required] <p><b>[Only for validation_type =&nbsp;warehouse_validation]</b> Indicates the parcel’s check-in status at the warehouse. This field helps sellers quickly determine whether the parcel has arrived at the warehouse or has been rejected.&nbsp;</p><p><br /></p><p>Applicable values:</p><p>1: Pending Inbound</p><p>2: Rejected</p><p>3: Inbound</p><p>4: Cancelled</p>
-	FollowUpActionList        []FollowUpAction `json:"follow_up_action_list"`       // [Required] <p><b>[Only for validation_type =&nbsp;warehouse_validation]</b>&nbsp;Warehouse handling actions for each item in the parcel.</p>
-	IsPartialQuantityReturn   bool             `json:"is_partial_quantity_return"`  // [Required] <p>To indicate whether the return includes items with partial quantities.</p>
-	IsRefundAmountAdjusted    bool             `json:"is_refund_amount_adjusted"`   // [Required] <p>To indicate whether the actual refund amount is less than the maximum allowable refund.</p>
-	ShippingFeeResponsibility string           `json:"shipping_fee_responsibility"` // [Required] <p><b>[Only for Local BR Sellers]</b>&nbsp;To indicate the party responsible for the applicable shipping fees before accounting for Shopee Easy Return Programme coverage. Applicable Values: Pending, Seller, Shopee</p>
+	Image                     []string           `json:"image"`                       // [Required] Image URLs of return.
+	Reason                    string             `json:"reason"`                      // [Required] <p>Indicates the original return reason submitted by the buyer when initiating the return request.</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason.</p><p><br /></p><p>Note: There may be cases where Shopee Agent updates the return request with a "Reassessed Return Reason" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;If the platform updates the return reason during this process, the reassessed outcome will be provided separately in the&nbsp;<b>reassessed_request_reason</b>&nbsp;field.</p>
+	TextReason                string             `json:"text_reason"`                 // [Required] Reason that buyer provide.
+	ReassessedRequestReason   string             `json:"reassessed_request_reason"`   // [Required] <p>Indicates the return reason reassessed by the platform as more suitable.</p><p><br /></p><p>There may be cases where Shopee Agent updates the return request with a "Reassessed Return Reason" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason. If no reassessment has been made, the value will be NONE.</p>
+	ReturnSn                  string             `json:"return_sn"`                   // [Required] The serial number of return.
+	RefundAmount              float64            `json:"refund_amount"`               // [Required] Amount of the refund.
+	Currency                  string             `json:"currency"`                    // [Required] Currency of the return.
+	CreateTime                int64              `json:"create_time"`                 // [Required] The time of return create.
+	UpdateTime                int64              `json:"update_time"`                 // [Required] The time of modify return.
+	Status                    string             `json:"status"`                      // [Required] Enumerated type that defines the current status of the return. Applicable values: See Data Definition- ReturnStatus.
+	DueDate                   int64              `json:"due_date"`                    // [Required] The last time seller deal with this return.
+	TrackingNumber            string             `json:"tracking_number"`             // [Required] The tracking number assigned by the shipping carrier for item shipment.
+	DisputeReason             []string           `json:"dispute_reason"`              // [Required] The reason of seller dispute return. While the return has been disputed, this field is useful. Applicable values: See Data Definition- ReturnDisputeReason.
+	DisputeTextReason         []string           `json:"dispute_text_reason"`         // [Required] The reason that seller provide. While the return has been disputed, this field is useful.
+	NeedsLogistics            bool               `json:"needs_logistics"`             // [Required] Items to be sent back to seller. Can be either integrated/non-integrated.
+	AmountBeforeDiscount      float64            `json:"amount_before_discount"`      // [Required] Order price before discount.
+	User                      *User              `json:"user"`                        // [Required]
+	Item                      []ReturnItem       `json:"item"`                        // [Required]
+	OrderSn                   string             `json:"order_sn"`                    // [Required] Shopee's unique identifier for an order.
+	ReturnShipDueDate         int64              `json:"return_ship_due_date"`        // [Required] The due date for buyer to ship order.
+	ReturnSellerDueDate       int64              `json:"return_seller_due_date"`      // [Required] The due date for seller to deal with this return when buyer have shipped order.
+	NegotiationStatus         string             `json:"negotiation_status"`          // [Required] Counter status. See "Data Definition - NegotiationStatus"
+	SellerProofStatus         string             `json:"seller_proof_status"`         // [Required] <p>Proof status. See "Data Definition - SellerProofStatus"</p>
+	SellerCompensationStatus  string             `json:"seller_compensation_status"`  // [Required] Compensation status. See "Data Definition - SellerCompensationStatus"
+	ReturnRefundType          string             `json:"return_refund_type"`          // [Required] <p>To indicate whether the return is RRBOC (Return/Refund request raised before Order Complete) or RRAOC&nbsp;(Return/Refund request raised after Order Complete).<br /></p>
+	ReturnSolution            int64              `json:"return_solution"`             // [Required] <p>To indicate the most updated solution of the Return/Refund request (NOTE: this is not the solution during negotiation). Applicable value:&nbsp;</p><p>- 0: Return and Refund</p><p>- 1: Refund Only</p>
+	IsSellerArrange           bool               `json:"is_seller_arrange"`           // [Required] <p>To indicate whether the return_sn is using the “Seller Arrange” return method. This would only be True for TW and BR.</p>
+	IsShippingProofMandatory  bool               `json:"is_shipping_proof_mandatory"` // [Required] <p>To indicate whether uploading shipping proof is mandatory for seller to confirm "Arrange Pickup" when is_seller_arrange = true.</p>
+	ReturnRefundRequestType   int64              `json:"return_refund_request_type"`  // [Required] <p>To indicate the type of return refund request, whether it is a Normal RR request, an In-transit RR request, and a Return on the Spot:&nbsp;</p><p style>0:&nbsp;Normal RR (RR is raised by the buyer after delivery done / estimated delivery date)</p><p style>1: In-transit RR (RR is raised by the buyer while item is still in-transit to buyer)</p><p style>2: Return-on-the-Spot (RR is raised by the driver after buyer rejected parcel at delivery)</p><p><br /></p><p>For more details, see Data Definition- Return Refund Request Type.</p>
+	ValidationType            string             `json:"validation_type"`             // [Required] <p>To indicate whether seller or warehouse will expect to receive the return parcel from buyer and validate the condition of the parcel:&nbsp;</p><p>- seller_validation&nbsp;</p><p>- warehouse_validation</p><p><br /></p><p>For more details, see Data Definition- ValidationType.</p>
+	IsArrivedAtWarehouse      int64              `json:"is_arrived_at_warehouse"`     // [Required] <p><b>[Only for validation_type =&nbsp;warehouse_validation]</b> Indicates the parcel’s check-in status at the warehouse. This field helps sellers quickly determine whether the parcel has arrived at the warehouse or has been rejected.&nbsp;</p><p><br /></p><p>Applicable values:</p><p>1: Pending Inbound</p><p>2: Rejected</p><p>3: Inbound</p><p>4: Cancelled</p>
+	FollowUpActionList        []FollowUpAction   `json:"follow_up_action_list"`       // [Required] <p><b>[Only for validation_type =&nbsp;warehouse_validation]</b>&nbsp;Warehouse handling actions for each item in the parcel.</p>
+	IsPartialQuantityReturn   bool               `json:"is_partial_quantity_return"`  // [Required] <p>To indicate whether the return includes items with partial quantities.</p>
+	IsRefundAmountAdjusted    bool               `json:"is_refund_amount_adjusted"`   // [Required] <p>To indicate whether the actual refund amount is less than the maximum allowable refund.</p>
+	ShippingFeeResponsibility string             `json:"shipping_fee_responsibility"` // [Required] <p><b>[Only for Local BR Sellers]</b>&nbsp;To indicate the party responsible for the applicable shipping fees before accounting for Shopee Easy Return Programme coverage. Applicable Values: Pending, Seller, Shopee</p>
+	HotListingOrder           bool               `json:"hot_listing_order"`           // [Required]
+	Negotiation               *ReturnNegotiation `json:"negotiation"`                 // [Required]
+	SellerEvidenceDeadline    interface{}        `json:"seller_evidence_deadline"`    // [Required]
+	BuyerVideos               []BuyerVideos      `json:"buyer_videos"`                // [Required]
 }
 type ReturnAddress struct {
 	WhsId string `json:"whs_id"` // [Required] <p>To indicate the warehouse id where item will be returned to.&nbsp;<br /></p><p><br /></p><p>Return warehouse address identifier. It should be unique for every warehouse address.</p><p>Only available when return address is&nbsp;warehouse.</p><p><br /></p><p>For fulfillment by Shopee (FBS) &amp; multi warehouse sellers, R/R orders will be returned back to the nearest warehouse of buyer address instead of going back to only 1 default return address like a normal seller.If it's a normal seller, then the field will be response empty.<br /></p>
 }
 type ReturnItem struct {
-	ModelId      int64    `json:"model_id"`       // [Required] Shopee's unique identifier for a variation of an item.
-	Name         string   `json:"name"`           // [Required] Name of item in local language.
-	Images       []string `json:"images"`         // [Required] Image URLs of item.
-	Amount       int64    `json:"amount"`         // [Required] Amount of this item.
-	ItemPrice    float64  `json:"item_price"`     // [Required] The price of item.
-	IsAddOnDeal  bool     `json:"is_add_on_deal"` // [Required] To indicate if this item belongs to an addon deal.
-	IsMainItem   bool     `json:"is_main_item"`   // [Required] To indicate if this item is main item or sub item. True means main item, false means sub item.
-	AddOnDealId  int64    `json:"add_on_deal_id"` // [Required] The unique identity of an addon deal.
-	ItemId       int64    `json:"item_id"`        // [Required] The id of item.
-	ItemSku      string   `json:"item_sku"`       // [Required] The sku of item.
-	VariationSku string   `json:"variation_sku"`  // [Required] The variation sku of item
+	ModelId        int64       `json:"model_id"`         // [Required] Shopee's unique identifier for a variation of an item.
+	Name           string      `json:"name"`             // [Required] Name of item in local language.
+	Images         []string    `json:"images"`           // [Required] Image URLs of item.
+	Amount         int64       `json:"amount"`           // [Required] Amount of this item.
+	ItemPrice      float64     `json:"item_price"`       // [Required] The price of item.
+	IsAddOnDeal    bool        `json:"is_add_on_deal"`   // [Required] To indicate if this item belongs to an addon deal.
+	IsMainItem     bool        `json:"is_main_item"`     // [Required] To indicate if this item is main item or sub item. True means main item, false means sub item.
+	AddOnDealId    int64       `json:"add_on_deal_id"`   // [Required] The unique identity of an addon deal.
+	ItemId         int64       `json:"item_id"`          // [Required] The id of item.
+	ItemSku        string      `json:"item_sku"`         // [Required] The sku of item.
+	VariationSku   string      `json:"variation_sku"`    // [Required] The variation sku of item
+	HotListingItem bool        `json:"hot_listing_item"` // [Required]
+	RefundAmount   interface{} `json:"refund_amount"`    // [Required]
+}
+type ReturnNegotiation struct {
+	LatestSolution string `json:"latest_solution"` // [Required]
 }
 type ReturnPickupAddress struct {
 	Address  string `json:"address"`  // [Required] <p>To indicate receiver's address</p>
@@ -369,8 +383,9 @@ type ReturnPickupAddress struct {
 	Zipcode  string `json:"zipcode"`  // [Required] <p>To indicate receiver's zip code<br /></p>
 }
 type ReverseLogisticsCarrier struct {
-	ReverseLogisticsCarrierId   int64  `json:"reverse_logistics_carrier_id"`   // [Required] <p>To indicate the id of the non-integrated reverse logistics channel used by seller.</p>
-	ReverseLogisticsCarrierName string `json:"reverse_logistics_carrier_name"` // [Required] <p>To indicate the selected carrier name from the list of carrier names provided.</p>
+	ReverseLogisticsCarrierId   int64                  `json:"reverse_logistics_carrier_id"`   // [Required] <p>To indicate the id of the non-integrated reverse logistics channel used by seller.</p>
+	ReverseLogisticsCarrierName string                 `json:"reverse_logistics_carrier_name"` // [Required] <p>To indicate the selected carrier name from the list of carrier names provided.</p>
+	ShippingProof               *ShippingProofTemplate `json:"shipping_proof"`                 // [Required]
 }
 type SampleEvidence struct {
 	Type      int64  `json:"type"`      // [Required] <p>The type of sample evidence. Applicable value:&nbsp;</p><p>- 1: Image</p>
@@ -378,18 +393,18 @@ type SampleEvidence struct {
 	Thumbnail string `json:"thumbnail"` // [Required] <p>The link of the thumbnail of sample evidence.</p>
 }
 type SellerCompensation struct {
-	SellerCompensationStatus  string              `json:"seller_compensation_status"`   // [Required] To indicate whether the seller is eligible for raising a compensation request. See "Data Definition - SellerCompensationStatus"
-	SellerCompensationDueDate int64               `json:"seller_compensation_due_date"` // [Required] To indicate the deadline for requesting the compensation
-	CompensationAmount        float64             `json:"compensation_amount"`          // [Required] To indicate the compensation amount that the agent decided
-	CompensationAmountList    *CompensationAmount `json:"compensation_amount_list"`     // [Required]
+	SellerCompensationStatus  string               `json:"seller_compensation_status"`   // [Required] To indicate whether the seller is eligible for raising a compensation request. See "Data Definition - SellerCompensationStatus"
+	SellerCompensationDueDate int64                `json:"seller_compensation_due_date"` // [Required] To indicate the deadline for requesting the compensation
+	CompensationAmount        float64              `json:"compensation_amount"`          // [Required] To indicate the compensation amount that the agent decided
+	CompensationAmountList    []CompensationAmount `json:"compensation_amount_list"`     // [Required]
 }
 type SellerProof struct {
 	SellerProofStatus      string `json:"seller_proof_status"`      // [Required] <p>To indicate whether the seller needs to provide evidence when the return status is RETURN_JUDING, RETURN_SELLER_DISPUTE and RETURN_ACCEPTED. Applicable values: See Data Definition- SellerProofStatus.</p>
 	SellerEvidenceDeadline int64  `json:"seller_evidence_deadline"` // [Required] <p>To indicate the deadline for submitting the evidence.</p>
 }
 type ShippingProofTemplate struct {
-	IsTrackingNumberRequired     bool `json:"is_tracking_number_required"`      // [Required] <p>To indicate whether it is mandatory to provide tracking number when uploading shipping proof.</p>
-	IsShippingImageFileMandatory bool `json:"is_shipping_image_file_mandatory"` // [Required] <p>To indicate whether it is mandatory to provide shipping image file(s) when uploading shipping proof.</p>
+	IsShippingImageFileMandatory bool `json:"is_shipping_image_file_mandatory"` // [Required]
+	IsTrackingNumberRequired     bool `json:"is_tracking_number_required"`      // [Required]
 }
 type UploadProofRequest struct {
 	Description *string             `json:"description,omitempty"` // [Optional] <p>text description in the dispute proof<br /></p>

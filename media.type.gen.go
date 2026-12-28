@@ -68,4 +68,5 @@ type VideoInfo struct {
 	ThumbnailHeight   int64  `json:"thumbnail_height"`    // [Required] <p>Video thumbnail image width.</p>
 	Duration          int64  `json:"duration"`            // [Required] <p>Video duration in seconds.</p>
 	Resolution        string `json:"resolution"`          // [Required] <p>Video resolution, e.g., "1280x1280".</p>
+	ThumbnailImageUrl string `json:"thumbnail_image_url"` // [Required]
 }

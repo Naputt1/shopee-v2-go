@@ -9,7 +9,7 @@ type PaymentService interface {
 	// Path: /api/v2/payment/generate_income_report
 	// https://open.shopee.com/documents/v2/v2.payment.generate_income_report?module=97&type=1
 	GenerateIncomeReport(ctx context.Context, sid uint64, mid uint64, tok string, req GenerateIncomeReportRequest) (*GenerateIncomeReportResponse, error)
-	// GenerateIncomeStatement Trigger income statement generation.
+	// GenerateIncomeStatement {"content":"<p>Trigger income statement generation.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Trigger income statement generation."}]}]}
 	// Path: /api/v2/payment/generate_income_statement
 	// https://open.shopee.com/documents/v2/v2.payment.generate_income_statement?module=97&type=1
 	GenerateIncomeStatement(ctx context.Context, sid uint64, mid uint64, tok string, opt GenerateIncomeStatementRequest) (*GenerateIncomeStatementResponse, error)
@@ -97,7 +97,7 @@ func (s *PaymentServiceOp[T]) GenerateIncomeReport(ctx context.Context, sid uint
 	return resp, err
 }
 
-// GenerateIncomeStatement Trigger income statement generation.
+// GenerateIncomeStatement {"content":"<p>Trigger income statement generation.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Trigger income statement generation."}]}]}
 // Path: /api/v2/payment/generate_income_statement
 // https://open.shopee.com/documents/v2/v2.payment.generate_income_statement?module=97&type=1
 func (s *PaymentServiceOp[T]) GenerateIncomeStatement(ctx context.Context, sid uint64, mid uint64, tok string, opt GenerateIncomeStatementRequest) (*GenerateIncomeStatementResponse, error) {

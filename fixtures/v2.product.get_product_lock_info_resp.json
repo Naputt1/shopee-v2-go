@@ -1,0 +1,418 @@
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"image_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"name_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"description_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"category_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"brand_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"attribute_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_variation_add": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_variation_delete": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_variation_name_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_option_add": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_option_drag": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_option_name_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"tier_image_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"min_purchase_limit_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"parent_sku_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"model_level_dts_toggle_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"pre_order_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"dts_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"condition_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"weight_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"dimension_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"logistic_channel_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"compatibility_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"video_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"size_chart_id_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"medicine_id_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"product_certification_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"dangerous_goods_edit": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true,
+			"notice_transify_key": "-",
+			"notice_link": "-"
+		},
+		"product_delist": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true,
+			"cache_stock_quantity": 0
+		},
+		"product_publish": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"product_delete": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		},
+		"model_lock_info": {
+			"price_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"sip_item_price_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"seller_stock_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"seller_stock_reduce": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"available_status_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"sku_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"sku_image_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"gtin_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"model_delete": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"dts_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"pre_order_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"weight_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			},
+			"dimension_edit": {
+				"is_locked": true,
+				"tip": "-",
+				"placeholders": {
+					"type": "-",
+					"value": "-"
+				},
+				"is_ssp_lock": true
+			}
+		},
+		"channel_lock_info": {
+			"is_locked": true,
+			"tip": "-",
+			"placeholders": {
+				"type": "-",
+				"value": "-"
+			},
+			"is_ssp_lock": true
+		}
+	}
+}

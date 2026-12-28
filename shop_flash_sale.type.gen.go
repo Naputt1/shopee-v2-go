@@ -19,7 +19,7 @@ type AddShopFlashSaleItemsResponseData struct {
 	FailedItems []FailedItems `json:"failed_items"` // [Required]
 }
 type CreateShopFlashSaleRequest struct {
-	TimeslotId int64 `json:"timeslot_id"` // [Required] <p>can get it from v2.shop_flash_sale.get_time_slot_id API, and you can only use the timeslot which start_time &gt; now</p>
+	TimeslotId interface{} `json:"timeslot_id"` // [Required] <p>can get it from v2.shop_flash_sale.get_time_slot_id API, and you can only use the timeslot which start_time &gt; now</p>
 }
 type CreateShopFlashSaleResponse struct {
 	BaseResponse                                 // Common response fields
@@ -47,8 +47,8 @@ type Criteria struct {
 	NeedLowestPrice  bool    `json:"need_lowest_price"`  // [Required] <p>lower than lowest price in last 7 days (exclude Shopee Flash Deals)<br /></p>
 }
 type DeleteShopFlashSaleItemsRequest struct {
-	FlashSaleId int64   `json:"flash_sale_id"` // [Required]
-	ItemIds     []int64 `json:"item_ids"`      // [Required] <p>if you delete a item, will delete all models of the item</p>
+	FlashSaleId interface{} `json:"flash_sale_id"` // [Required]
+	ItemIds     interface{} `json:"item_ids"`      // [Required] <p>if you delete a item, will delete all models of the item</p>
 }
 type DeleteShopFlashSaleItemsResponse struct {
 	BaseResponse                                      // Common response fields
@@ -79,14 +79,14 @@ type FailedItems struct {
 type FlashSale struct {
 	TimeslotId       int64 `json:"timeslot_id"`        // [Required]
 	FlashSaleId      int64 `json:"flash_sale_id"`      // [Required]
-	Status           int64 `json:"status"`             // [Required] <p>the status of shop flash sale</p><p>0: deleted</p><p>1: enabled</p><p>2: disabled</p><p>3: system_rejected, you cannot edit the shop flash sale in 'system_rejected' status</p>
-	StartTime        int64 `json:"start_time"`         // [Required] <p>the start time of shop flash sale<br /></p>
-	EndTime          int64 `json:"end_time"`           // [Required] <p>the end time of shop flash sale<br /></p>
-	EnabledItemCount int64 `json:"enabled_item_count"` // [Required] <p>the number of enabled items in shop flash sale</p>
-	ItemCount        int64 `json:"item_count"`         // [Required] <p>the number of items in shop flash sale<br /></p>
-	Type             int64 `json:"type"`               // [Required] <p>the state of shop flash sale</p><p>1: upcoming</p><p>2: ongoing</p><p>3: expired</p>
-	RemindmeCount    int64 `json:"remindme_count"`     // [Required] <p>No. of Reminders Set<br /></p>
-	ClickCount       int64 `json:"click_count"`        // [Required] <p>No. of Product Clicks<br /></p>
+	Status           int64 `json:"status"`             // [Required]
+	StartTime        int64 `json:"start_time"`         // [Required]
+	EndTime          int64 `json:"end_time"`           // [Required]
+	EnabledItemCount int64 `json:"enabled_item_count"` // [Required]
+	ItemCount        int64 `json:"item_count"`         // [Required]
+	Type             int64 `json:"type"`               // [Required]
+	RemindmeCount    int64 `json:"remindme_count"`     // [Required]
+	ClickCount       int64 `json:"click_count"`        // [Required]
 }
 type GetItemCriteriaResponse struct {
 	BaseResponse                             // Common response fields
@@ -119,12 +119,12 @@ type GetShopFlashSaleListRequest struct {
 	Type      int64  `json:"type"`                 // [Required] <p>you can use this filed to search different state of shop flash sale</p><p><br /></p><p>0: all state</p><p>1: upcoming state</p><p>2: ongoing state</p><p>3: expired state</p>
 }
 type GetShopFlashSaleListResponse struct {
-	BaseResponse                                   // Common response fields
-	Response      GetShopFlashSaleListResponseData `json:"response"`                  // Response data
-	FlashSaleList []FlashSale                      `json:"flash_sale_list,omitempty"` //
+	BaseResponse                                  // Common response fields
+	Response     GetShopFlashSaleListResponseData `json:"response"` // Response data
 }
 type GetShopFlashSaleListResponseData struct {
-	TotalCount int64 `json:"total_count"` // [Required] <p>the number of shop flash sale that the shop has</p>
+	TotalCount    int64       `json:"total_count"`     // [Required] <p>the number of shop flash sale that the shop has</p>
+	FlashSaleList []FlashSale `json:"flash_sale_list"` // [Required]
 }
 type GetShopFlashSaleRequest struct {
 	FlashSaleId int64 `json:"flash_sale_id"` // [Required]
@@ -192,18 +192,18 @@ type PairIdsCategory struct {
 	ParentId   int64  `json:"parent_id"`   // [Required] <p>the parent category id, 0 means this category is L1 category</p>
 }
 type ResponseDataModels struct {
-	ItemId                int64                  `json:"item_id"`                  // [Required]
-	ModelId               int64                  `json:"model_id"`                 // [Required]
-	ModelName             string                 `json:"model_name"`               // [Required]
-	Status                int64                  `json:"status"`                   // [Required] <p>the status of model in shop flash sale</p><p>0: disable<br /></p><p>1: enable</p><p>2: delete</p><p>4: system_rejected,&nbsp;the model is rejected by system</p><p>5: manual_rejected, the model is rejected manually</p>
-	OriginalPrice         float64                `json:"original_price"`           // [Required]
-	InputPromotionPrice   float64                `json:"input_promotion_price"`    // [Required] <p>promotion price without tax</p>
-	PromotionPriceWithTax float64                `json:"promotion_price_with_tax"` // [Required] <p>promotion price with tax<br /></p>
-	PurchaseLimit         int64                  `json:"purchase_limit"`           // [Required] <p>0 means NO LIMIT</p>
-	CampaignStock         int64                  `json:"campaign_stock"`           // [Required]
-	Stock                 int64                  `json:"stock"`                    // [Required] <p>Active inventory<br /></p>
-	RejectReason          string                 `json:"reject_reason"`            // [Required] <p>if the status is 4 or 5, this field will show the reason why this model was rejected</p>
-	UnqualifiedConditions *UnqualifiedConditions `json:"unqualified_conditions"`   // [Required] <p>if the model doesn't meet a criteria, will show the detail in this field<br /></p>
+	ItemId                int64                   `json:"item_id"`                  // [Required]
+	ModelId               int64                   `json:"model_id"`                 // [Required]
+	ModelName             string                  `json:"model_name"`               // [Required]
+	Status                int64                   `json:"status"`                   // [Required] <p>the status of model in shop flash sale</p><p>0: disable<br /></p><p>1: enable</p><p>2: delete</p><p>4: system_rejected,&nbsp;the model is rejected by system</p><p>5: manual_rejected, the model is rejected manually</p>
+	OriginalPrice         float64                 `json:"original_price"`           // [Required]
+	InputPromotionPrice   float64                 `json:"input_promotion_price"`    // [Required] <p>promotion price without tax</p>
+	PromotionPriceWithTax float64                 `json:"promotion_price_with_tax"` // [Required] <p>promotion price with tax<br /></p>
+	PurchaseLimit         int64                   `json:"purchase_limit"`           // [Required] <p>0 means NO LIMIT</p>
+	CampaignStock         int64                   `json:"campaign_stock"`           // [Required]
+	Stock                 int64                   `json:"stock"`                    // [Required] <p>Active inventory<br /></p>
+	RejectReason          string                  `json:"reject_reason"`            // [Required] <p>if the status is 4 or 5, this field will show the reason why this model was rejected</p>
+	UnqualifiedConditions []UnqualifiedConditions `json:"unqualified_conditions"`   // [Required] <p>if the model doesn't meet a criteria, will show the detail in this field<br /></p>
 }
 type UnqualifiedConditions struct {
 	UnqualifiedCode int64  `json:"unqualified_code"` // [Required]

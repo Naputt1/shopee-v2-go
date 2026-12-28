@@ -9,8 +9,8 @@ type AddAddOnDealMainItemResponse struct {
 	Response     AddAddOnDealMainItemResponseData `json:"response"` // Response data
 }
 type AddAddOnDealMainItemResponseData struct {
-	MainItemList []MainItem `json:"main_item_list"` // [Required] The main items added in this add on deal promotion.
-	AddOnDealId  int64      `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
+	MainItemList []ResponseDataMainItem `json:"main_item_list"` // [Required] The main items added in this add on deal promotion.
+	AddOnDealId  int64                  `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
 }
 type AddAddOnDealRequest struct {
 	AddOnDealName          string   `json:"add_on_deal_name"`                   // [Required] Title of the add on deal
@@ -41,16 +41,17 @@ type AddAddOnDealSubItemResponseData struct {
 	AddOnDealId int64                 `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
 }
 type AddOnDeal struct {
-	StartTime              int64   `json:"start_time"`               // [Required] The time when add on deal activity start.
-	EndTime                int64   `json:"end_time"`                 // [Required] The time when add on deal activity end
-	PromotionType          int64   `json:"promotion_type"`           // [Required] The type of add on deal：add on discount =0；gift with mini spend=1
-	PurchaseMinSpend       float64 `json:"purchase_min_spend"`       // [Required] The minimum purchase amount that needs to be met to buy the gift with min.Spend
-	AddOnDealId            int64   `json:"add_on_deal_id"`           // [Required] Shopee's unique identifier for an add on deal activity.
-	PerGiftNum             int64   `json:"per_gift_num"`             // [Required] Number of gifts that buyers can get
-	PromotionPurchaseLimit int64   `json:"promotion_purchase_limit"` // [Required] Max. number of add-on products that a customer can purchase per order.
-	AddOnDealName          string  `json:"add_on_deal_name"`         // [Required] Title of the add on deal
-	Source                 int64   `json:"source"`                   // [Required] The create source of bundle deal：Seller=1，shopee admin=0
-	SubItemPrioriry        []int64 `json:"sub_item_prioriry"`        // [Required] The display sequence of sub item in buyer side
+	StartTime              int64       `json:"start_time"`               // [Required] The time when add on deal activity start.
+	EndTime                int64       `json:"end_time"`                 // [Required] The time when add on deal activity end
+	PromotionType          int64       `json:"promotion_type"`           // [Required] The type of add on deal：add on discount =0；gift with mini spend=1
+	PurchaseMinSpend       float64     `json:"purchase_min_spend"`       // [Required] The minimum purchase amount that needs to be met to buy the gift with min.Spend
+	AddOnDealId            int64       `json:"add_on_deal_id"`           // [Required] Shopee's unique identifier for an add on deal activity.
+	PerGiftNum             int64       `json:"per_gift_num"`             // [Required] Number of gifts that buyers can get
+	PromotionPurchaseLimit int64       `json:"promotion_purchase_limit"` // [Required] Max. number of add-on products that a customer can purchase per order.
+	AddOnDealName          string      `json:"add_on_deal_name"`         // [Required] Title of the add on deal
+	Source                 int64       `json:"source"`                   // [Required] The create source of bundle deal：Seller=1，shopee admin=0
+	SubItemPrioriry        []int64     `json:"sub_item_prioriry"`        // [Required] The display sequence of sub item in buyer side
+	SubItemPriority        interface{} `json:"sub_item_priority"`        // [Required]
 }
 type DeleteAddOnDealMainItemRequest struct {
 	AddOnDealId  int64   `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
@@ -61,8 +62,8 @@ type DeleteAddOnDealMainItemResponse struct {
 	Response     DeleteAddOnDealMainItemResponseData `json:"response"` // Response data
 }
 type DeleteAddOnDealMainItemResponseData struct {
-	MainItemList []int64 `json:"main_item_list"` // [Required] The main items added in this add on deal promotion.
-	AddOnDealId  int64   `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
+	MainItemList []interface{} `json:"main_item_list"` // [Required] The main items added in this add on deal promotion.
+	AddOnDealId  int64         `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
 }
 type DeleteAddOnDealRequest struct {
 	AddOnDealId int64 `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for an add on deal activity.
@@ -86,6 +87,14 @@ type DeleteAddOnDealSubItemResponseData struct {
 	SubItemList []DeleteAddOnDealSubItemResponseDataSubItem `json:"sub_item_list"`  // [Required] The sub items added in this add on deal promotion.
 	AddOnDealId int64                                       `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
 }
+type DeleteAddOnDealSubItemResponseDataSubItem struct {
+	ItemId            int64       `json:"item_id"`              // [Required] Shopee's unique identifier for an item.
+	ModelId           int64       `json:"model_id"`             // [Required] Shopee's unique identifier for a model.
+	FailError         string      `json:"fail_error"`           // [Required]
+	FailMessage       string      `json:"fail_message"`         // [Required]
+	Status            interface{} `json:"status"`               // [Required]
+	SubItemInputPrice interface{} `json:"sub_item_input_price"` // [Required]
+}
 type EndAddOnDealRequest struct {
 	AddOnDealId int64 `json:"add_on_deal_id"` // [Required] The identifier of the API request for error tracking
 }
@@ -97,9 +106,9 @@ type EndAddOnDealResponseData struct {
 	AddOnDealId int64 `json:"add_on_deal_id"` // [Required] The identifier of the API request for error tracking
 }
 type GetAddOnDealListRequest struct {
-	PageNo          *int64          `json:"page_no,omitempty"`   // [Optional] The default page number is 1
-	PageSize        *int64          `json:"page_size,omitempty"` // [Optional] The default page size is 100
-	PromotionStatus PromotionStatus `json:"promotion_status"`    // [Required] The Status of add on deal，default status is all
+	PageNo          *int64           `json:"page_no,omitempty"`          // [Optional] The default page number is 1
+	PageSize        *int64           `json:"page_size,omitempty"`        // [Optional] The default page size is 100
+	PromotionStatus *PromotionStatus `json:"promotion_status,omitempty"` // [Optional] The Status of add on deal，default status is all
 }
 type GetAddOnDealListResponse struct {
 	BaseResponse                              // Common response fields
@@ -161,12 +170,20 @@ type Price struct {
 	PromoInputPrice float64 `json:"promo_input_price"` // [Required] Add-on discount price before tax
 	PromoPrice      float64 `json:"promo_price"`       // [Required] <p>Add-on discount price after tax<br /></p>
 }
-type ResponseDataSubItem struct {
+type ResponseDataMainItem struct {
 	ItemId      int64  `json:"item_id"`      // [Required] Shopee's unique identifier for an item.
 	Status      int64  `json:"status"`       // [Required] The status of add on deal item：enable = 1；disable =2
-	ModelId     int64  `json:"model_id"`     // [Required] Shopee's unique identifier for a model.
 	FailError   string `json:"fail_error"`   // [Required]
 	FailMessage string `json:"fail_message"` // [Required]
+}
+type ResponseDataSubItem struct {
+	ItemId            int64       `json:"item_id"`              // [Required] Shopee's unique identifier for an item.
+	Status            int64       `json:"status"`               // [Required] The status of add on deal item：enable = 1；disable =2
+	ModelId           int64       `json:"model_id"`             // [Required] Shopee's unique identifier for a model.
+	FailError         string      `json:"fail_error"`           // [Required]
+	FailMessage       string      `json:"fail_message"`         // [Required]
+	SubItemInputPrice interface{} `json:"sub_item_input_price"` // [Required]
+	SubItemLimit      interface{} `json:"sub_item_limit"`       // [Required]
 }
 type SubItem struct {
 	ItemId            *int64   `json:"item_id,omitempty"`              // [Optional] Shopee's unique identifier for an item.
@@ -202,14 +219,15 @@ type UpdateAddOnDealResponse struct {
 	Response     UpdateAddOnDealResponseData `json:"response"` // Response data
 }
 type UpdateAddOnDealResponseData struct {
-	StartTime              int64   `json:"start_time"`               // [Required] The time when add on deal activity start.
-	EndTime                int64   `json:"end_time"`                 // [Required] The time when add on deal activity end
-	PromotionType          int64   `json:"promotion_type"`           // [Required] The type of add on deal：add on discount =0；gift with mini spend=1
-	PurchaseMinSpend       float64 `json:"purchase_min_spend"`       // [Required] The minimum purchase amount that needs to be met to buy the gift with min.Spend
-	AddOnDealId            int64   `json:"add_on_deal_id"`           // [Required] Shopee's unique identifier for an add on deal activity.
-	PerGiftNum             int64   `json:"per_gift_num"`             // [Required] Number of gifts that buyers can get
-	PromotionPurchaseLimit int64   `json:"promotion_purchase_limit"` // [Required] Max. number of add-on products that a customer can purchase per order.
-	AddOnDealName          string  `json:"add_on_deal_name"`         // [Required] Title of the add on deal
+	StartTime              int64       `json:"start_time"`               // [Required] The time when add on deal activity start.
+	EndTime                int64       `json:"end_time"`                 // [Required] The time when add on deal activity end
+	PromotionType          int64       `json:"promotion_type"`           // [Required] The type of add on deal：add on discount =0；gift with mini spend=1
+	PurchaseMinSpend       float64     `json:"purchase_min_spend"`       // [Required] The minimum purchase amount that needs to be met to buy the gift with min.Spend
+	AddOnDealId            int64       `json:"add_on_deal_id"`           // [Required] Shopee's unique identifier for an add on deal activity.
+	PerGiftNum             int64       `json:"per_gift_num"`             // [Required] Number of gifts that buyers can get
+	PromotionPurchaseLimit int64       `json:"promotion_purchase_limit"` // [Required] Max. number of add-on products that a customer can purchase per order.
+	AddOnDealName          string      `json:"add_on_deal_name"`         // [Required] Title of the add on deal
+	Source                 interface{} `json:"source"`                   // [Required]
 }
 type UpdateAddOnDealSubItemRequest struct {
 	AddOnDealId int64     `json:"add_on_deal_id"` // [Required] Shopee's unique identifier for add on deal activity.
@@ -221,7 +239,8 @@ type UpdateAddOnDealSubItemResponse struct {
 	AddOnDealId  int64                              `json:"add_on_deal_id,omitempty"` // Shopee's unique identifier for add on deal activity.
 }
 type UpdateAddOnDealSubItemResponseData struct {
-	SubItemList []UpdateAddOnDealSubItemResponseDataSubItem `json:"sub_item_list"` // [Required] The sub items added in this add on deal promotion.
+	SubItemList []UpdateAddOnDealSubItemResponseDataSubItem `json:"sub_item_list"`  // [Required] The sub items added in this add on deal promotion.
+	AddOnDealId interface{}                                 `json:"add_on_deal_id"` // [Required]
 }
 type UpdateAddOnDealSubItemResponseDataSubItem struct {
 	ItemId            int64   `json:"item_id"`              // [Required] Shopee's unique identifier for an item.

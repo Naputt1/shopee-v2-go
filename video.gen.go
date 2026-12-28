@@ -21,6 +21,10 @@ type VideoService interface {
 	// Path: /api/v2/video/get_cover_list
 	// https://open.shopee.com/documents/v2/v2.video.get_cover_list?module=129&type=1
 	GetCoverList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetCoverListRequest) (*GetCoverListResponse, error)
+	// GetEligibleVideoList {"content":"<p>Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count."}]}]}
+	// Path: /api/v2/video/get_eligible_video_list
+	// https://open.shopee.com/documents/v2/v2.video.get_eligible_video_list?module=129&type=1
+	GetEligibleVideoList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetEligibleVideoListRequest) (*GetEligibleVideoListResponse, error)
 	// GetMetricTrend Query video data indicator trends.
 	// Path: /api/v2/video/get_metric_trend
 	// https://open.shopee.com/documents/v2/v2.video.get_metric_trend?module=129&type=1
@@ -119,6 +123,16 @@ func (s *VideoServiceOp[T]) GetAffiliatePdpVideoList(ctx context.Context, sid ui
 func (s *VideoServiceOp[T]) GetCoverList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetCoverListRequest) (*GetCoverListResponse, error) {
 	path := "/video/get_cover_list"
 	resp := new(GetCoverListResponse)
+	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
+	return resp, err
+}
+
+// GetEligibleVideoList {"content":"<p>Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count."}]}]}
+// Path: /api/v2/video/get_eligible_video_list
+// https://open.shopee.com/documents/v2/v2.video.get_eligible_video_list?module=129&type=1
+func (s *VideoServiceOp[T]) GetEligibleVideoList(ctx context.Context, sid uint64, mid uint64, tok string, opt GetEligibleVideoListRequest) (*GetEligibleVideoListResponse, error) {
+	path := "/video/get_eligible_video_list"
+	resp := new(GetEligibleVideoListResponse)
 	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
 	return resp, err
 }

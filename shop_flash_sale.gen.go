@@ -9,7 +9,7 @@ type ShopFlashSaleService interface {
 	// Path: /api/v2/shop_flash_sale/add_shop_flash_sale_items
 	// https://open.shopee.com/documents/v2/v2.shop_flash_sale.add_shop_flash_sale_items?module=123&type=1
 	AddShopFlashSaleItems(ctx context.Context, sid uint64, mid uint64, tok string, req AddShopFlashSaleItemsRequest) (*AddShopFlashSaleItemsResponse, error)
-	// CreateShopFlashSale creat shop flash sale
+	// CreateShopFlashSale {"content":"<p>creat shop flash sale</p>","raw_content":[{"name":"paragraph","children":[{"data":"creat shop flash sale"}]}]}
 	// Path: /api/v2/shop_flash_sale/create_shop_flash_sale
 	// https://open.shopee.com/documents/v2/v2.shop_flash_sale.create_shop_flash_sale?module=123&type=1
 	CreateShopFlashSale(ctx context.Context, sid uint64, mid uint64, tok string, req CreateShopFlashSaleRequest) (*CreateShopFlashSaleResponse, error)
@@ -29,11 +29,11 @@ type ShopFlashSaleService interface {
 	// Path: /api/v2/shop_flash_sale/get_shop_flash_sale
 	// https://open.shopee.com/documents/v2/v2.shop_flash_sale.get_shop_flash_sale?module=123&type=1
 	GetShopFlashSale(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopFlashSaleRequest) (*GetShopFlashSaleResponse, error)
-	// GetShopFlashSaleItems get shop flash sale items and item detail
+	// GetShopFlashSaleItems {"content":"<p>get shop flash sale items and item detail</p>","raw_content":[{"name":"paragraph","children":[{"data":"get shop flash sale items and item detail"}]}]}
 	// Path: /api/v2/shop_flash_sale/get_shop_flash_sale_items
 	// https://open.shopee.com/documents/v2/v2.shop_flash_sale.get_shop_flash_sale_items?module=123&type=1
 	GetShopFlashSaleItems(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopFlashSaleItemsRequest) (*GetShopFlashSaleItemsResponse, error)
-	// GetShopFlashSaleList get shop flash sale list
+	// GetShopFlashSaleList {"content":"<p>get shop flash sale list</p>","raw_content":[{"name":"paragraph","children":[{"data":"get shop flash sale list"}]}]}
 	// Path: /api/v2/shop_flash_sale/get_shop_flash_sale_list
 	// https://open.shopee.com/documents/v2/v2.shop_flash_sale.get_shop_flash_sale_list?module=123&type=1
 	GetShopFlashSaleList(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopFlashSaleListRequest) (*GetShopFlashSaleListResponse, error)
@@ -65,7 +65,7 @@ func (s *ShopFlashSaleServiceOp[T]) AddShopFlashSaleItems(ctx context.Context, s
 	return resp, err
 }
 
-// CreateShopFlashSale creat shop flash sale
+// CreateShopFlashSale {"content":"<p>creat shop flash sale</p>","raw_content":[{"name":"paragraph","children":[{"data":"creat shop flash sale"}]}]}
 // Path: /api/v2/shop_flash_sale/create_shop_flash_sale
 // https://open.shopee.com/documents/v2/v2.shop_flash_sale.create_shop_flash_sale?module=123&type=1
 func (s *ShopFlashSaleServiceOp[T]) CreateShopFlashSale(ctx context.Context, sid uint64, mid uint64, tok string, req CreateShopFlashSaleRequest) (*CreateShopFlashSaleResponse, error) {
@@ -115,7 +115,7 @@ func (s *ShopFlashSaleServiceOp[T]) GetShopFlashSale(ctx context.Context, sid ui
 	return resp, err
 }
 
-// GetShopFlashSaleItems get shop flash sale items and item detail
+// GetShopFlashSaleItems {"content":"<p>get shop flash sale items and item detail</p>","raw_content":[{"name":"paragraph","children":[{"data":"get shop flash sale items and item detail"}]}]}
 // Path: /api/v2/shop_flash_sale/get_shop_flash_sale_items
 // https://open.shopee.com/documents/v2/v2.shop_flash_sale.get_shop_flash_sale_items?module=123&type=1
 func (s *ShopFlashSaleServiceOp[T]) GetShopFlashSaleItems(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopFlashSaleItemsRequest) (*GetShopFlashSaleItemsResponse, error) {
@@ -125,7 +125,7 @@ func (s *ShopFlashSaleServiceOp[T]) GetShopFlashSaleItems(ctx context.Context, s
 	return resp, err
 }
 
-// GetShopFlashSaleList get shop flash sale list
+// GetShopFlashSaleList {"content":"<p>get shop flash sale list</p>","raw_content":[{"name":"paragraph","children":[{"data":"get shop flash sale list"}]}]}
 // Path: /api/v2/shop_flash_sale/get_shop_flash_sale_list
 // https://open.shopee.com/documents/v2/v2.shop_flash_sale.get_shop_flash_sale_list?module=123&type=1
 func (s *ShopFlashSaleServiceOp[T]) GetShopFlashSaleList(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopFlashSaleListRequest) (*GetShopFlashSaleListResponse, error) {

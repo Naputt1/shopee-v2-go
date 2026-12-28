@@ -108,6 +108,31 @@ func Test_Video_GetCoverList(t *testing.T) {
 
 	t.Logf("Video.GetCoverList response: %#v", res)
 }
+func Test_Video_GetEligibleVideoList(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.video.get_eligible_video_list_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetEligibleVideoList due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetEligibleVideoList due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/video/get_eligible_video_list", app.APIURL), responder)
+
+	var req GetEligibleVideoListRequest
+	ctx := context.Background()
+	res, err := client.Video.GetEligibleVideoList(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Video.GetEligibleVideoList returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Video.GetEligibleVideoList response: %#v", res)
+}
 func Test_Video_GetMetricTrend(t *testing.T) {
 	setup()
 	defer teardown()

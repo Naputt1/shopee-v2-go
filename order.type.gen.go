@@ -9,14 +9,16 @@ type AddressBreakdown struct {
 	DetailedAddress string `json:"detailed_address"` // [Required] <p>Return value</p><p>- PH: Additional details, i.e. street name, building</p><p>- TH: Additional details, i.e. house number<br /></p>
 	AdditionalInfo  string `json:"additional_info"`  // [Required] <p>Return value:</p><p>- Empty for PH, TH<br /></p>
 	FullAddress     string `json:"full_address"`     // [Required] <p>- only has value when invoice_type is personal</p><p>- Buyer address in format "detailed_address, town, district, state, postcode, additional_info" for all regions</p><p>--- for TH: leave the 'additional_info' as empty</p>
+	Barangay        string `json:"barangay"`         // [Required]
+	District        string `json:"district"`         // [Required]
 }
 type BatchDownload struct {
-	Start          int64  `json:"start"`                     // [Required] <p>Format YYYYMMDD</p><p>e.g. 20240101</p>
-	End            int64  `json:"end"`                       // [Required] <p>Format YYYYMMDD</p><p>e.g. 20240101</p>
-	DocumentType   int64  `json:"document_type"`             // [Required] <p>REMESSA = 1;</p><p>RETURN = 2;</p><p>SYMBOLIC_RETURN = 3;</p><p>SALE = 4;</p><p>ENTRADA = 5;</p><p>SYMBOLIC_REMESSA = 6;</p><p>ALL = 7;</p><p>EXPORT = 8;</p><p>CANCELLATION = 9;</p><p>EXPORT_DEVOLUCAO = 10;</p><p>TRANSFER = 11;</p><p>TRANSFER_REMESSA = 12;</p><p>REVERSE_TRANSFER = 13;</p>
-	FileType       int64  `json:"file_type"`                 // [Required] <p>1 = xml only</p><p>2 = pdf only</p><p>3 = both</p>
-	DocumentStatus *int64 `json:"document_status,omitempty"` // [Optional] <p>1= authorized only</p><p>2= cancelled<br />3= disable invoice</p><p><br /></p><p>Default:&nbsp;If document_status not passed or passed empty, means documents under ALL status (both authorized and cancelled) must be included</p>
-	Cnpj           string `json:"cnpj"`                      // [Required] <p>The CNPJ of the seller's branch used to filter the tax documents. Must match one of the CNPJ branches registered for the seller. Multiple selection is not allowed.</p>
+	Start          int64   `json:"start"`                     // [Required] <p>Format YYYYMMDD</p><p>e.g. 20240101</p>
+	End            int64   `json:"end"`                       // [Required] <p>Format YYYYMMDD</p><p>e.g. 20240101</p>
+	DocumentType   int64   `json:"document_type"`             // [Required] <p>REMESSA = 1;</p><p>RETURN = 2;</p><p>SYMBOLIC_RETURN = 3;</p><p>SALE = 4;</p><p>ENTRADA = 5;</p><p>SYMBOLIC_REMESSA = 6;</p><p>ALL = 7;</p><p>EXPORT = 8;</p><p>CANCELLATION = 9;</p><p>EXPORT_DEVOLUCAO = 10;</p><p>TRANSFER = 11;</p><p>TRANSFER_REMESSA = 12;</p><p>REVERSE_TRANSFER = 13;</p>
+	FileType       int64   `json:"file_type"`                 // [Required] <p>1 = xml only</p><p>2 = pdf only</p><p>3 = both</p>
+	DocumentStatus *int64  `json:"document_status,omitempty"` // [Optional] <p>1= authorized only</p><p>2= cancelled<br />3= disable invoice</p><p><br /></p><p>Default:&nbsp;If document_status not passed or passed empty, means documents under ALL status (both authorized and cancelled) must be included</p>
+	Cnpj           *string `json:"cnpj,omitempty"`            // [Optional] <p>The CNPJ of the seller's branch used to filter the tax documents. Must match one of the CNPJ branches registered for the seller. Multiple selection is not allowed.</p>
 }
 type BookingItem struct {
 	ItemId                 int64          `json:"item_id"`                  // [Required] <p>Shopee's unique identifier for an item.<br /></p>
@@ -68,7 +70,7 @@ type DownloadFbsInvoicesResponse struct {
 	BaseResponse                                 // Common response fields
 	Response     DownloadFbsInvoicesResponseData `json:"response"`            // Response data
 	ErrorMsg     string                          `json:"error_msg,omitempty"` //
-	Timestamp    int64                           `json:"timestamp,omitempty"` //
+	Timestamp    string                          `json:"timestamp,omitempty"` //
 }
 type DownloadFbsInvoicesResponseData struct {
 	RequestId int64  `json:"request_id"` // [Required]
@@ -125,11 +127,16 @@ type GenerateFbsInvoicesResponse struct {
 	BaseResponse                                         // Common response fields
 	ErrorMsg     string                                  `json:"error_msg,omitempty"`   // <p>Error messages</p>
 	ResultList   []GenerateFbsInvoicesResponseDataResult `json:"result_list,omitempty"` //
+	Timestamp    string                                  `json:"timestamp,omitempty"`   //
 }
 type GenerateFbsInvoicesResponseDataResult struct {
-	RequestId   int64  `json:"request_id"`   // [Required] <p>Unique task identifier that includes one or more tax documents to be downloaded according to the filters sent in the request.<br /></p>
-	FailError   string `json:"fail_error"`   // [Required] <p>Indicate error type if one element hit error. Empty if no error happened.</p>
-	FailMessage string `json:"fail_message"` // [Required] <p>Indicate error details if one element hit error. Empty if no error happened.<br /></p>
+	RequestId    int64       `json:"request_id"`    // [Required] <p>Unique task identifier that includes one or more tax documents to be downloaded according to the filters sent in the request.<br /></p>
+	FailError    string      `json:"fail_error"`    // [Required] <p>Indicate error type if one element hit error. Empty if no error happened.</p>
+	FailMessage  string      `json:"fail_message"`  // [Required] <p>Indicate error details if one element hit error. Empty if no error happened.<br /></p>
+	DownloadPart interface{} `json:"download_part"` // [Required]
+	FileName     string      `json:"file_name"`     // [Required]
+	IsSplit      bool        `json:"is_split"`      // [Required]
+	Status       string      `json:"status"`        // [Required]
 }
 type Geolocation struct {
 	Latitude  float64 `json:"latitude"`  // [Required] <p>Latitude.</p>
@@ -161,6 +168,7 @@ type GetBookingListResponse struct {
 type GetBookingListResponseData struct {
 	More        bool                                `json:"more"`         // [Required] <p>This is to indicate whether the booking list is more than one page. If this value is true, you may want to continue to check next page to retrieve bookings.<br /></p>
 	BookingList []GetBookingListResponseDataBooking `json:"booking_list"` // [Required]
+	NextCursor  string                              `json:"next_cursor"`  // [Required]
 }
 type GetBookingListResponseDataBooking struct {
 	BookingSn     string        `json:"booking_sn"`     // [Required] <p>Shopee's unique identifier for a booking.<br /></p>
@@ -193,11 +201,14 @@ type GetFbsInvoicesResultResponse struct {
 	BaseResponse                                          // Common response fields
 	ErrorMsg     string                                   `json:"error_msg,omitempty"`   // <p>Indicate error details if hit error. Empty if no error happened.</p>
 	ResultList   []GetFbsInvoicesResultResponseDataResult `json:"result_list,omitempty"` //
+	Timestamp    string                                   `json:"timestamp,omitempty"`   //
 }
 type GetFbsInvoicesResultResponseDataResult struct {
-	RequestId int64  `json:"request_id"` // [Required] <p>Represents the current status of the request</p>
-	FileName  string `json:"file_name"`  // [Required] <p>Name of the file&nbsp;to be downloaded</p>
-	Status    string `json:"status"`     // [Required] <p>Represents the current status of the request</p>
+	RequestId    int64       `json:"request_id"`    // [Required] <p>Represents the current status of the request</p>
+	FileName     string      `json:"file_name"`     // [Required] <p>Name of the file&nbsp;to be downloaded</p>
+	Status       string      `json:"status"`        // [Required] <p>Represents the current status of the request</p>
+	IsSplit      bool        `json:"is_split"`      // [Required]
+	DownloadPart interface{} `json:"download_part"` // [Required]
 }
 type GetOrderDetailRequest struct {
 	OrderSnList               string  `json:"order_sn_list" url:"order_sn_list"`                                                   // [Required] The set of order_sn. If there are multiple order_sn, you need to use English comma to connect them. limit [1,50]
@@ -273,6 +284,8 @@ type GetOrderDetailResponseDataOrder struct {
 	CanPartialCancelOrder                 bool                   `json:"can_partial_cancel_order"`                  // [Required] <p>Indicates whether the order is eligible for partial cancellation. This value is determined by both the system eligibility check and the buyer’s out-of-stock handling preference.&nbsp;</p><p>- If this value is true, seller can cancel selected out-of-stock item quantities while continuing to fulfill the remaining items.&nbsp;</p><p>- If this value is false, partial cancellation is not allowed.</p>
 	BuyerPreferenceForPartialCancellation int64                  `json:"buyer_preference_for_partial_cancellation"` // [Required] <p>Indicates the buyer’s preference for handling out-of-stock items in the order. Applicable values:</p><p>0 = Ship Available Items Only (The buyer allows the seller to cancel unavailable items and continue shipping the remaining available items)</p><p>1 = Cancel The Entire Order (The buyer does not allow partial cancellation. If any item is unavailable, the seller should cancel the entire order instead)</p>
 	AffiliateSampleType                   int64                  `json:"affiliate_sample_type"`                     // [Required] <p>Indicates that this order is a refundable sample  order. Applicable values:</p><p>0 = Order is not a refundable sample order</p><p>1 = Order is a refundable sample order</p>
+	IsModifying                           bool                   `json:"is_modifying"`                              // [Required]
+	ItemReplacementEnabled                bool                   `json:"item_replacement_enabled"`                  // [Required]
 }
 type GetOrderListRequest struct {
 	Cursor                    *string      `json:"cursor,omitempty" url:"cursor,omitempty"`                                             // [Optional] <p>Specifies the starting entry of data to return in the current call. The default is empty. If the data is more than one page, the offset can be some entry to start the next call.</p>
@@ -427,6 +440,9 @@ type InvoicePending struct {
 	Status        string `json:"status"`         // [Required] <p>The invoice statuses should be:</p><p>- valid (The invoice sent is valid)</p><p>-&nbsp;pending (System is waiting to receive the invoice)</p>
 	PendingReason string `json:"pending_reason"` // [Required] <p>It's the failed reason if status is pending</p>
 }
+type ItemImageInfo struct {
+	ImageUrl string `json:"image_url"` // [Required] The image url of the product. Default to be variation image, if the model does not have a variation image, will use an item main image instead.
+}
 type Order struct {
 	OrderSn       string `json:"order_sn"`       // [Required] Shopee's unique identifier for an order.
 	PackageNumber string `json:"package_number"` // [Required] Shopee's unique identifier for the package under an order
@@ -455,7 +471,7 @@ type OrderItem struct {
 	LineItemId                        int64          `json:"line_item_id"`                           // [Required] <p>The identity of order item. In case the order item is a bundle deal, this value will be unique to distinguish the order item</p>
 	PromotionGroupId                  int64          `json:"promotion_group_id"`                     // [Required] The identify of product promotion.
 	ImageInfo                         *ItemImageInfo `json:"image_info"`                             // [Required] Image info of the product.
-	ProductLocationId                 StringSlice    `json:"product_location_id"`                    // [Required] The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)
+	ProductLocationId                 []StringSlice  `json:"product_location_id"`                    // [Required] The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)
 	IsPrescriptionItem                bool           `json:"is_prescription_item"`                   // [Required] <p>To indicate if this item is prescription item. Only for PH, TH, ID, MY local shop.<br /></p>
 	ErrorInFetchingIsPrescriptionItem bool           `json:"error_in_fetching_is_prescription_item"` // [Required] <p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID, MY local shop.</p>
 	ConsultationId                    string         `json:"consultation_id"`                        // [Required] <p>An identifier of teleconsultation session which buyer did to order this item. Empty if item is not ordered through teleconsultation session</p>
@@ -470,17 +486,18 @@ type OrderItem struct {
 	ImeiList                          []string       `json:"imei_list"`                              // [Required] <p>IMEI (International Mobile Equipment Identity) assigned to the item. Only for certain FBS shops.&nbsp; If item does not have IMEl or IMEl parcel is not yet outbound from warehouse, return empty.</p>
 }
 type OrderPackage struct {
-	PackageNumber          string          `json:"package_number"`           // [Required] Shopee's unique identifier for the package under an order.
-	LogisticsStatus        LogisticsStatus `json:"logistics_status"`         // [Required] The Shopee logistics status for the order. Applicable values: See Data Definition-LogisticsStatus.
-	LogisticsChannelId     int64           `json:"logistics_channel_id"`     // [Required] <p>The identity of logistic channel.</p>
-	ShippingCarrier        string          `json:"shipping_carrier"`         // [Required] <p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>
-	AllowSelfDesignAwb     bool            `json:"allow_self_design_awb"`    // [Required] <p>To indicate whether the package allows for self-designed AWB, if allow_self_design_awb returns false, it means that the package does not allow for self-designed AWB and only the system-AWB can be used.</p>
-	ItemList               []PackageItem   `json:"item_list"`                // [Required] The lis of items.
-	ParcelChargeableWeight int64           `json:"parcel_chargeable_weight"` // [Required] display weight used to calculate ASF for this parcel
-	GroupShipmentId        int64           `json:"group_shipment_id"`        // [Required] <p>The common identifier for multiple orders combined in the same parcel.<br /></p>
-	VirtualContactNumber   string          `json:"virtual_contact_number"`   // [Required] <p>[Only for TW non-integrated channel] The virtual phone number to contact the recipient.<br /></p>
-	PackageQueryNumber     string          `json:"package_query_number"`     // [Required] <p>[Only for TW non-integrated channel] The query number used in virtual phone number calls to contact the recipient of this package.<br /></p>
-	SortingGroup           string          `json:"sorting_group"`            // [Required] <p>[Only for TW 30029 channel] This field indicate the sorting group value of the package. This field is only available for logistics_channel_id = 30029 and after the package has been arranged for shipment.</p>
+	PackageNumber              string          `json:"package_number"`                // [Required] Shopee's unique identifier for the package under an order.
+	LogisticsStatus            LogisticsStatus `json:"logistics_status"`              // [Required] The Shopee logistics status for the order. Applicable values: See Data Definition-LogisticsStatus.
+	LogisticsChannelId         int64           `json:"logistics_channel_id"`          // [Required] <p>The identity of logistic channel.</p>
+	ShippingCarrier            string          `json:"shipping_carrier"`              // [Required] <p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>
+	AllowSelfDesignAwb         bool            `json:"allow_self_design_awb"`         // [Required] <p>To indicate whether the package allows for self-designed AWB, if allow_self_design_awb returns false, it means that the package does not allow for self-designed AWB and only the system-AWB can be used.</p>
+	ItemList                   []PackageItem   `json:"item_list"`                     // [Required] The lis of items.
+	ParcelChargeableWeight     int64           `json:"parcel_chargeable_weight"`      // [Required] display weight used to calculate ASF for this parcel
+	GroupShipmentId            int64           `json:"group_shipment_id"`             // [Required] <p>The common identifier for multiple orders combined in the same parcel.<br /></p>
+	VirtualContactNumber       string          `json:"virtual_contact_number"`        // [Required] <p>[Only for TW non-integrated channel] The virtual phone number to contact the recipient.<br /></p>
+	PackageQueryNumber         string          `json:"package_query_number"`          // [Required] <p>[Only for TW non-integrated channel] The query number used in virtual phone number calls to contact the recipient of this package.<br /></p>
+	SortingGroup               string          `json:"sorting_group"`                 // [Required] <p>[Only for TW 30029 channel] This field indicate the sorting group value of the package. This field is only available for logistics_channel_id = 30029 and after the package has been arranged for shipment.</p>
+	ParcelChargeableWeightGram interface{}     `json:"parcel_chargeable_weight_gram"` // [Required]
 }
 type OrderRecipientAddress struct {
 	Name        string       `json:"name"`         // [Required] <p>Recipient's name for the address.<br /></p>
@@ -551,8 +568,8 @@ type RequestItems struct {
 	GroupId int64 `json:"group_id"` // [Required] <p>The identify of product promotion. For items in one same add on deal promotion, the group_id should share the same id. For items not in add on deal promotion, the group_id should be 0. And the data is from group_id of shopee.orders.GetOrderDetails.<br /></p>
 }
 type RequestSubItem struct {
-	ItemId  int64 `json:"item_id"`  // [Required] Id of item.
-	ModelId int64 `json:"model_id"` // [Required] Id of the model that belongs to the same item.
+	ItemId  int64  `json:"item_id"`            // [Required] Id of item.
+	ModelId *int64 `json:"model_id,omitempty"` // [Optional] Id of the model that belongs to the same item.
 }
 type ResponseDataBooking struct {
 	BookingSn        string            `json:"booking_sn"`        // [Required] <p>Return by default. Shopee's unique identifier for a booking.<br /></p>
@@ -616,6 +633,7 @@ type ResponseDataPackage struct {
 	InvoicePending                        *InvoicePending           `json:"invoice_pending"`                           // [Required]
 	LatestPickupTimeChangeSource          string                    `json:"latest_pickup_time_change_source"`          // [Required] <p>If the pickup time was last updated by seller or system. Not returned if not applicable.</p>
 	PickupTime                            int64                     `json:"pickup_time"`                               // [Required] <p>The pickup start time for this package. Not returned if not applicable.</p>
+	ItemReplacementEnabled                bool                      `json:"item_replacement_enabled"`                  // [Required]
 }
 type ResponseDataPackageItem struct {
 	ItemId                            int64        `json:"item_id"`                                // [Required] <p>Shopee's unique identifier for an item.</p>
@@ -642,8 +660,9 @@ type ResponseDataPagination struct {
 	More       bool   `json:"more"`        // [Required] <p>To indicate, it's a the last page or not<br /></p>
 }
 type ResponseDataSort struct {
-	SortType int64 `json:"sort_type"` // [Required] <p>As same as request param</p><p></p>
-	IsAsc    bool  `json:"is_asc"`    // [Required] <p>As same as request param</p><p></p>
+	SortType  int64 `json:"sort_type"` // [Required] <p>As same as request param</p><p></p>
+	IsAsc     bool  `json:"is_asc"`    // [Required] <p>As same as request param</p><p></p>
+	Ascending bool  `json:"ascending"` // [Required]
 }
 type SearchPackageListRequest struct {
 	Filter     *Filter     `json:"filter,omitempty"` // [Optional]

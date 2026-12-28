@@ -174,6 +174,7 @@ type GetStockMovementResponseDataItemSku struct {
 	OutboundQty        *OutboundQty             `json:"outbound_qty"`         // [Required]
 	AdjustQty          *AdjustQty               `json:"adjust_qty"`           // [Required] <p>"SKU change information during the selected time period."</p><p> </p><p><br /></p>
 	ShopSkuList        []SkuShopSku             `json:"shop_sku_list"`        // [Required]
+	NominationType     string                   `json:"nomination_type"`      // [Required]
 }
 type InboundQty struct {
 	InboundTotal    int64 `json:"inbound_total"`    // [Required] <p>Total inbound quantity during the selected time period<br /></p>

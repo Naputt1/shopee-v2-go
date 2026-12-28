@@ -1,0 +1,39 @@
+{
+  "error": "",
+  "message": "",
+  "request_id": "2af852cd-7420-4714-b7cd-33317f6fe548",
+  "response": {
+    "next_cursor": "g3Kt6Vn2sQj8Bx9HaYc4Df7WeLp5Rm1Z",
+    "has_next_page": true,
+    "list": [
+      {
+        "video_upload_id": "id-11110201-6ko2m-mczrffx878mba3",
+        "post_id": "YwOo_gZqCACXbM0UAAAAAA==",
+        "post_time": 1761188662147,
+        "video_url": "https://down-bs-id.vod.susercontent.com/c3/50007225/201/A3oxONdWALgpg8thEbEBACc.mp4",
+        "cover_image_url": "https://down-sp-id.vod.susercontent.com/c3/50007225/201/A3oyOUXSAFAbg8thIfYBBgAn.jpg",
+        "caption": "How to pack a travel bag",
+        "duration": 6866,
+        "views": 128,
+        "likes": 12,
+        "comments": 0,
+        "item_list": [
+          {
+            "shop_id": 123456789,
+            "item_id": 2345678901,
+            "item_name": "Travel bag",
+            "item_cover_image_url": "https://down-id.img.susercontent.com/file/id-11134207-7r98o-example",
+            "min_price": 125000,
+            "max_price": 149000,
+            "stock": 36
+          }
+        ],
+        "allow_info": {
+          "allow_stitch": true,
+          "allow_duet": false
+        },
+        "update_time": 1761188662147
+      }
+    ]
+  }
+}

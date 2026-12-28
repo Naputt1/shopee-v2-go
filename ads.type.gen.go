@@ -369,9 +369,10 @@ type GetRecommendedKeywordListResponse struct {
 	Response     GetRecommendedKeywordListResponseData `json:"response"` // Response data
 }
 type GetRecommendedKeywordListResponseData struct {
-	ItemId            int64               `json:"item_id"`            // [Required] <p>Shopee's unique identifier for an item.<br /></p>
-	InputKeyword      string              `json:"input_keyword"`      // [Required] <p>The keyword seller typed in the manually add keyword window.<br /></p>
-	SuggestedKeywords []SuggestedKeywords `json:"suggested_keywords"` // [Required] <p>Suggested keywords recommended from product.<br /></p>
+	ItemId               int64               `json:"item_id"`                // [Required] <p>Shopee's unique identifier for an item.<br /></p>
+	InputKeyword         string              `json:"input_keyword"`          // [Required] <p>The keyword seller typed in the manually add keyword window.<br /></p>
+	SuggestedKeywords    []SuggestedKeywords `json:"suggested_keywords"`     // [Required] <p>Suggested keywords recommended from product.<br /></p>
+	SuggestedKeywordList []SuggestedKeyword  `json:"suggested_keyword_list"` // [Required]
 }
 type GetShopToggleInfoResponse struct {
 	BaseResponse                               // Common response fields
@@ -502,6 +503,12 @@ type SelectedKeywords struct {
 	Keyword          string  `json:"keyword"`             // [Required] <p>bid keyword for each campaign</p>
 	MatchType        string  `json:"match_type"`          // [Required] <p>exact, broad<br /></p>
 	BidPricePerClick float64 `json:"bid_price_per_click"` // [Required] <p>the bid price of keyword</p>
+}
+type SuggestedKeyword struct {
+	Keyword      string      `json:"keyword"`       // [Required]
+	QualityScore interface{} `json:"quality_score"` // [Required]
+	SearchVolume interface{} `json:"search_volume"` // [Required]
+	SuggestedBid interface{} `json:"suggested_bid"` // [Required]
 }
 type SuggestedKeywords struct {
 	Keyword      string  `json:"keyword"`       // [Required] <p>Keyword value</p><p>(Only return the highly recommended keywords, will be sightly different from Seller Center)</p>

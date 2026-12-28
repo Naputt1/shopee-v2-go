@@ -115,6 +115,43 @@ type GetCoverListResponse struct {
 type GetCoverListResponseData struct {
 	ImageUrlList []string `json:"image_url_list"` // [Required] <p>List of image url for each frame of the uploaded video, you can select one as the video cover when calling v2.video.edit_video_info.</p>
 }
+type GetEligibleVideoListRequest struct {
+	Cursor   *string `json:"cursor,omitempty" url:"cursor,omitempty"` // [Optional] <p>Omit this parameter or pass an empty string for the first page. If has_next_page is true, pass the previous next_cursor unchanged for the same authorized user and region. Each cursor expires 20 minutes after it is issued. If it expires, restart from the first page.</p>
+	PageSize int64   `json:"page_size" url:"page_size"`               // [Required] <p>Number of eligible videos to return per page. Enter an integer from 1 to 20.</p>
+}
+type GetEligibleVideoListResponse struct {
+	BaseResponse                                  // Common response fields
+	Response     GetEligibleVideoListResponseData `json:"response"` // Response data
+}
+type GetEligibleVideoListResponseData struct {
+	NextCursor  string                                 `json:"next_cursor"`   // [Required] <p>Pass this value unchanged as cursor for the next page. It expires 20 minutes after it is issued. An empty string indicates the last page.</p>
+	HasNextPage bool                                   `json:"has_next_page"` // [Required] <p>Whether more eligible videos are available. Stop requesting pages when this is false.</p>
+	List        []GetEligibleVideoListResponseDataList `json:"list"`          // [Required] <p>Eligible videos, ordered by publication time from newest to oldest. Returns an empty array if no videos match.</p>
+}
+type GetEligibleVideoListResponseDataList struct {
+	VideoUploadId string                                     `json:"video_upload_id"` // [Required] <p>ID assigned when the video was uploaded.</p>
+	PostId        string                                     `json:"post_id"`         // [Required] <p>Unique identifier of the published Shopee Video post.</p>
+	PostTime      int64                                      `json:"post_time"`       // [Required] <p>Publication time of the video as a Unix timestamp in milliseconds.</p>
+	VideoUrl      string                                     `json:"video_url"`       // [Required] <p>Video playback URL.</p>
+	CoverImageUrl string                                     `json:"cover_image_url"` // [Required] <p>URL of the video cover image.</p>
+	Caption       string                                     `json:"caption"`         // [Required] <p>Caption of the published video.</p>
+	Duration      int64                                      `json:"duration"`        // [Required] <p>Video duration in milliseconds.</p>
+	Views         int64                                      `json:"views"`           // [Required] <p>Number of views on the published video. Returns 0 when the count is unavailable.</p>
+	Likes         int64                                      `json:"likes"`           // [Required] <p>Number of likes on the published video. Returns 0 when the count is unavailable.</p>
+	Comments      int64                                      `json:"comments"`        // [Required] <p>Number of comments on the published video. Returns 0 when the count is unavailable.</p>
+	ItemList      []GetEligibleVideoListResponseDataListItem `json:"item_list"`       // [Required] <p>Products linked to the video. This field may be omitted if no products are linked.</p>
+	AllowInfo     *AllowInfo                                 `json:"allow_info"`      // [Required] <p>Stitch and duet settings, when available.</p>
+	UpdateTime    int64                                      `json:"update_time"`     // [Required] <p>Last update time of the video as a Unix timestamp in milliseconds, when available.</p>
+}
+type GetEligibleVideoListResponseDataListItem struct {
+	ShopId            int64   `json:"shop_id"`              // [Required] <p>ID of the shop that sells the product.</p>
+	ItemId            int64   `json:"item_id"`              // [Required] <p>Unique identifier of the product.</p>
+	ItemName          string  `json:"item_name"`            // [Required] <p>Name of the product.</p>
+	ItemCoverImageUrl string  `json:"item_cover_image_url"` // [Required] <p>URL of the product cover image.</p>
+	MinPrice          float64 `json:"min_price"`            // [Required] <p>Lowest price of the product in the local currency.</p>
+	MaxPrice          float64 `json:"max_price"`            // [Required] <p>Highest price of the product in the local currency.</p>
+	Stock             int64   `json:"stock"`                // [Required] <p>Available stock of the product.</p>
+}
 type GetMetricTrendRequest struct {
 	EndDate    string `json:"end_date" url:"end_date"`       // [Required] <p>The end_date format should be "YYYY-MM-DD".</p><p>- For Day, Last7d, Last15d, and Last30d, the end_date must before current day.</p><p>- For Week, the end_date must be Sunday and must be less than or equal to the current week.</p><p>- For Month, the end_date must be the end of the month and must be less than or equal to the current month.</p>
 	PeriodType string `json:"period_type" url:"period_type"` // [Required] <p>Period Type. Applicable values:</p><p>Day<br />Week<br />Month<br /></p><p>Last7d</p><p>Last15d</p><p>Last30d</p><p><br /></p><p>Note: The end date must align with the Period Type.</p>
@@ -267,8 +304,8 @@ type GetVideoDetailProductPerformanceResponseData struct {
 	HasMore    bool                                               `json:"has_more"`    // [Required] <p>This is to indicate whether the video list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>
 }
 type GetVideoDetailProductPerformanceResponseDataList struct {
-	ShopId            int64   `json:"shop_id"`              // [Required] <p>Shopee's unique identifier for a shop.&nbsp;</p>
-	ItemId            int64   `json:"item_id"`              // [Required] <p>Shopee's unique identifier for an item.</p>
+	ShopId            string  `json:"shop_id"`              // [Required] <p>Shopee's unique identifier for a shop.&nbsp;</p>
+	ItemId            string  `json:"item_id"`              // [Required] <p>Shopee's unique identifier for an item.</p>
 	ItemName          string  `json:"item_name"`            // [Required] <p>Name of the item.</p>
 	ItemCoverImageUrl string  `json:"item_cover_image_url"` // [Required] <p>Cover image url of the item.</p>
 	ItemDescription   string  `json:"item_description"`     // [Required] <p>Description of the item.</p>

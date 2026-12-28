@@ -77,8 +77,8 @@ type GetFollowPrizeListResponse struct {
 	Response     GetFollowPrizeListResponseData `json:"response"` // Response data
 }
 type GetFollowPrizeListResponseData struct {
-	More            bool         `json:"more"`              // [Required] <p>This is to indicate whether the comment list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of comments.<br /></p>
-	FollowPrizeList *FollowPrize `json:"follow_prize_list"` // [Required] <p>The list of follow prize.<br /></p>
+	More            bool          `json:"more"`              // [Required] <p>This is to indicate whether the comment list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of comments.<br /></p>
+	FollowPrizeList []FollowPrize `json:"follow_prize_list"` // [Required] <p>The list of follow prize.<br /></p>
 }
 type UpdateFollowPrizeRequest struct {
 	CampaignId      int64    `json:"campaign_id"`                 // [Required] <p>The unique identifier for the created follow prize.<br /></p>

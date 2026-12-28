@@ -4,8 +4,8 @@ type AddGlobalItemRequest struct {
 	AttributeList   []Attribute      `json:"attribute_list,omitempty"`   // [Optional] Item attributes.
 	Brand           *Brand           `json:"brand,omitempty"`            // [Optional]
 	CategoryId      int64            `json:"category_id"`                // [Required] Category id of global item.
-	Condition       string           `json:"condition"`                  // [Required] <p>Condition of global item, USED、Used and used will be mapped to Used; NEW、New and new will be mapped to New.</p>
-	Description     string           `json:"description"`                // [Required] Description of global item.
+	Condition       *string          `json:"condition,omitempty"`        // [Optional] <p>Condition of global item, USED、Used and used will be mapped to Used; NEW、New and new will be mapped to New.</p>
+	Description     *string          `json:"description,omitempty"`      // [Optional] Description of global item.
 	DescriptionInfo *DescriptionInfo `json:"description_info,omitempty"` // [Optional] New description field. New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal
 	DescriptionType *DescriptionType `json:"description_type,omitempty"` // [Optional] Values: See Data Definition- description_type (normal , extended). If you want to use extended_description, this field must be inputed
 	Dimension       *Dimension       `json:"dimension,omitempty"`        // [Optional] Dimension information of global item.
@@ -23,7 +23,8 @@ type AddGlobalItemRequest struct {
 }
 type AddGlobalItemResponse struct {
 	BaseResponse                           // Common response fields
-	Response     AddGlobalItemResponseData `json:"response"` // Response data
+	Response     AddGlobalItemResponseData `json:"response"`                // Response data
+	DebugMessage string                    `json:"debug_message,omitempty"` //
 }
 type AddGlobalItemResponseData struct {
 	GlobalItemId int64 `json:"global_item_id"` // [Required] Id of added global item.
@@ -33,7 +34,8 @@ type AddGlobalModelRequest struct {
 	GlobalModel  []GlobalModel `json:"global_model"`   // [Required] Global model setting list. Limit is  [1,50].
 }
 type AddGlobalModelResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse        // Common response fields
+	DebugMessage string `json:"debug_message,omitempty"` //
 }
 type AttributeInfo struct {
 	InputType           int64    `json:"input_type"`            // [Required] <p>SINGLE_DROP_DOWN = 1</p><p>SINGLE_COMBO_BOX = 2</p><p>FREE_TEXT_FILED&nbsp; &nbsp; &nbsp; &nbsp; = 3</p><p>MULTI_DROP_DOWN&nbsp; &nbsp;= 4</p><p>MULTI_COMBO_BOX&nbsp; &nbsp;= 5<br /></p>
@@ -46,6 +48,7 @@ type AttributeInfo struct {
 	Introduction        string   `json:"introduction"`          // [Required] <p>introduction of special attribute<br /></p>
 	IsOem               bool     `json:"is_oem"`                // [Required]
 	SupportSearchValue  bool     `json:"support_search_value"`  // [Required] <p>Indicates whether this attribute has searchable values.</p><p>If yes, please call v2.global_product.search_global_attribute_value_list&nbsp;to get the default values</p>
+	IsKeyAttribute      bool     `json:"is_key_attribute"`      // [Required]
 }
 type AttributeTree struct {
 	AttributeId        int64                         `json:"attribute_id"`         // [Required] <p>Attribute ID<br /></p>
@@ -54,13 +57,6 @@ type AttributeTree struct {
 	AttributeValueList []AttributeTreeAttributeValue `json:"attribute_value_list"` // [Required] <p>All available values for this attribute<br /></p>
 	AttributeInfo      *AttributeInfo                `json:"attribute_info"`       // [Required] <p>Attribute extra info<br /></p>
 	MultiLang          []MultiLang                   `json:"multi_lang"`           // [Required] <p>Translate result for attribute name display<br /></p>
-}
-type AttributeTreeAttributeValue struct {
-	ValueId            int64         `json:"value_id"`             // [Required] <p>Value ID<br /></p>
-	Name               string        `json:"name"`                 // [Required] <p>Value name<br /></p>
-	ValueUnit          string        `json:"value_unit"`           // [Required] <p>Value unit<br /></p>
-	ChildAttributeList []interface{} `json:"child_attribute_list"` // [Required] <p>Child attributes for the value of parent attribute<br />The structure content is the same as attribute_tree<br /></p>
-	MultiLang          *MultiLang    `json:"multi_lang"`           // [Required] <p>Translate results for value name display<br /></p>
 }
 type CategoryRecommendRequest struct {
 	GlobalItemName          string  `json:"global_item_name" url:"global_item_name"`                                         // [Required] name of item
@@ -108,7 +104,8 @@ type DeleteGlobalItemRequest struct {
 }
 type DeleteGlobalItemResponse struct {
 	BaseResponse                              // Common response fields
-	Response     DeleteGlobalItemResponseData `json:"response"` // Response data
+	Response     DeleteGlobalItemResponseData `json:"response"`                // Response data
+	DebugMessage string                       `json:"debug_message,omitempty"` //
 }
 type DeleteGlobalItemResponseData struct {
 	FailureDeleteItem []FailureDeleteItem `json:"failure_delete_item"` // [Required] If delete failed, this field shows the details.
@@ -119,7 +116,8 @@ type DeleteGlobalModelRequest struct {
 }
 type DeleteGlobalModelResponse struct {
 	BaseResponse                               // Common response fields
-	Response     DeleteGlobalModelResponseData `json:"response"` // Response data
+	Response     DeleteGlobalModelResponseData `json:"response"`                // Response data
+	DebugMessage string                        `json:"debug_message,omitempty"` //
 }
 type DeleteGlobalModelResponseData struct {
 	GlobalModelId int64      `json:"global_model_id"` // [Required] Global model id.
@@ -128,13 +126,18 @@ type DeleteGlobalModelResponseData struct {
 type DtsLimit struct {
 	DaysToShipRangeList []StockLimit `json:"days_to_ship_range_list"` // [Required] <p>Allowed limit scope for Pre order</p>
 }
+type Failure struct {
+	FailedReason  string      `json:"failed_reason"`   // [Required]
+	GlobalModelId interface{} `json:"global_model_id"` // [Required]
+}
 type GetAttributeTreeRequest struct {
 	CategoryIdList []int64 `json:"category_id_list" url:"category_id_list"`     // [Required] <p>Max count is 20</p>
 	Language       *string `json:"language,omitempty" url:"language,omitempty"` // [Optional] <p>Language</p><p>Support Lanuage:</p><p>"SG": [ "en", "zh-Hans", "ms" ],&nbsp;</p><p>"MY": [ "en", "zh-Hans", "ms" ],</p><p>"PH": [ "en", "zh-Hans" ],</p><p>"VN": [ "vn", "en" ],</p><p>"ID": [ "id", "en" ],</p><p>"TH": [ "th", "en" ],</p><p>"BR": [ "pt-BR", "en" ],</p><p>"MX": [ "es-MX", "en" ],</p><p>"CO": [ "es-CO", "en" ],</p><p>"CL": [ "es-CL", "en" ],</p><p>"TW": [ "zh-Hant", "zh-Hans", "en" ],</p><p>"IN": [ "en", "hi" ]</p>
 }
 type GetAttributeTreeResponse struct {
 	BaseResponse                              // Common response fields
-	Response     GetAttributeTreeResponseData `json:"response"` // Response data
+	Response     GetAttributeTreeResponseData `json:"response"`                // Response data
+	DebugMessage string                       `json:"debug_message,omitempty"` //
 }
 type GetAttributeTreeResponseData struct {
 	List []GetAttributeTreeResponseDataList `json:"list"` // [Required] <p>Each result corresponds to one category in category_ids<br /></p>
@@ -152,7 +155,8 @@ type GetBrandListRequest struct {
 }
 type GetBrandListResponse struct {
 	BaseResponse                          // Common response fields
-	Response     GetBrandListResponseData `json:"response"` // Response data
+	Response     GetBrandListResponseData `json:"response"`                // Response data
+	DebugMessage string                   `json:"debug_message,omitempty"` //
 }
 type GetBrandListResponseData struct {
 	BrandList   []ResponseDataBrand `json:"brand_list"`    // [Required]
@@ -176,17 +180,19 @@ type GetGlobalItemIdRequest struct {
 }
 type GetGlobalItemIdResponse struct {
 	BaseResponse                             // Common response fields
-	Response     GetGlobalItemIdResponseData `json:"response"` // Response data
+	Response     GetGlobalItemIdResponseData `json:"response"`                // Response data
+	DebugMessage string                      `json:"debug_message,omitempty"` //
 }
 type GetGlobalItemIdResponseData struct {
 	ItemIdMap []ItemIdMap `json:"item_id_map"` // [Required]
 }
 type GetGlobalItemInfoRequest struct {
-	GlobalItemIdList int64 `json:"global_item_id_list" url:"global_item_id_list"` // [Required] Global item id list. Length limit is [1,20].
+	GlobalItemIdList []string `json:"global_item_id_list" url:"global_item_id_list"` // [Required] Global item id list. Length limit is [1,20].
 }
 type GetGlobalItemInfoResponse struct {
 	BaseResponse                               // Common response fields
-	Response     GetGlobalItemInfoResponseData `json:"response"` // Response data
+	Response     GetGlobalItemInfoResponseData `json:"response"`                // Response data
+	DebugMessage string                        `json:"debug_message,omitempty"` //
 }
 type GetGlobalItemInfoResponseData struct {
 	GlobalItemList []GlobalItem `json:"global_item_list"` // [Required]
@@ -197,7 +203,8 @@ type GetGlobalItemLimitRequest struct {
 type GetGlobalItemLimitResponse struct {
 	BaseResponse                                  // Common response fields
 	Response       GetGlobalItemLimitResponseData `json:"response"`                   // Response data
-	SizeChartLimit *SizeChartLimit                `json:"size_chart_limit,omitempty"` //
+	DebugMessage   string                         `json:"debug_message,omitempty"`    //
+	SizeChartLimit *ResponseDataSizeChartLimit    `json:"size_chart_limit,omitempty"` //
 }
 type GetGlobalItemLimitResponseData struct {
 	PriceLimit                       *PriceLimit               `json:"price_limit"`                          // [Required]
@@ -212,6 +219,7 @@ type GetGlobalItemLimitResponseData struct {
 	DtsLimit                         *DtsLimit                 `json:"dts_limit"`                            // [Required]
 	WeightLimit                      *WeightLimit              `json:"weight_limit"`                         // [Required]
 	DimensionLimit                   *DimensionLimit           `json:"dimension_limit"`                      // [Required]
+	SizeChartLimit                   *SizeChartLimit           `json:"size_chart_limit"`                     // [Required]
 }
 type GetGlobalItemListRequest struct {
 	Offset         *string `json:"offset,omitempty" url:"offset,omitempty"`                     // [Optional] Specifies the starting entry of data to return in the current call. Default is null. if data is more than one page, the offset can be some entry to start next call.
@@ -234,7 +242,8 @@ type GetGlobalModelListRequest struct {
 }
 type GetGlobalModelListResponse struct {
 	BaseResponse                                // Common response fields
-	Response     GetGlobalModelListResponseData `json:"response"` // Response data
+	Response     GetGlobalModelListResponseData `json:"response"`                // Response data
+	DebugMessage string                         `json:"debug_message,omitempty"` //
 }
 type GetGlobalModelListResponseData struct {
 	TierVariation            []TierVariation                        `json:"tier_variation"`             // [Required] Tier variation information of global item.
@@ -325,9 +334,9 @@ type GetSizeChartDetailResponseData struct {
 	SizeChartTable *SizeChartTable `json:"size_chart_table"` // [Required] <p>new size chart is a table format which include multiple columns. each column has column header (measurement) and multiple values (measurement value) of this column.<br /></p>
 }
 type GetSizeChartListRequest struct {
-	CategoryId int64  `json:"category_id"` // [Required]
-	Cursor     string `json:"cursor"`      // [Required]
-	PageSize   int64  `json:"page_size"`   // [Required]
+	CategoryId int64   `json:"category_id"`      // [Required]
+	Cursor     *string `json:"cursor,omitempty"` // [Optional]
+	PageSize   int64   `json:"page_size"`        // [Required]
 }
 type GetSizeChartListResponse struct {
 	BaseResponse                              // Common response fields
@@ -347,30 +356,40 @@ type GetVariationsResponse struct {
 	StandardiseVariationList []StandardiseVariation `json:"standardise_variation_list,omitempty"` //
 }
 type GlobalItem struct {
-	GlobalItemId          int64                      `json:"global_item_id"`           // [Required] Shopee's unique identifier for an global item.
-	GlobalItemName        string                     `json:"global_item_name"`         // [Required] Name of the global item.
-	Description           string                     `json:"description"`              // [Required] Description of the global item.
-	GlobalItemSku         string                     `json:"global_item_sku"`          // [Required] An global item SKU (stock keeping unit) is an identifier defined by a seller, sometimes called parent SKU. Item SKU can be assigned to an item in Shopee Listings.
-	GlobalItemStatus      string                     `json:"global_item_status"`       // [Required] The current status of the item. You can only query global product with normal status, otherwise api will return error.
-	CreateTime            int64                      `json:"create_time"`              // [Required] Timestamp that indicates the date and time that the global item was created.
-	UpdateTime            int64                      `json:"update_time"`              // [Required] Timestamp that indicates the last time that there was a change in value of the global item.
-	StockInfo             []StockInfo                `json:"stock_info"`               // [Required] If the item has models, this field will not be returned, please get it through get_model_list api.
-	PriceInfo             []PriceInfo                `json:"price_info"`               // [Required] If the item has models, price_info will not be returned. Please get the price of each model through the get_global_model_list api.
-	Image                 *GlobalItemImage           `json:"image"`                    // [Required]
-	Weight                string                     `json:"weight"`                   // [Required] <p>The weight of this global item, the unit is KG.</p><p>If set the weight of global models under this item, will return the max weight of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the weight of models.</p>
-	Dimension             *Dimension                 `json:"dimension"`                // [Required] <p>The dimension of this global item.</p><p>If set the dimension of global models under this global item, will return the dimension with largest volume calculated by height*length*width during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the dimension of models.</p>
-	PreOrder              *PreOrder                  `json:"pre_order"`                // [Required] <p>If set the DTS of global models under this item, will return the max DTS of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the DTS of models.<br /></p>
-	SizeChart             string                     `json:"size_chart"`               // [Required] Url of size chart image.
-	Condition             string                     `json:"condition"`                // [Required] Is it second-hand.
-	HasModel              bool                       `json:"has_model"`                // [Required] Does it contain model.
-	Video                 *GlobalItemVideo           `json:"video"`                    // [Required]
-	CategoryId            int64                      `json:"category_id"`              // [Required] Shopee's unique identifier for a category.
-	Brand                 *Brand                     `json:"brand"`                    // [Required]
-	AttributeList         []GlobalItemAttribute      `json:"attribute_list"`           // [Required]
-	DescriptionInfo       *GlobalItemDescriptionInfo `json:"description_info"`         // [Required] New description field.New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal
-	DescriptionType       DescriptionType            `json:"description_type"`         // [Required] Type of description : values: See Data Definition- description_type (normal , extended).
-	IsFulfillmentByShopee bool                       `json:"is_fulfillment_by_shopee"` // [Required] <p>whether item is fulfillment by shopee</p>
-	SizeChartId           int64                      `json:"size_chart_id"`            // [Required] <p>size_chart 模板ID</p>
+	GlobalItemId           int64                      `json:"global_item_id"`           // [Required] Shopee's unique identifier for an global item.
+	GlobalItemName         string                     `json:"global_item_name"`         // [Required] Name of the global item.
+	Description            string                     `json:"description"`              // [Required] Description of the global item.
+	GlobalItemSku          string                     `json:"global_item_sku"`          // [Required] An global item SKU (stock keeping unit) is an identifier defined by a seller, sometimes called parent SKU. Item SKU can be assigned to an item in Shopee Listings.
+	GlobalItemStatus       string                     `json:"global_item_status"`       // [Required] The current status of the item. You can only query global product with normal status, otherwise api will return error.
+	CreateTime             int64                      `json:"create_time"`              // [Required] Timestamp that indicates the date and time that the global item was created.
+	UpdateTime             int64                      `json:"update_time"`              // [Required] Timestamp that indicates the last time that there was a change in value of the global item.
+	StockInfo              []StockInfo                `json:"stock_info"`               // [Required] If the item has models, this field will not be returned, please get it through get_model_list api.
+	PriceInfo              []PriceInfo                `json:"price_info"`               // [Required] If the item has models, price_info will not be returned. Please get the price of each model through the get_global_model_list api.
+	Image                  *GlobalItemImage           `json:"image"`                    // [Required]
+	Weight                 interface{}                `json:"weight"`                   // [Required] <p>The weight of this global item, the unit is KG.</p><p>If set the weight of global models under this item, will return the max weight of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the weight of models.</p>
+	Dimension              *Dimension                 `json:"dimension"`                // [Required] <p>The dimension of this global item.</p><p>If set the dimension of global models under this global item, will return the dimension with largest volume calculated by height*length*width during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the dimension of models.</p>
+	PreOrder               *PreOrder                  `json:"pre_order"`                // [Required] <p>If set the DTS of global models under this item, will return the max DTS of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the DTS of models.<br /></p>
+	SizeChart              string                     `json:"size_chart"`               // [Required] Url of size chart image.
+	Condition              string                     `json:"condition"`                // [Required] Is it second-hand.
+	HasModel               bool                       `json:"has_model"`                // [Required] Does it contain model.
+	Video                  []GlobalItemVideo          `json:"video"`                    // [Required]
+	CategoryId             int64                      `json:"category_id"`              // [Required] Shopee's unique identifier for a category.
+	Brand                  *Brand                     `json:"brand"`                    // [Required]
+	AttributeList          []GlobalItemAttribute      `json:"attribute_list"`           // [Required]
+	DescriptionInfo        *GlobalItemDescriptionInfo `json:"description_info"`         // [Required] New description field.New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal
+	DescriptionType        DescriptionType            `json:"description_type"`         // [Required] Type of description : values: See Data Definition- description_type (normal , extended).
+	IsFulfillmentByShopee  bool                       `json:"is_fulfillment_by_shopee"` // [Required] <p>whether item is fulfillment by shopee</p>
+	SizeChartId            int64                      `json:"size_chart_id"`            // [Required] <p>size_chart 模板ID</p>
+	ConfirmAnvisaExemption bool                       `json:"confirm_anvisa_exemption"` // [Required]
+}
+type GlobalItemAttribute struct {
+	AttributeId           int64            `json:"attribute_id"`            // [Required] The Identify of each category.
+	OriginalAttributeName string           `json:"original_attribute_name"` // [Required] The name of each attribute.
+	AttributeValueList    []AttributeValue `json:"attribute_value_list"`    // [Required]
+}
+type GlobalItemImage struct {
+	ImageIdList  []string `json:"image_id_list"`  // [Required] List of image url.
+	ImageUrlList []string `json:"image_url_list"` // [Required] List of image id.
 }
 type GlobalModel struct {
 	OriginalPrice  float64       `json:"original_price"`             // [Required] Original price of global model.
@@ -380,6 +399,10 @@ type GlobalModel struct {
 	Weight         *float64      `json:"weight,omitempty"`           // [Optional] <p>The weight of this global model, the unit is KG.</p><p>If don't set the weight of this global model, will use the weight of global item by default.</p><p>If set the dimension of this global model, them must set the weight of this global model.</p>
 	Dimension      *Dimension    `json:"dimension,omitempty"`        // [Optional] <p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>
 	PreOrder       *PreOrder     `json:"pre_order,omitempty"`        // [Optional] <p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>
+}
+type GlobalModelPriceInfo struct {
+	OriginalPrice float64 `json:"original_price"` // [Required] Original price of global model.
+	Currency      string  `json:"currency"`       // [Required]
 }
 type GlobalModelStockInfo struct {
 	StockType       int64  `json:"stock_type"`        // [Required] Stock type. "1" means wms on hand, "2" means seller on hand.
@@ -394,7 +417,9 @@ type InitTierVariationRequest struct {
 	StandardiseTierVariation []StandardiseTierVariation `json:"standardise_tier_variation,omitempty"` // [Optional] <p>There is at least one standardise_tier_variation and&nbsp;tier_variation.<br /></p><p><br /></p><p>If you want to update one tier/two tier to no tier, can just pass the tier_variation and standardise_tier_variation as [], and pass the global_model &gt;&gt; tier_index as [], meanwhile pass the original_price, seller_stock, etc., to set the price and stock for the modified product with no tier structure.<br /></p>
 }
 type InitTierVariationResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse             // Common response fields
+	DebugMessage string      `json:"debug_message,omitempty"`  //
+	GlobalItemId interface{} `json:"global_item_id,omitempty"` //
 }
 type ItemIdMap struct {
 	ItemId       int64 `json:"item_id"`        // [Required] Id of item.
@@ -430,8 +455,8 @@ type RequestGlobalModel struct {
 	PreOrder       *PreOrder  `json:"pre_order,omitempty"` // [Optional] <p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>
 }
 type RequestModel struct {
-	ModelId   int64 `json:"model_id"`   // [Required] <p>ID of model<br /></p>
-	TierIndex int64 `json:"tier_index"` // [Required] <p>Model's tier_variation<br /></p>
+	ModelId   int64       `json:"model_id"`   // [Required] <p>ID of model<br /></p>
+	TierIndex interface{} `json:"tier_index"` // [Required] <p>Model's tier_variation<br /></p>
 }
 type RequestPrice struct {
 	GlobalModelId *int64  `json:"global_model_id,omitempty"` // [Optional] ID of global model.
@@ -453,9 +478,9 @@ type ResponseDataGlobalModel struct {
 	IsFulfillmentByShopee bool                   `json:"is_fulfillment_by_shopee"` // [Required] <p>If it it a FBS model</p>
 }
 type ResponseDataSuccess struct {
-	Region string `json:"region"`  // [Required] The region of published item.
-	ShopId string `json:"shop_id"` // [Required] The shop id of published item.
-	ItemId string `json:"item_id"` // [Required] The id of published item.
+	Region string      `json:"region"`  // [Required] The region of published item.
+	ShopId interface{} `json:"shop_id"` // [Required] The shop id of published item.
+	ItemId interface{} `json:"item_id"` // [Required] The id of published item.
 }
 type SearchGlobalAttributeValueListRequest struct {
 	AttributeId int64   `json:"attribute_id"`         // [Required]
@@ -484,6 +509,7 @@ type ShopPublishableStatus struct {
 	Region                string `json:"region"`                  // [Required] <p>Region of published shop.<br /></p>
 	ShopPublishableStatus bool   `json:"shop_publishable_status"` // [Required] <p>If the shop is publishable, ture means shop is publishable, fals means shop is unpublishable<br /></p>
 	UnpublishableReason   string `json:"unpublishable_reason"`    // [Required] <p>Return the unpublishable reason. If the shop is publishable, will return empty for this field.<br /></p>
+	WarningMsg            string `json:"warning_msg"`             // [Required]
 }
 type ShopSync struct {
 	ShopId                     int64  `json:"shop_id"`                        // [Required] Id of shop.
@@ -496,6 +522,10 @@ type ShopSync struct {
 }
 type SizeChart struct {
 	SizeChartId int64 `json:"size_chart_id"` // [Required]
+}
+type SizeChartLimit struct {
+	SupportImageSizeChart    bool `json:"support_image_size_chart"`    // [Required]
+	SupportTemplateSizeChart bool `json:"support_template_size_chart"` // [Required]
 }
 type Stock struct {
 	GlobalModelId *int64        `json:"global_model_id,omitempty"` // [Optional] ID of global model.
@@ -515,7 +545,8 @@ type SupportSizeChartResponse struct {
 	Response     SupportSizeChartResponseData `json:"response"` // Response data
 }
 type SupportSizeChartResponseData struct {
-	SupportSizeChart bool `json:"support_size_chart"` // [Required] If category support size chart.
+	SupportSizeChart    bool `json:"support_size_chart"`     // [Required] If category support size chart.
+	SupportNewSizeChart bool `json:"support_new_size_chart"` // [Required]
 }
 type UpdateGlobalItemRequest struct {
 	AttributeList   []Attribute      `json:"attribute_list,omitempty"`   // [Optional] Item attributes.
@@ -526,7 +557,7 @@ type UpdateGlobalItemRequest struct {
 	DescriptionInfo *DescriptionInfo `json:"description_info,omitempty"` // [Optional] New description field. New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal
 	DescriptionType *DescriptionType `json:"description_type,omitempty"` // [Optional] Values: See Data Definition- description_type (normal , extended). If you want to use extended_description or change description type ,this field must be inputed
 	Dimension       *Dimension       `json:"dimension,omitempty"`        // [Optional] <p>The dimension of this global item.</p><p>Updating the dimension of this global item will overwrite the dimension of all global models under this global item.</p>
-	GlobalItemId    int64            `json:"global_item_id"`             // [Required] Id of global item.
+	GlobalItemId    *int64           `json:"global_item_id,omitempty"`   // [Optional] Id of global item.
 	GlobalItemName  *string          `json:"global_item_name,omitempty"` // [Optional] Name of global item.
 	GlobalItemSku   *string          `json:"global_item_sku,omitempty"`  // [Optional] Sku of global item.
 	Image           *Image           `json:"image,omitempty"`            // [Optional] Image information of global item.
@@ -537,38 +568,53 @@ type UpdateGlobalItemRequest struct {
 }
 type UpdateGlobalItemResponse struct {
 	BaseResponse                              // Common response fields
-	Response     UpdateGlobalItemResponseData `json:"response"` // Response data
+	Response     UpdateGlobalItemResponseData `json:"response"`                // Response data
+	DebugMessage string                       `json:"debug_message,omitempty"` //
 }
 type UpdateGlobalItemResponseData struct {
 	GlobalItemId int64 `json:"global_item_id"` // [Required] Id of updated global item.
 }
 type UpdateGlobalModelRequest struct {
-	GlobalItemId int64                `json:"global_item_id"` // [Required] ID of global item.
-	GlobalModel  []RequestGlobalModel `json:"global_model"`   // [Required] Sku setting for global model. Limit is [1,50].
+	GlobalItemId *int64               `json:"global_item_id,omitempty"` // [Optional] ID of global item.
+	GlobalModel  []RequestGlobalModel `json:"global_model"`             // [Required] Sku setting for global model. Limit is [1,50].
 }
 type UpdateGlobalModelResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse        // Common response fields
+	DebugMessage string `json:"debug_message,omitempty"` //
 }
 type UpdatePriceRequest struct {
 	GlobalItemId int64          `json:"global_item_id"` // [Required] ID of global item.
 	PriceList    []RequestPrice `json:"price_list"`     // [Required] Price setting for global model. Limit is [1,50].
 }
 type UpdatePriceResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse        // Common response fields
+	DebugMessage string `json:"debug_message,omitempty"` //
 }
 type UpdateSizeChartRequest struct {
 	GlobalItemId int64  `json:"global_item_id"` // [Required] Id of global item.
 	SizeChart    string `json:"size_chart"`     // [Required] Image id of size chart.
 }
 type UpdateSizeChartResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse        // Common response fields
+	DebugMessage string `json:"debug_message,omitempty"` //
 }
 type UpdateStockRequest struct {
 	GlobalItemId int64   `json:"global_item_id"` // [Required] ID of global item.
 	StockList    []Stock `json:"stock_list"`     // [Required] Stock setting for global model. Limit is [1,50].
 }
 type UpdateStockResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse                         // Common response fields
+	Response     UpdateStockResponseData `json:"response"`                // Response data
+	DebugMessage string                  `json:"debug_message,omitempty"` //
+}
+type UpdateStockResponseData struct {
+	SuccessList []UpdateStockResponseDataSuccess `json:"success_list"` // [Required]
+	FailureList []Failure                        `json:"failure_list"` // [Required]
+}
+type UpdateStockResponseDataSuccess struct {
+	GlobalModelId interface{} `json:"global_model_id"` // [Required]
+	LocationId    string      `json:"location_id"`     // [Required]
+	Stock         interface{} `json:"stock"`           // [Required]
 }
 type UpdateTierVariationRequest struct {
 	GlobalItemId             int64                      `json:"global_item_id"`                       // [Required] ID of global item.
@@ -576,5 +622,6 @@ type UpdateTierVariationRequest struct {
 	StandardiseTierVariation []StandardiseTierVariation `json:"standardise_tier_variation,omitempty"` // [Optional] <p>item standardise tier variation&nbsp;</p><p>There is at least one standardise_tier_variation and&nbsp;tier_variation<br /></p>
 }
 type UpdateTierVariationResponse struct {
-	BaseResponse // Common response fields
+	BaseResponse        // Common response fields
+	DebugMessage string `json:"debug_message,omitempty"` //
 }

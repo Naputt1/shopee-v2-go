@@ -10,20 +10,30 @@ type AddTopPicksResponse struct {
 	Response     AddTopPicksResponseData `json:"response"` // Response data
 }
 type AddTopPicksResponseData struct {
-	CollectionList []Collection `json:"collection_list"` // [Required] The top picks list in this shop.
+	IsActivated bool                          `json:"is_activated"` // [Required] <p>whether collection is activated.</p>
+	ItemList    []AddTopPicksResponseDataItem `json:"item_list"`    // [Required] <p>The items of top picks</p>
+	TopPicksId  int64                         `json:"top_picks_id"` // [Required] <p>Collection id.</p>
+	Name        string                        `json:"name"`         // [Required] <p>The title of top picks.</p>
+}
+type AddTopPicksResponseDataItem struct {
+	ItemName                    string  `json:"item_name"`                       // [Required] <p>The name of item.</p>
+	ItemId                      int64   `json:"item_id"`                         // [Required] <p>The id of item.</p>
+	CurrentPrice                string  `json:"current_price"`                   // [Required] <p>The price before tax of item.</p>
+	InflatedPriceOfCurrentPrice float64 `json:"inflated_price_of_current_price"` // [Required] <p>The price after tax of item.</p>
+	Sales                       int64   `json:"sales"`                           // [Required] <p>The sales of item.</p>
 }
 type Collection struct {
-	IsActivated bool             `json:"is_activated"` // [Required] whether is activated
-	ItemList    []CollectionItem `json:"item_list"`    // [Required] a list of item
-	TopPicksId  int64            `json:"top_picks_id"` // [Required] collection id
-	Name        string           `json:"name"`         // [Required] collection name
+	IsActivated bool             `json:"is_activated"` // [Required] whether collection is activated.
+	ItemList    []CollectionItem `json:"item_list"`    // [Required] The items of top picks
+	TopPicksId  int64            `json:"top_picks_id"` // [Required] collection id.
+	Name        string           `json:"name"`         // [Required] The title of  top picks.
 }
 type CollectionItem struct {
-	ItemName                    string  `json:"item_name"`                       // [Required] The name of item.
-	ItemId                      int64   `json:"item_id"`                         // [Required] The id of item.
-	CurrentPrice                float64 `json:"current_price"`                   // [Required] The price before tax of item.
-	InflatedPriceOfCurrentPrice float64 `json:"inflated_price_of_current_price"` // [Required] The price after tax of item.
-	Sales                       int64   `json:"sales"`                           // [Required] The sales of item.
+	ItemName                    string `json:"item_name"`                       // [Required] <p>The name of item.</p>
+	ItemId                      int64  `json:"item_id"`                         // [Required] <p>The id of item.</p>
+	CurrentPrice                string `json:"current_price"`                   // [Required] <p>The price before tax of item.</p>
+	InflatedPriceOfCurrentPrice string `json:"inflated_price_of_current_price"` // [Required] <p>The price after tax of item.</p>
+	Sales                       int64  `json:"sales"`                           // [Required] <p>The sales of item.</p>
 }
 type DeleteTopPicksRequest struct {
 	TopPicksId int64 `json:"top_picks_id"` // [Required] collection id
@@ -53,5 +63,8 @@ type UpdateTopPicksResponse struct {
 	Response     UpdateTopPicksResponseData `json:"response"` // Response data
 }
 type UpdateTopPicksResponseData struct {
-	CollectionList []Collection `json:"collection_list"` // [Required] The top picks list in this shop.
+	ItemList    []CollectionItem `json:"item_list"`    // [Required] <p>a list of item</p>
+	IsActivated bool             `json:"is_activated"` // [Required] <p>whether is activated</p>
+	TopPicksId  int64            `json:"top_picks_id"` // [Required] <p>collection id</p>
+	Name        string           `json:"name"`         // [Required] <p>collection name</p>
 }

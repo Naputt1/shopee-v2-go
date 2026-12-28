@@ -80,6 +80,7 @@ type GetMetricSourceDetailResponseData struct {
 	SaturdayShipmentList             []AptOrder                     `json:"saturday_shipment_list"`                // [Required] <p>Affected Parcels for Saturday Shipment</p><p><br />Supported metric_id:<br />2032: Saturday Shipment</p>
 	OtdrOrderList                    []OtdrOrder                    `json:"otdr_order_list"`                       // [Required]
 	TotalCount                       int64                          `json:"total_count"`                           // [Required] <p>Total number of Affected Orders or Relevant Listings.</p>
+	MetricsId                        interface{}                    `json:"metrics_id"`                            // [Required]
 }
 type GetPenaltyPointHistoryRequest struct {
 	PageNo        *int64 `json:"page_no,omitempty" url:"page_no,omitempty"`               // [Optional] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.&nbsp;</p><p><br /></p><p>Default is 1.</p>
@@ -129,14 +130,15 @@ type Listing struct {
 	Reason int64 `json:"reason"`  // [Required] <p>Reason of this item. Applicable values:&nbsp;</p><p>1: Prohibited</p><p>2: Counterfeit</p><p>3: Spam</p><p>4: Inappropriate Image</p><p>5: Insufficient Info</p><p>6: Mall Listing Improvement</p><p>7: Other Listing Improvement<br /></p>
 }
 type LsrOrder struct {
-	OrderSn            string   `json:"order_sn"`             // [Required] <p>Order SN.</p>
-	ShippingDeadline   int64    `json:"shipping_deadline"`    // [Required] <p>Ship by date.</p>
-	ActualShippingTime int64    `json:"actual_shipping_time"` // [Required] <p>Seller arrange shipment time.</p>
-	LateByDays         int64    `json:"late_by_days"`         // [Required] <p>Late-by Days.</p>
-	ActualPickUpTime   int64    `json:"actual_pick_up_time"`  // [Required] <p>Courier actual pick up time.</p>
-	ShippingChannel    string   `json:"shipping_channel"`     // [Required] <p>Logistics Company.</p>
-	FirstMileType      string   `json:"first_mile_type"`      // [Required] <p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>
-	DiagnosisScenario  []string `json:"diagnosis_scenario"`   // [Required] <p>Diagnosis of the issue.</p>
+	OrderSn              string   `json:"order_sn"`                 // [Required] <p>Order SN.</p>
+	ShippingDeadline     int64    `json:"shipping_deadline"`        // [Required] <p>Ship by date.</p>
+	ActualShippingTime   int64    `json:"actual_shipping_time"`     // [Required] <p>Seller arrange shipment time.</p>
+	LateByDays           int64    `json:"late_by_days"`             // [Required] <p>Late-by Days.</p>
+	ActualPickUpTime     int64    `json:"actual_pick_up_time"`      // [Required] <p>Courier actual pick up time.</p>
+	ShippingChannel      string   `json:"shipping_channel"`         // [Required] <p>Logistics Company.</p>
+	FirstMileType        string   `json:"first_mile_type"`          // [Required] <p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>
+	DiagnosisScenario    []string `json:"diagnosis_scenario"`       // [Required] <p>Diagnosis of the issue.</p>
+	LastFailPickUpReason string   `json:"last_fail_pick_up_reason"` // [Required]
 }
 type Metric struct {
 	MetricType       int64   `json:"metric_type"`        // [Required] <p>Type of metric:&nbsp;</p><p>Fulfillment Performance = 1</p><p>Listing Performance = 2</p><p>Customer Service Performance = 3</p>

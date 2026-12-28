@@ -1,0 +1,115 @@
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"item_quality": {
+			"item_id": 0,
+			"quality_level": 0,
+			"quality_version_id": 0,
+			"item_metric_list": [
+				{
+					"metric": {
+						"field": 0,
+						"metric_type": 0,
+						"task_description": {
+							"format": "-",
+							"format_type": "-",
+							"placeholders": {}
+						},
+						"issue_description": {
+							"format": "-",
+							"format_type": "-",
+							"placeholders": {}
+						},
+						"tips": {
+							"format": "-",
+							"format_type": "-",
+							"placeholders": {}
+						},
+						"client_calculable": true,
+						"calculation_logic": {
+							"title_char_count": {
+								"min_words": 0,
+								"exclude_livestream": true
+							},
+							"title_not_spam": {},
+							"title_not_exaggerate": {},
+							"title_contains_product_or_brand": {},
+							"description_char_count_or_image_count": {
+								"min_word_count": 0,
+								"min_image_count": 0
+							},
+							"image_count": {
+								"min_images": 0,
+								"exclude_livestream": true
+							},
+							"image_not_unfitted": {},
+							"image_not_blurry": {},
+							"image_clean_background": {},
+							"image_not_watermarked": {},
+							"attribute_meaningful": {},
+							"variation_meaningful": {},
+							"video_include": {}
+						},
+						"config": {
+							"quality_level": 0,
+							"skip_check": true
+						}
+					},
+					"is_pass": true,
+					"result_detail": {
+						"title_not_spam_result": {
+							"spam_word_count": {}
+						},
+						"title_not_exaggerate_result": {
+							"exaggerate_word_list": [
+								"-"
+							]
+						},
+						"title_include_item_or_brand_name_result": {
+							"product_type": "-",
+							"brand_name": "-"
+						},
+						"image_not_unfitted_result": {
+							"image_issues": [
+								{
+									"image_id": "-",
+									"image_quality_level": 0
+								}
+							]
+						},
+						"image_not_blurry_result": {
+							"image_issues": [
+								{
+									"image_id": "-",
+									"image_quality_level": 0
+								}
+							]
+						},
+						"image_clean_background_result": {
+							"image_issues": [
+								{
+									"image_id": "-",
+									"image_quality_level": 0
+								}
+							]
+						},
+						"image_not_watermarked_result": {
+							"image_issues": [
+								{
+									"image_id": "-",
+									"image_quality_level": 0
+								}
+							]
+						}
+					}
+				}
+			],
+			"visibility_control": {
+				"is_new_product_period": true
+			}
+		}
+	}
+}

@@ -124,13 +124,13 @@ type DropoffSchedule struct {
 	AvailableDateList []AvailableDate `json:"available_date_list"` // [Required] <p>Available warehouse-local drop-off dates in the current booking window.</p>
 	Recommended       *Recommended    `json:"recommended"`         // [Required] <p>Optional recommendation from current selectable options; copy its timestamp to the corresponding creation field. Omitted if unavailable.</p>
 }
-type Error struct {
+type FailedSku struct {
+	WarehouseSkuId string           `json:"warehouse_sku_id"` // [Required] <p>Warehouse SKU ID (MTSKU ID / mtsku_id).</p>
+	ErrorList      []FailedSkuError `json:"error_list"`       // [Required] <p>Errors for this SKU.</p>
+}
+type FailedSkuError struct {
 	Error   string `json:"error"`   // [Required] <p>SKU validation error code.</p>
 	Message string `json:"message"` // [Required] <p>SKU validation error details.</p>
-}
-type FailedSku struct {
-	WarehouseSkuId string  `json:"warehouse_sku_id"` // [Required] <p>Warehouse SKU ID (MTSKU ID / mtsku_id).</p>
-	ErrorList      []Error `json:"error_list"`       // [Required] <p>Errors for this SKU.</p>
 }
 type GeneralRules struct {
 	CanCreate        bool           `json:"can_create"`         // [Required] <p>Whether enrollment rules allow creation; feature switches and submission validation still apply.</p>
@@ -281,6 +281,7 @@ type ListShopSku struct {
 	ShopItemName  string `json:"shop_item_name"`  // [Required] <p>Name of item</p>
 	ShopModelName string `json:"shop_model_name"` // [Required] <p>Name of model</p>
 	FailReason    string `json:"fail_reason"`     // [Required] <p>Invoice issuance failed reason.</p>
+	ShopSkuId     string `json:"shop_sku_id"`     // [Required]
 }
 type LocalRules struct {
 	DropoffRules *DropoffRules `json:"dropoff_rules"` // [Required] <p>Local drop-off rules; omitted if unavailable.</p>
@@ -366,12 +367,13 @@ type QueryBrSkuBlockStatusResponse struct {
 	Response     QueryBrSkuBlockStatusResponseData `json:"response"` // Response data
 }
 type QueryBrSkuBlockStatusResponseData struct {
-	ShopSkuId     string `json:"shop_sku_id"`     // [Required] <p>itemID_modelID</p>
-	IsBlock       bool   `json:"is_block"`        // [Required] <p>product is blocked and warehouse stock cannot be sold</p>
-	ShopItemId    int64  `json:"shop_item_id"`    // [Required] <p>ID of item</p>
-	ShopModelId   int64  `json:"shop_model_id"`   // [Required] <p>ID of model</p>
-	ShopItemName  string `json:"shop_item_name"`  // [Required] <p>Name of Item</p>
-	ShopModelName string `json:"shop_model_name"` // [Required] <p>Name of model</p>
+	ShopSkuId     string      `json:"shop_sku_id"`     // [Required] <p>itemID_modelID</p>
+	IsBlock       bool        `json:"is_block"`        // [Required] <p>product is blocked and warehouse stock cannot be sold</p>
+	ShopItemId    int64       `json:"shop_item_id"`    // [Required] <p>ID of item</p>
+	ShopModelId   int64       `json:"shop_model_id"`   // [Required] <p>ID of model</p>
+	ShopItemName  string      `json:"shop_item_name"`  // [Required] <p>Name of Item</p>
+	ShopModelName string      `json:"shop_model_name"` // [Required] <p>Name of model</p>
+	ShopId        interface{} `json:"shop_id"`         // [Required]
 }
 type Recommended struct {
 	Date               string `json:"date"`                 // [Required] <p>Warehouse-local date (YYYY-MM-DD), using the returned time zone.</p>

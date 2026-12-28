@@ -37,6 +37,10 @@ type ProductService interface {
 	// Path: /api/v2/product/boost_item
 	// https://open.shopee.com/documents/v2/v2.product.boost_item?module=89&type=1
 	BoostItem(ctx context.Context, sid uint64, mid uint64, tok string, req BoostItemRequest) (*BoostItemResponse, error)
+	// CalculateQualityAndPreview {"content":"<p>Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields."}]}]}
+	// Path: /api/v2/product/calculate_quality_and_preview
+	// https://open.shopee.com/documents/v2/v2.product.calculate_quality_and_preview?module=89&type=1
+	CalculateQualityAndPreview(ctx context.Context, sid uint64, mid uint64, tok string, req CalculateQualityAndPreviewRequest) (*CalculateQualityAndPreviewResponse, error)
 	// CategoryRecommend Recommend category by item name.
 	// Path: /api/v2/product/category_recommend
 	// https://open.shopee.com/documents/v2/v2.product.category_recommend?module=89&type=1
@@ -93,6 +97,10 @@ type ProductService interface {
 	// Path: /api/v2/product/get_direct_shop_recommended_price
 	// https://open.shopee.com/documents/v2/v2.product.get_direct_shop_recommended_price?module=89&type=1
 	GetDirectShopRecommendedPrice(ctx context.Context, sid uint64, mid uint64, tok string, opt GetDirectShopRecommendedPriceRequest) (*GetDirectShopRecommendedPriceResponse, error)
+	// GetImageCategory {"content":"<p>Get image category recognize by AI model</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get image category recognize by AI model"}]}]}
+	// Path: /api/v2/product/get_image_category
+	// https://open.shopee.com/documents/v2/v2.product.get_image_category?module=89&type=1
+	GetImageCategory(ctx context.Context, sid uint64, mid uint64, tok string, opt GetImageCategoryRequest) (*GetImageCategoryResponse, error)
 	// GetItemBaseInfo {"content":"<p>Use this api to get basic info of item by item_id list.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this api to get basic info of item by item_id list."}]}]}
 	// Path: /api/v2/product/get_item_base_info
 	// https://open.shopee.com/documents/v2/v2.product.get_item_base_info?module=89&type=1
@@ -121,6 +129,10 @@ type ProductService interface {
 	// Path: /api/v2/product/get_item_promotion
 	// https://open.shopee.com/documents/v2/v2.product.get_item_promotion?module=89&type=1
 	GetItemPromotion(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemPromotionRequest) (*GetItemPromotionResponse, error)
+	// GetItemQuality {"content":"<p>Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer."}]}]}
+	// Path: /api/v2/product/get_item_quality
+	// https://open.shopee.com/documents/v2/v2.product.get_item_quality?module=89&type=1
+	GetItemQuality(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemQualityRequest) (*GetItemQualityResponse, error)
 	// GetItemTenureInfo {"content":"<p>Retrieves the current tenure configuration for an item.</p><p>The item must belong to the authorized shop.&nbsp;</p><p>Response fields:</p><p>response.tenure_setting</p><ul><li>toggle_status: Indicates whether SSPL tenure is enabled for the item.</li><li>tenure_key: The active tenure key. It is 0 when SSPL tenure is not enabled.</li></ul><p>response.metadata</p><ul><li>allow_item_management: Indicates whether the seller is allowed to manage item-level tenure settings.</li><li>sspl_possible_tenures: The tenure keys available for the shop.</li><li>can_change_tenures：Whether seller can change exact tenure plan.<br>&nbsp;</li></ul><p>- If allow_item_management is false, item-level tenure management is unavailable.</p><p>- If allow_item_management is true, you can use the tenure function for the item.</p><p>- If can_change_tenures is false, the tenure keys are fixed by the shop. You can only enable or disable tenure for the item.</p><p>- If can_change_tenures is true, the tenure keys are not fixed by the shop. You can choose which tenure level to enable for the item.</p><p>- For example, if the available tenure keys are [1, 3, 6], setting tenure_key to 1 enables 1-month tenure. Setting it to 3 enables both 1-month and 3-month tenures. Setting it to 6 enables 1-month, 3-month, and 6-month tenures.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Retrieves the current tenure configuration for an item."}]},{"name":"paragraph","children":[{"data":"The item must belong to the authorized shop. "}]},{"name":"paragraph","children":[{"data":"Response fields:"}]},{"name":"paragraph","children":[{"data":"response.tenure_setting"}]},{"attributes":{"listIndent":0,"listType":"bulleted"},"name":"listItem","children":[{"data":"toggle_status: Indicates whether SSPL tenure is enabled for the item."}]},{"attributes":{"listIndent":0,"listType":"bulleted"},"name":"listItem","children":[{"data":"tenure_key: The active tenure key. It is 0 when SSPL tenure is not enabled."}]},{"name":"paragraph","children":[{"data":"response.metadata"}]},{"attributes":{"listIndent":0,"listType":"bulleted"},"name":"listItem","children":[{"data":"allow_item_management: Indicates whether the seller is allowed to manage item-level tenure settings."}]},{"attributes":{"listIndent":0,"listType":"bulleted"},"name":"listItem","children":[{"data":"sspl_possible_tenures: The tenure keys available for the shop."}]},{"attributes":{"listIndent":0,"listType":"bulleted"},"name":"listItem","children":[{"data":"can_change_tenures：Whether seller can change exact tenure plan."},{"name":"softBreak"},{"data":" "}]},{"name":"paragraph","children":[{"data":"- If allow_item_management is false, item-level tenure management is unavailable."}]},{"name":"paragraph","children":[{"data":"- If allow_item_management is true, you can use the tenure function for the item."}]},{"name":"paragraph","children":[{"data":"- If can_change_tenures is false, the tenure keys are fixed by the shop. You can only enable or disable tenure for the item."}]},{"name":"paragraph","children":[{"data":"- If can_change_tenures is true, the tenure keys are not fixed by the shop. You can choose which tenure level to enable for the item."}]},{"name":"paragraph","children":[{"data":"- For example, if the available tenure keys are [1, 3, 6], setting tenure_key to 1 enables 1-month tenure. Setting it to 3 enables both 1-month and 3-month tenures. Setting it to 6 enables 1-month, 3-month, and 6-month tenures."}]}]}
 	// Path: /api/v2/product/get_item_tenure_info
 	// https://open.shopee.com/documents/v2/v2.product.get_item_tenure_info?module=89&type=1
@@ -157,6 +169,10 @@ type ProductService interface {
 	// Path: /api/v2/product/get_product_certification_rule
 	// https://open.shopee.com/documents/v2/v2.product.get_product_certification_rule?module=89&type=1
 	GetProductCertificationRule(ctx context.Context, sid uint64, mid uint64, tok string, req GetProductCertificationRuleRequest) (*GetProductCertificationRuleResponse, error)
+	// GetProductLockInfo {"content":"<p>Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item."}]}]}
+	// Path: /api/v2/product/get_product_lock_info
+	// https://open.shopee.com/documents/v2/v2.product.get_product_lock_info?module=89&type=1
+	GetProductLockInfo(ctx context.Context, sid uint64, mid uint64, tok string, opt GetProductLockInfoRequest) (*GetProductLockInfoResponse, error)
 	// GetRecommendAttribute Get recommend attributes.
 	// Path: /api/v2/product/get_recommend_attribute
 	// https://open.shopee.com/documents/v2/v2.product.get_recommend_attribute?module=89&type=1
@@ -352,6 +368,16 @@ func (s *ProductServiceOp[T]) BoostItem(ctx context.Context, sid uint64, mid uin
 	return resp, err
 }
 
+// CalculateQualityAndPreview {"content":"<p>Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields."}]}]}
+// Path: /api/v2/product/calculate_quality_and_preview
+// https://open.shopee.com/documents/v2/v2.product.calculate_quality_and_preview?module=89&type=1
+func (s *ProductServiceOp[T]) CalculateQualityAndPreview(ctx context.Context, sid uint64, mid uint64, tok string, req CalculateQualityAndPreviewRequest) (*CalculateQualityAndPreviewResponse, error) {
+	path := "/product/calculate_quality_and_preview"
+	resp := new(CalculateQualityAndPreviewResponse)
+	err := s.client.Post(ctx, path, req, resp, sid, mid, tok)
+	return resp, err
+}
+
 // CategoryRecommend Recommend category by item name.
 // Path: /api/v2/product/category_recommend
 // https://open.shopee.com/documents/v2/v2.product.category_recommend?module=89&type=1
@@ -492,6 +518,16 @@ func (s *ProductServiceOp[T]) GetDirectShopRecommendedPrice(ctx context.Context,
 	return resp, err
 }
 
+// GetImageCategory {"content":"<p>Get image category recognize by AI model</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get image category recognize by AI model"}]}]}
+// Path: /api/v2/product/get_image_category
+// https://open.shopee.com/documents/v2/v2.product.get_image_category?module=89&type=1
+func (s *ProductServiceOp[T]) GetImageCategory(ctx context.Context, sid uint64, mid uint64, tok string, opt GetImageCategoryRequest) (*GetImageCategoryResponse, error) {
+	path := "/product/get_image_category"
+	resp := new(GetImageCategoryResponse)
+	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
+	return resp, err
+}
+
 // GetItemBaseInfo {"content":"<p>Use this api to get basic info of item by item_id list.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this api to get basic info of item by item_id list."}]}]}
 // Path: /api/v2/product/get_item_base_info
 // https://open.shopee.com/documents/v2/v2.product.get_item_base_info?module=89&type=1
@@ -558,6 +594,16 @@ func (s *ProductServiceOp[T]) GetItemListByContentDiagnosis(ctx context.Context,
 func (s *ProductServiceOp[T]) GetItemPromotion(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemPromotionRequest) (*GetItemPromotionResponse, error) {
 	path := "/product/get_item_promotion"
 	resp := new(GetItemPromotionResponse)
+	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
+	return resp, err
+}
+
+// GetItemQuality {"content":"<p>Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer."}]}]}
+// Path: /api/v2/product/get_item_quality
+// https://open.shopee.com/documents/v2/v2.product.get_item_quality?module=89&type=1
+func (s *ProductServiceOp[T]) GetItemQuality(ctx context.Context, sid uint64, mid uint64, tok string, opt GetItemQualityRequest) (*GetItemQualityResponse, error) {
+	path := "/product/get_item_quality"
+	resp := new(GetItemQualityResponse)
 	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
 	return resp, err
 }
@@ -649,6 +695,16 @@ func (s *ProductServiceOp[T]) GetProductCertificationRule(ctx context.Context, s
 	path := "/product/get_product_certification_rule"
 	resp := new(GetProductCertificationRuleResponse)
 	err := s.client.Post(ctx, path, req, resp, sid, mid, tok)
+	return resp, err
+}
+
+// GetProductLockInfo {"content":"<p>Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item.</p>","raw_content":[{"name":"paragraph","children":[{"data":"Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item."}]}]}
+// Path: /api/v2/product/get_product_lock_info
+// https://open.shopee.com/documents/v2/v2.product.get_product_lock_info?module=89&type=1
+func (s *ProductServiceOp[T]) GetProductLockInfo(ctx context.Context, sid uint64, mid uint64, tok string, opt GetProductLockInfoRequest) (*GetProductLockInfoResponse, error) {
+	path := "/product/get_product_lock_info"
+	resp := new(GetProductLockInfoResponse)
+	err := s.client.Get(ctx, path, resp, opt, sid, mid, tok)
 	return resp, err
 }
 

@@ -208,6 +208,31 @@ func Test_Product_BoostItem(t *testing.T) {
 
 	t.Logf("Product.BoostItem response: %#v", res)
 }
+func Test_Product_CalculateQualityAndPreview(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.product.calculate_quality_and_preview_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping CalculateQualityAndPreview due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping CalculateQualityAndPreview due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("POST", fmt.Sprintf("%s/api/v2/product/calculate_quality_and_preview", app.APIURL), responder)
+
+	var req CalculateQualityAndPreviewRequest
+	ctx := context.Background()
+	res, err := client.Product.CalculateQualityAndPreview(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Product.CalculateQualityAndPreview returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Product.CalculateQualityAndPreview response: %#v", res)
+}
 func Test_Product_CategoryRecommend(t *testing.T) {
 	setup()
 	defer teardown()
@@ -557,6 +582,31 @@ func Test_Product_GetDirectShopRecommendedPrice(t *testing.T) {
 
 	t.Logf("Product.GetDirectShopRecommendedPrice response: %#v", res)
 }
+func Test_Product_GetImageCategory(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.product.get_image_category_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetImageCategory due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetImageCategory due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/product/get_image_category", app.APIURL), responder)
+
+	var req GetImageCategoryRequest
+	ctx := context.Background()
+	res, err := client.Product.GetImageCategory(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Product.GetImageCategory returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Product.GetImageCategory response: %#v", res)
+}
 func Test_Product_GetItemBaseInfo(t *testing.T) {
 	setup()
 	defer teardown()
@@ -731,6 +781,31 @@ func Test_Product_GetItemPromotion(t *testing.T) {
 	}
 
 	t.Logf("Product.GetItemPromotion response: %#v", res)
+}
+func Test_Product_GetItemQuality(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.product.get_item_quality_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetItemQuality due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetItemQuality due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/product/get_item_quality", app.APIURL), responder)
+
+	var req GetItemQualityRequest
+	ctx := context.Background()
+	res, err := client.Product.GetItemQuality(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Product.GetItemQuality returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Product.GetItemQuality response: %#v", res)
 }
 func Test_Product_GetItemTenureInfo(t *testing.T) {
 	setup()
@@ -956,6 +1031,31 @@ func Test_Product_GetProductCertificationRule(t *testing.T) {
 	}
 
 	t.Logf("Product.GetProductCertificationRule response: %#v", res)
+}
+func Test_Product_GetProductLockInfo(t *testing.T) {
+	setup()
+	defer teardown()
+
+	fixture := "v2.product.get_product_lock_info_resp.json"
+	data, err := loadFixtureSafe(fixture)
+	if err != nil {
+		t.Skipf("Skipping GetProductLockInfo due to missing fixture: %v", err)
+	}
+	responder, err := httpmock.NewJsonResponder(200, data)
+	if err != nil {
+		t.Skipf("Skipping GetProductLockInfo due to invalid fixture: %v", err)
+	}
+
+	httpmock.RegisterResponder("GET", fmt.Sprintf("%s/api/v2/product/get_product_lock_info", app.APIURL), responder)
+
+	var req GetProductLockInfoRequest
+	ctx := context.Background()
+	res, err := client.Product.GetProductLockInfo(ctx, sid, mid, tok, req)
+	if err != nil {
+		t.Logf("Product.GetProductLockInfo returned error (possibly expected with mock data): %s", err)
+	}
+
+	t.Logf("Product.GetProductLockInfo response: %#v", res)
 }
 func Test_Product_GetRecommendAttribute(t *testing.T) {
 	setup()

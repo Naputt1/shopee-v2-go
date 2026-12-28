@@ -85,6 +85,7 @@ type ShopCategorys struct {
 	Status         int64  `json:"status"`           // [Required] ShopCategory's status. Applicable values--1: 'NORMAL', 2: 'INACTIVE', 0: 'DELETED'
 	Name           string `json:"name"`             // [Required] ShopCategory's name.
 	SortWeight     int64  `json:"sort_weight"`      // [Required] ShopCategory's sort weight.
+	CreatedBy      string `json:"created_by"`       // [Required]
 }
 type UpdateShopCategoryRequest struct {
 	Name           *string `json:"name,omitempty"`        // [Optional] ShopCategory's name.

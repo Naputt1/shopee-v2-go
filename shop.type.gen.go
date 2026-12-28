@@ -10,6 +10,8 @@ type BillingAddress struct {
 	Address      string `json:"address"`      // [Required] <p>Specific detail of&nbsp;the billing address.</p>
 	Zipcode      string `json:"zipcode"`      // [Required] <p>ZIP code&nbsp;of&nbsp;the billing address.</p>
 	Neighborhood string `json:"neighborhood"` // [Required] <p>Neighborhood&nbsp;of&nbsp;the billing address.</p>
+	Name         string `json:"name"`         // [Required]
+	Phone        string `json:"phone"`        // [Required]
 }
 type GetAuthorisedResellerBrandRequest struct {
 	PageNo   int64 `json:"page_no" url:"page_no"`     // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.<br /></p>
@@ -63,13 +65,15 @@ type GetShopHolidayModeResponse struct {
 	Response     GetShopHolidayModeResponseData `json:"response"` // Response data
 }
 type GetShopHolidayModeResponseData struct {
-	HolidayModeOn          bool   `json:"holiday_mode_on"`          // [Required] <p>Indicate whether the shop has enabled holiday mode. true means ON, false means OFF.</p>
-	HolidayModeMtime       int64  `json:"holiday_mode_mtime"`       // [Required] <p>The last time the holiday mode was modifies.</p>
-	HolidayModeType        int64  `json:"holiday_mode_type"`        // [Required] <p>Indicate whether the holiday mode is partial&nbsp;holiday or full holiday.</p><p>1: Partial Holiday: seller can still receive orders during partial holiday</p><p>0: Full Holiday: seller can not receive orders during full holiday</p><p><br />only when holiday_mode_on = true will the holiday_mode_type work</p>
-	HolidayModeStartTime   int64  `json:"holiday_mode_start_time"`  // [Required] <p>Holiday start time timestamp.</p>
-	HolidayModeEndTime     int64  `json:"holiday_mode_end_time"`    // [Required] <p>Holiday end time timestamp.</p>
-	HolidayModeDescription string `json:"holiday_mode_description"` // [Required] <p>Description of the holiday</p>
-	DebugMsg               string `json:"debug_msg"`                // [Required] <p>Debug message.</p>
+	HolidayModeOn            bool          `json:"holiday_mode_on"`            // [Required] <p>Indicate whether the shop has enabled holiday mode. true means ON, false means OFF.</p>
+	HolidayModeMtime         int64         `json:"holiday_mode_mtime"`         // [Required] <p>The last time the holiday mode was modifies.</p>
+	HolidayModeType          int64         `json:"holiday_mode_type"`          // [Required] <p>Indicate whether the holiday mode is partial&nbsp;holiday or full holiday.</p><p>1: Partial Holiday: seller can still receive orders during partial holiday</p><p>0: Full Holiday: seller can not receive orders during full holiday</p><p><br />only when holiday_mode_on = true will the holiday_mode_type work</p>
+	HolidayModeStartTime     int64         `json:"holiday_mode_start_time"`    // [Required] <p>Holiday start time timestamp.</p>
+	HolidayModeEndTime       int64         `json:"holiday_mode_end_time"`      // [Required] <p>Holiday end time timestamp.</p>
+	HolidayModeDescription   string        `json:"holiday_mode_description"`   // [Required] <p>Description of the holiday</p>
+	DebugMsg                 string        `json:"debug_msg"`                  // [Required] <p>Debug message.</p>
+	PartialQuota             *PartialQuota `json:"partial_quota"`              // [Required]
+	PartialVacationAvailable bool          `json:"partial_vacation_available"` // [Required]
 }
 type GetShopInfoResponse struct {
 	BaseResponse                               // Common response fields
@@ -100,9 +104,15 @@ type GetShopNotificationRequest struct {
 	PageSize *int64 `json:"page_size,omitempty" url:"page_size,omitempty"` // [Optional] <p>Default 10; maximum 50</p>
 }
 type GetShopNotificationResponse struct {
-	BaseResponse                   // Common response fields
-	Cursor       int64             `json:"cursor,omitempty"` // <p>Last notification_id returned in the page</p>
-	Data         *ResponseDataData `json:"data,omitempty"`   //
+	BaseResponse                                       // Common response fields
+	Cursor       int64                                 `json:"cursor,omitempty"` // <p>Last notification_id returned in the page</p>
+	Data         []GetShopNotificationResponseDataData `json:"data,omitempty"`   //
+}
+type GetShopNotificationResponseDataData struct {
+	CreateTime int64  `json:"create_time"` // [Required] <p>the notification create time</p>
+	Content    string `json:"content"`     // [Required] <p>The content of the notification</p>
+	Title      string `json:"title"`       // [Required] <p>The content of the notification<br /></p>
+	Url        string `json:"url"`         // [Required] <p>Some notification may be attached with URL, it will redirect to seller center</p>
 }
 type GetWarehouseDetailRequest struct {
 	WarehouseType *int64 `json:"warehouse_type,omitempty" url:"warehouse_type,omitempty"` // [Optional] <p>Type of warehouse. Applicable values:&nbsp;</p><p>- 1: Pickup Warehouse</p><p>- 2: Return Warehouse</p><p><br /></p><p>Default value is 1 (Pickup Warehouse)</p>
@@ -134,11 +144,12 @@ type LinkedDirectShop struct {
 type OutletShopInfo struct {
 	OutletShopId int64 `json:"outlet_shop_id"` // [Required] <p>Shop ID of the Outlet Shop.</p>
 }
-type ResponseDataData struct {
-	CreateTime int64  `json:"create_time"` // [Required] <p>the notification create time</p>
-	Content    string `json:"content"`     // [Required] <p>The content of the notification</p>
-	Title      string `json:"title"`       // [Required] <p>The content of the notification<br /></p>
-	Url        string `json:"url"`         // [Required] <p>Some notification may be attached with URL, it will redirect to seller center</p>
+type PartialQuota struct {
+	AnnualLimit   interface{} `json:"annual_limit"`   // [Required]
+	AvailableDays interface{} `json:"available_days"` // [Required]
+	ReservedDays  interface{} `json:"reserved_days"`  // [Required]
+	UsedDays      interface{} `json:"used_days"`      // [Required]
+	Year          interface{} `json:"year"`           // [Required]
 }
 type SetShopHolidayModeRequest struct {
 	HolidayModeDescription *string `json:"holiday_mode_description,omitempty"` // [Optional] <p>Description of the holiday</p>

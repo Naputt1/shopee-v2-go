@@ -1,10 +1,10 @@
 package goshopee
 
 type GetMarketingHotListingonlyBRNowRequest struct {
-	EndTime       int64   `json:"end_time"`                  // [Required] <p>End of the requested time range as a Unix timestamp in seconds. It must be greater than or equal to start_time.</p>
-	Period        string  `json:"period"`                    // [Required] <p>Time period of the requested data. Supported values are listed below.</p>
+	EndTime       *string `json:"end_time,omitempty"`        // [Optional] <p>End of the requested time range as a Unix timestamp in seconds. It must be greater than or equal to start_time.</p>
+	Period        *string `json:"period,omitempty"`          // [Optional] <p>Time period of the requested data. Supported values are listed below.</p>
 	ProductIdList *string `json:"product_id_list,omitempty"` // [Optional] <p>Product ID list, comma-separated, e.g., 111,222,333</p>
-	StartTime     int64   `json:"start_time"`                // [Required] <p>Start of the requested time range as a Unix timestamp in seconds.</p>
+	StartTime     *string `json:"start_time,omitempty"`      // [Optional] <p>Start of the requested time range as a Unix timestamp in seconds.</p>
 }
 type GetMarketingHotListingonlyBRNowResponse struct {
 	BaseResponse                                                     // Common response fields

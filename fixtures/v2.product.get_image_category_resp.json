@@ -1,0 +1,14 @@
+{
+	"error": "-",
+	"message": "-",
+	"warning": "-",
+	"request_id": "-",
+	"response": {
+		"image_category_list": [
+			{
+				"image_id": "-",
+				"suggest_category": 0
+			}
+		]
+	}
+}

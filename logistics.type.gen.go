@@ -1,15 +1,16 @@
 package goshopee
 
 type Address struct {
-	AddressId   int64    `json:"address_id"`   // [Required] The identity of address.
-	Region      string   `json:"region"`       // [Required] The region of specify address.
-	State       string   `json:"state"`        // [Required] The state of specify address.
-	City        string   `json:"city"`         // [Required] The city of specify address.
-	Address     string   `json:"address"`      // [Required] The address description of specify address.
-	Zipcode     string   `json:"zipcode"`      // [Required] The zipcode of specify address.
-	District    string   `json:"district"`     // [Required] The district of specify address.
-	Town        string   `json:"town"`         // [Required] The town of specify address.
-	AddressType []string `json:"address_type"` // [Required] <p>The flag of shop address.Available values: DEFAULT_ADDRESS, PICK_UP_ADDRESS, RETURN_ADDRESS, INBOUND_PICKUP_ADDRESS.</p>
+	AddressId     int64    `json:"address_id"`      // [Required] The identity of address.
+	Region        string   `json:"region"`          // [Required] The region of specify address.
+	State         string   `json:"state"`           // [Required] The state of specify address.
+	City          string   `json:"city"`            // [Required] The city of specify address.
+	Address       string   `json:"address"`         // [Required] The address description of specify address.
+	Zipcode       string   `json:"zipcode"`         // [Required] The zipcode of specify address.
+	District      string   `json:"district"`        // [Required] The district of specify address.
+	Town          string   `json:"town"`            // [Required] The town of specify address.
+	AddressType   []string `json:"address_type"`    // [Required] <p>The flag of shop address.Available values: DEFAULT_ADDRESS, PICK_UP_ADDRESS, RETURN_ADDRESS, INBOUND_PICKUP_ADDRESS.</p>
+	VnDataVersion string   `json:"vn_data_version"` // [Required]
 }
 type AddressTimeSlot struct {
 	Date         int64    `json:"date"`           // [Required] The date of pickup time. In timestamp.
@@ -75,8 +76,9 @@ type BuyerPreferDeliveryTime struct {
 	Description string `json:"description"` // [Required] <p>The detailed instructions of the package delivering.<br /></p>
 }
 type ChannelRelationRules struct {
-	RelatedEnabledChannels        []int64 `json:"related_enabled_channels"`         // [Required] <p>Channels that will be auto-enabled in the same request if this channel is enabled.</p>
-	RelatedDependentBlockChannels []int64 `json:"related_dependent_block_channels"` // [Required] <p>Channels that must be disabled before or while disabling this parent channel.</p>
+	RelatedEnabledChannels        []int64     `json:"related_enabled_channels"`         // [Required] <p>Channels that will be auto-enabled in the same request if this channel is enabled.</p>
+	RelatedDependentBlockChannels []int64     `json:"related_dependent_block_channels"` // [Required] <p>Channels that must be disabled before or while disabling this parent channel.</p>
+	RelatedDisabledChannels       interface{} `json:"related_disabled_channels"`        // [Required]
 }
 type CheckPolygonUpdateStatusRequest struct {
 	TaskId string `json:"task_id"` // [Required] <p>ID that needs to be checked. Please pass the task_id returned via the v2.logistics.upload_serviceable_polygon.</p>
@@ -193,6 +195,10 @@ type Fail struct {
 	FailError     string `json:"fail_error"`     // [Required] Indicate error type if one element hit error.
 	FailMessage   string `json:"fail_message"`   // [Required] Indicate error details if one element hit error.
 }
+type Friday struct {
+	StartTime string `json:"start_time"` // [Required] <p>Start time for operating hours on that day:</p><p>The time should be in the format XX:YY, where YY is either 00 or 30.</p>
+	EndTime   string `json:"end_time"`   // [Required] <p>End time for operating hours on that day:</p><p>The time should be in the format XX:YY, where YY is either 00 or 30.</p><p><br /></p><p>Except for a 24-hour, you can input a start_time of 00:00 and an end_time of 23:59</p>
+}
 type GetAddressListResponse struct {
 	BaseResponse                            // Common response fields
 	Response     GetAddressListResponseData `json:"response"` // Response data
@@ -210,8 +216,8 @@ type GetBookingShippingDocumentDataInfoResponse struct {
 	Response     GetBookingShippingDocumentDataInfoResponseData `json:"response"` // Response data
 }
 type GetBookingShippingDocumentDataInfoResponseData struct {
-	RecipientAddressInfo *ResponseDataRecipientAddressInfo `json:"recipient_address_info"` // [Required]
-	ShippingDocumentInfo *ShippingDocumentInfo             `json:"shipping_document_info"` // [Required]
+	RecipientAddressInfo []ResponseDataRecipientAddressInfo `json:"recipient_address_info"` // [Required]
+	ShippingDocumentInfo *ShippingDocumentInfo              `json:"shipping_document_info"` // [Required]
 }
 type GetBookingShippingDocumentParameterRequest struct {
 	BookingList []RequestBooking `json:"booking_list"` // [Required] <p>The list of bookings you want to get. limit [1,50]<br /></p>
@@ -260,6 +266,7 @@ type GetBookingShippingParameterResponse struct {
 type GetBookingShippingParameterResponseData struct {
 	InfoNeeded *InfoNeeded         `json:"info_needed"` // [Required] <p>The parameters required based on each specific booking to Init. Must use the fields included under info_needed to call Init.<br /></p>
 	Pickup     *ResponseDataPickup `json:"pickup"`      // [Required] <p>Logistics information for pickup mode booking.<br /></p>
+	Dropoff    interface{}         `json:"dropoff"`     // [Required]
 }
 type GetBookingTrackingInfoRequest struct {
 	BookingSn string `json:"booking_sn" url:"booking_sn"` // [Required] <p>Shopee's unique identifier for a booking.<br /></p>
@@ -302,7 +309,10 @@ type GetChannelListResponseDataLogisticsChannel struct {
 	AutoCallDriverSetting          *AutoCallDriverSetting       `json:"auto_call_driver_setting"`          // [Required]
 	SupportPause                   bool                         `json:"support_pause"`                     // [Required] <p>Indicates whether this channel supports the pause operation (Pausing allows the shop to temporarily prevent buyers from placing orders through this logistics channel).</p><p>- true: This channel is affected by the pause function.<br />- false: This channel is not affected by the pause function.<br /><br />Note: Please first call v2.logistics.get_pause_status to get the current pause status of logistics channels under the shop. If is_paused = true, then call v2.logistics.get_channel_list and identify the range of channels affected by the pause function through support_pause = true.</p>
 	CompulsoryChannel              bool                         `json:"compulsory_channel"`                // [Required] <p>Indicates if the channel is compulsory. If the value is true, at least one such channel must be enabled.</p>
-	ChannelRelationRules           []ChannelRelationRules       `json:"channel_relation_rules"`            // [Required] <p>Indicate the related rules &amp; channels of this logistic channel.</p>
+	ChannelRelationRules           *ChannelRelationRules        `json:"channel_relation_rules"`            // [Required] <p>Indicate the related rules &amp; channels of this logistic channel.</p>
+	ItemMinDimension               *ItemMinDimension            `json:"item_min_dimension"`                // [Required]
+	SupportDirect                  bool                         `json:"support_direct"`                    // [Required]
+	SupportPreOrder                bool                         `json:"support_pre_order"`                 // [Required]
 }
 type GetMartPackagingInfoResponse struct {
 	BaseResponse                                  // Common response fields
@@ -368,8 +378,15 @@ type GetOperatingHourRestrictionsResponseData struct {
 	ShopCollectionOperatingHourRestrictions *ShopCollectionOperatingHourRestrictions `json:"shop_collection_operating_hour_restrictions"` // [Required] <p>The restrictions for Shop Collection Operating Hours</p>
 }
 type GetOperatingHoursResponse struct {
-	BaseResponse           // Common response fields
-	Repsonse     *Repsonse `json:"repsonse,omitempty"` //
+	BaseResponse                               // Common response fields
+	Response     GetOperatingHoursResponseData `json:"response"`           // Response data
+	Repsonse     *Repsonse                     `json:"repsonse,omitempty"` //
+}
+type GetOperatingHoursResponseData struct {
+	RegularOperatingHour             interface{}                    `json:"regular_operating_hour"`                // [Required]
+	InstantOperatingHour             *InstantOperatingHour          `json:"instant_operating_hour"`                // [Required]
+	InstantOrderCutoffTimeBufferList []InstantOrderCutoffTimeBuffer `json:"instant_order_cutoff_time_buffer_list"` // [Required]
+	SpecialOperatingHour             *SpecialOperatingHour          `json:"special_operating_hour"`                // [Required]
 }
 type GetOrderCountLimitOutsideInstantOperatingTimeResponse struct {
 	BaseResponse                                                           // Common response fields
@@ -398,8 +415,8 @@ type GetShippingDocumentDataInfoResponse struct {
 	Response     GetShippingDocumentDataInfoResponseData `json:"response"` // Response data
 }
 type GetShippingDocumentDataInfoResponseData struct {
-	RecipientAddressInfo *ResponseDataRecipientAddressInfo `json:"recipient_address_info"` // [Required]
-	ShippingDocumentInfo *ResponseDataShippingDocumentInfo `json:"shipping_document_info"` // [Required]
+	RecipientAddressInfo []ResponseDataRecipientAddressInfo `json:"recipient_address_info"` // [Required]
+	ShippingDocumentInfo *ResponseDataShippingDocumentInfo  `json:"shipping_document_info"` // [Required]
 }
 type GetShippingDocumentJobStatusRequest struct {
 	JobId string `json:"job_id"` // [Required] <p>Generated Job ID for status tracking and download the Shipping Document</p>
@@ -510,19 +527,19 @@ type InfoNeeded struct {
 	Pickup  []string `json:"pickup"`  // [Required] <p>Could contain 'address_id' and 'pickup_time_id'. Choose one address_id and its corresponding pickup_time_id to Init. If it has empty value, developer should still include "pickup" field in Init API.It could contains "tracking_number" returned from "info_need"for some channels, please also add it when init.<br /></p>
 }
 type InstantOperatingHour struct {
-	Monday        *RegularOperatingHourMonday `json:"monday,omitempty"`         // [Optional] <p>Operating hours for Monday: You can skip this information if you want to mark the day as closed.</p>
-	Tuesday       *RegularOperatingHourMonday `json:"tuesday,omitempty"`        // [Optional] <p>Operating hours for Tuesday: You can skip this information if you want to mark the day as closed.</p>
-	Wednesday     *RegularOperatingHourMonday `json:"wednesday,omitempty"`      // [Optional] <p>Operating hours for Wednesday: You can skip this information if you want to mark the day as closed.</p>
-	Thrusday      *RegularOperatingHourMonday `json:"thrusday,omitempty"`       // [Optional] <p>Operating hours for Thursday: You can skip this information if you want to mark the day as closed.</p>
-	Friday        *RegularOperatingHourMonday `json:"friday,omitempty"`         // [Optional] <p>Operating hours for Friday: You can skip this information if you want to mark the day as closed.</p>
-	Saturday      *RegularOperatingHourMonday `json:"saturday,omitempty"`       // [Optional] <p>Operating hours for Saturday: You can skip this information if you want to mark the day as closed.</p>
-	Sunday        *RegularOperatingHourMonday `json:"sunday,omitempty"`         // [Optional] <p>Operating hours for Sunday: You can skip this information if you want to mark the day as closed.</p>
-	PublicHoliday *RegularOperatingHourMonday `json:"public_holiday,omitempty"` // [Optional] <p>Operating hours for public holiday: You can skip this information if you want to mark the day as closed.</p>
+	Monday        *Friday `json:"monday,omitempty"`         // [Optional] <p>Operating hours for Monday: You can skip this information if you want to mark the day as closed.</p>
+	Tuesday       *Friday `json:"tuesday,omitempty"`        // [Optional] <p>Operating hours for Tuesday: You can skip this information if you want to mark the day as closed.</p>
+	Wednesday     *Friday `json:"wednesday,omitempty"`      // [Optional] <p>Operating hours for Wednesday: You can skip this information if you want to mark the day as closed.</p>
+	Thursday      *Friday `json:"thursday,omitempty"`       // [Optional] <p>Operating hours for Thursday: You can skip this information if you want to mark the day as closed.</p>
+	Friday        *Friday `json:"friday,omitempty"`         // [Optional] <p>Operating hours for Friday: You can skip this information if you want to mark the day as closed.</p>
+	Saturday      *Friday `json:"saturday,omitempty"`       // [Optional] <p>Operating hours for Saturday: You can skip this information if you want to mark the day as closed.</p>
+	Sunday        *Friday `json:"sunday,omitempty"`         // [Optional] <p>Operating hours for Sunday: You can skip this information if you want to mark the day as closed.</p>
+	PublicHoliday *Friday `json:"public_holiday,omitempty"` // [Optional] <p>Operating hours for Public Holiday: You can skip this information if you want to mark the day as closed.</p>
 }
 type InstantOrderCutoffTimeBuffer struct {
-	Id          string `json:"id"`           // [Required] <p>Unique identifier for a buffer group.&nbsp;</p>
-	DisplayName string `json:"display_name"` // [Required] <p>Display name for a buffer group.&nbsp;</p>
-	Buffer      int64  `json:"buffer"`       // [Required] <p>Cutoff time, in minutes before the end of the shop's instant operating hour, after which new orders are no longer fulfilled on the same day for the given buffer group.</p>
+	Buffer      interface{} `json:"buffer"`       // [Required]
+	DisplayName string      `json:"display_name"` // [Required]
+	Id          string      `json:"id"`           // [Required]
 }
 type ItemMaxDimension struct {
 	Height       float64 `json:"height"`        // [Required] The max height limit.
@@ -531,8 +548,17 @@ type ItemMaxDimension struct {
 	Unit         string  `json:"unit"`          // [Required] The unit for the limit.
 	DimensionSum float64 `json:"dimension_sum"` // [Required] The sum of the item's dimension
 }
+type ItemMinDimension struct {
+	DimensionSum interface{} `json:"dimension_sum"` // [Required]
+	Height       interface{} `json:"height"`        // [Required]
+	Length       interface{} `json:"length"`        // [Required]
+	Unit         string      `json:"unit"`          // [Required]
+	Width        interface{} `json:"width"`         // [Required]
+}
 type LogisticsCapability struct {
 	SellerLogistics bool `json:"seller_logistics"` // [Required] <p>Indicate If it's a Seller logistics channel, if it's a Seller logistics channel will return true, otherwise it will return false.<br /></p>
+	DirectDelivery  bool `json:"direct_delivery"`  // [Required]
+	SpxInstant      bool `json:"spx_instant"`      // [Required]
 }
 type LogisticsChannelWeightLimit struct {
 	ItemMaxWeight float64 `json:"item_max_weight"` // [Required] The max weight for an item on this logistic channel.If the value is 0 or null, that means there is no limit.
@@ -619,29 +645,31 @@ type RecipientSortCode struct {
 	ThirdRecipientSortCode  string `json:"third_recipient_sort_code"`  // [Required] <p>The third-level sort_code of recipient.<br /></p>
 }
 type RegularOperatingHour struct {
-	Monday        *RegularOperatingHourMonday `json:"monday,omitempty"`         // [Optional] <p>Operating hours for Monday: You can skip this information if you want to mark the day as closed.</p>
-	Tuesday       *RegularOperatingHourMonday `json:"tuesday,omitempty"`        // [Optional] <p>Operating hours for Tuesday: You can skip this information if you want to mark the day as closed.</p>
-	Wednesday     *RegularOperatingHourMonday `json:"wednesday,omitempty"`      // [Optional] <p>Operating hours for Wednesday: You can skip this information if you want to mark the day as closed.</p>
-	Thursday      *RegularOperatingHourMonday `json:"thursday,omitempty"`       // [Optional] <p>Operating hours for Thursday: You can skip this information if you want to mark the day as closed.</p>
-	Friday        *RegularOperatingHourMonday `json:"friday,omitempty"`         // [Optional] <p>Operating hours for Friday: You can skip this information if you want to mark the day as closed.</p>
-	Saturday      *RegularOperatingHourMonday `json:"saturday,omitempty"`       // [Optional] <p>Operating hours for Saturday: You can skip this information if you want to mark the day as closed.</p>
-	Sunday        *RegularOperatingHourMonday `json:"sunday,omitempty"`         // [Optional] <p>Operating hours for Sunday: You can skip this information if you want to mark the day as closed.</p>
-	PublicHoliday *RegularOperatingHourMonday `json:"public_holiday,omitempty"` // [Optional] <p>Operating hours for Public Holiday: You can skip this information if you want to mark the day as closed.</p>
-}
-type RegularOperatingHourMonday struct {
-	StartTime string `json:"start_time"` // [Required] <p>Start time for operating hours on that day:</p><p>The time should be in the format XX:YY, where YY is either 00 or 30.</p>
-	EndTime   string `json:"end_time"`   // [Required] <p>End time for operating hours on that day:</p><p>The time should be in the format XX:YY, where YY is either 00 or 30.</p><p><br /></p><p>Except for a 24-hour, you can input a start_time of 00:00 and an end_time of 23:59</p>
+	Status      string `json:"status"`       // [Required] <p>The system will return "Failed" if there are any validation errors. Otherwise, it will return a blank response.</p>
+	FailMessage string `json:"fail_message"` // [Required] <p>Fail reason</p>
 }
 type RegularOperatingHourRestrictions struct {
 	MinimumWorkingDaysInWeek int64             `json:"minimum_working_days_in_week"` // [Required] <p>Minimum number of days the seller needs to designate as working days per week (including Monday to Sunday, but excluding public holidays from the count).</p>
 	WorkingDayConfig         *WorkingDayConfig `json:"working_day_config"`           // [Required] <p>The restrictions specific to each day</p>
+	MinimumWorkingDays       interface{}       `json:"minimum_working_days"`         // [Required]
 }
 type Repsonse struct {
-	RegularOperatingHour             *RegularOperatingHour          `json:"regular_operating_hour"`                // [Required] <p>The details of Pickup Operating Hours/Preferred Pickup Hours</p>
-	InstantOperatingHour             *RegularOperatingHour          `json:"instant_operating_hour"`                // [Required] <p>The details of Instant Operating Hours</p>
-	SpecialOperatingHour             *SpecialOperatingHour          `json:"special_operating_hour"`                // [Required] <p>The details of Special Operating Hours</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>
-	ShopCollectionOperatingHour      *RegularOperatingHour          `json:"shop_collection_operating_hour"`        // [Required] <p>The details of Shop Collection Operating Hours</p>
-	InstantOrderCutoffTimeBufferList []InstantOrderCutoffTimeBuffer `json:"instant_order_cutoff_time_buffer_list"` // [Required]
+	RegularOperatingHour             *InstantOperatingHour                  `json:"regular_operating_hour"`                // [Required] <p>The details of Pickup Operating Hours/Preferred Pickup Hours</p>
+	InstantOperatingHour             *InstantOperatingHour                  `json:"instant_operating_hour"`                // [Required] <p>The details of Instant Operating Hours</p>
+	SpecialOperatingHour             *RepsonseSpecialOperatingHour          `json:"special_operating_hour"`                // [Required] <p>The details of Special Operating Hours</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>
+	ShopCollectionOperatingHour      *InstantOperatingHour                  `json:"shop_collection_operating_hour"`        // [Required] <p>The details of Shop Collection Operating Hours</p>
+	InstantOrderCutoffTimeBufferList []RepsonseInstantOrderCutoffTimeBuffer `json:"instant_order_cutoff_time_buffer_list"` // [Required]
+}
+type RepsonseInstantOrderCutoffTimeBuffer struct {
+	Id          string `json:"id"`           // [Required] <p>Unique identifier for a buffer group.&nbsp;</p>
+	DisplayName string `json:"display_name"` // [Required] <p>Display name for a buffer group.&nbsp;</p>
+	Buffer      int64  `json:"buffer"`       // [Required] <p>Cutoff time, in minutes before the end of the shop's instant operating hour, after which new orders are no longer fulfilled on the same day for the given buffer group.</p>
+}
+type RepsonseSpecialOperatingHour struct {
+	Name           string           `json:"name"`            // [Required] <p>The name of Special Operating Hours</p>
+	StartDate      string           `json:"start_date"`      // [Required] <p>The start date of the Special Operating Hours. The value should be within [today + 1] and [today + 365 days].</p>
+	EndDate        string           `json:"end_date"`        // [Required] <p>The end date of the Special Operating Hours. The value should be within [start_date + 30 days]</p>
+	OperatingHours []OperatingHours `json:"operating_hours"` // [Required] <p>To specify the operating hours for each date</p>
 }
 type RequestAutoCallDriverSetting struct {
 	AutoCallDriverEnabled bool  `json:"auto_call_driver_enabled"` // [Required] <p>Indicate whether Auto Call Driver is currently enabled for this channel.</p>
@@ -656,6 +684,16 @@ type RequestDropoff struct {
 	TrackingNumber *string `json:"tracking_number,omitempty"`  // [Optional] Need input this field when "tracking_number" is returned from "info_need". Please note that this tracking number is assigned by third-party shipping carrier for item shipment.
 	Slug           *string `json:"slug,omitempty"`             // [Optional]  The selected 3PL partner to drop-off parcels with.
 }
+type RequestInstantOperatingHour struct {
+	Monday        *Friday `json:"monday,omitempty"`         // [Optional] <p>Operating hours for Monday: You can skip this information if you want to mark the day as closed.</p>
+	Tuesday       *Friday `json:"tuesday,omitempty"`        // [Optional] <p>Operating hours for Tuesday: You can skip this information if you want to mark the day as closed.</p>
+	Wednesday     *Friday `json:"wednesday,omitempty"`      // [Optional] <p>Operating hours for Wednesday: You can skip this information if you want to mark the day as closed.</p>
+	Thrusday      *Friday `json:"thrusday,omitempty"`       // [Optional] <p>Operating hours for Thursday: You can skip this information if you want to mark the day as closed.</p>
+	Friday        *Friday `json:"friday,omitempty"`         // [Optional] <p>Operating hours for Friday: You can skip this information if you want to mark the day as closed.</p>
+	Saturday      *Friday `json:"saturday,omitempty"`       // [Optional] <p>Operating hours for Saturday: You can skip this information if you want to mark the day as closed.</p>
+	Sunday        *Friday `json:"sunday,omitempty"`         // [Optional] <p>Operating hours for Sunday: You can skip this information if you want to mark the day as closed.</p>
+	PublicHoliday *Friday `json:"public_holiday,omitempty"` // [Optional] <p>Operating hours for public holiday: You can skip this information if you want to mark the day as closed.</p>
+}
 type RequestNonIntegrated struct {
 	TrackingNumber []NonIntegratedTrackingNumber `json:"tracking_number,omitempty"` // [Optional] <p>Optional parameter for non-integrated channel order. The tracking number assigned by the shipping carrier for item shipment.</p>
 }
@@ -669,8 +707,8 @@ type RequestPackage struct {
 	PackageNumber string `json:"package_number"` // [Required] <p>Shopee's unique identifier for the package under an order.</p>
 }
 type RequestPickup struct {
-	AddressId    int64  `json:"address_id"`     // [Required] The identity of address. Retrieved from get_shipping_parameter.
-	PickupTimeId string `json:"pickup_time_id"` // [Required] The pickup time id. Retrieved from get_shipping_parameter.
+	AddressId    int64   `json:"address_id"`               // [Required] The identity of address. Retrieved from get_shipping_parameter.
+	PickupTimeId *string `json:"pickup_time_id,omitempty"` // [Optional] The pickup time id. Retrieved from get_shipping_parameter.
 }
 type ResponseDataDimension struct {
 	Length int64 `json:"length"` // [Required] <p>The length of the packaging in centimetres (cm).</p>
@@ -771,10 +809,6 @@ type ResponseDataTrackingInfo struct {
 	Description     string          `json:"description"`      // [Required] <p>The description of the logistics tracking info.</p>
 	LogisticsStatus LogisticsStatus `json:"logistics_status"` // [Required] <p>The logistics status for the order. Applicable values: See Data Definition- LogisticsStatus.</p>
 	ReturnCode      string          `json:"return_code"`      // [Required] <p>The OTP generated after the parcel enters the RTS (Return to Seller) process. Sellers need to provide this OTP to the driver to complete the return confirmation.</p><p><br /><b>Note:&nbsp;</b></p><p>- This field only applies to orders under the SPX Instant &amp; Sameday channel in ID region.</p><p>- This field is only returned when the driver has initiated the return process to the seller. If the driver has not initiated the return process for the parcel, this field will be empty.</p>
-}
-type ResultRegularOperatingHour struct {
-	Status      string `json:"status"`       // [Required] <p>The system will return "Failed" if there are any validation errors. Otherwise, it will return a blank response.</p>
-	FailMessage string `json:"fail_message"` // [Required] <p>Fail reason</p>
 }
 type ReturnSortCode struct {
 	ReturnFirstSortCode string `json:"return_first_sort_code"` // [Required] <p>The first-level sort code for 3PL doing RTS.<br /></p>
@@ -899,10 +933,9 @@ type Slug struct {
 	SlugName string `json:"slug_name"` // [Required]  The name of slug.
 }
 type SpecialOperatingHour struct {
-	Name           string           `json:"name"`            // [Required] <p>The name of Special Operating Hours</p>
-	StartDate      string           `json:"start_date"`      // [Required] <p>The start date of the Special Operating Hours. The value should be within [today + 1] and [today + 365 days].</p>
-	EndDate        string           `json:"end_date"`        // [Required] <p>The end date of the Special Operating Hours. The value should be within [start_date + 30 days]</p>
-	OperatingHours []OperatingHours `json:"operating_hours"` // [Required] <p>To specify the operating hours for each date</p>
+	EndDate   string `json:"end_date"`   // [Required]
+	Name      string `json:"name"`       // [Required]
+	StartDate string `json:"start_date"` // [Required]
 }
 type SpecialOperatingHourRestrictions struct {
 	SpecialDay *Monday `json:"special_day"` // [Required]
@@ -920,7 +953,7 @@ type Style struct {
 type ThirdPartyLogisticInfo struct {
 	ServiceDescription            string                   `json:"service_description"`               // [Required] <p>Use this field to indicate the order category.<br /></p>
 	Barcode                       string                   `json:"barcode"`                           // [Required] <p>The manufacturer barcode.<br /></p>
-	PurchaseTime                  string                   `json:"purchase_time"`                     // [Required] <p>The purchase_time of the store.<br /></p>
+	PurchaseTime                  interface{}              `json:"purchase_time"`                     // [Required] <p>The purchase_time of the store.<br /></p>
 	ReturnTime                    string                   `json:"return_time"`                       // [Required] <p>The return_time of the store.<br /></p>
 	ManufacturersName             string                   `json:"manufacturers_name"`                // [Required] <p>The name of manufacturers.<br /></p>
 	ManufacturersWebsite          string                   `json:"manufacturers_website"`             // [Required] <p>The website of manufacturers.<br /></p>
@@ -957,7 +990,7 @@ type ThirdPartyLogisticInfo struct {
 	BarcodePr                     string                   `json:"barcode_pr"`                        // [Required] <p>The sorting barcode of the waybill.<br /></p>
 	FirstPickBarcode              string                   `json:"first_pick_barcode"`                // [Required] <p>The first pick barcode of the waybill.<br /></p>
 	SecondPickBarcode             string                   `json:"second_pick_barcode"`               // [Required] <p>The second pick barcode of the waybill.<br /></p>
-	IsCodBool                     string                   `json:"is_cod_bool"`                       // [Required] <p>Use this field to indicate the service type.<br /></p>
+	IsCodBool                     bool                     `json:"is_cod_bool"`                       // [Required] <p>Use this field to indicate the service type.<br /></p>
 	ReceiverName                  string                   `json:"receiver_name"`                     // [Required] <p>Use this field to indicate the receiver name.<br /></p>
 	RcvStoreName                  string                   `json:"rcv_store_name"`                    // [Required] <p>Use this field to indicate the receiver store name.<br /></p>
 	BranchCode                    string                   `json:"branch_code"`                       // [Required] <p>Use this field indicates destination service point code.<br /></p>
@@ -980,6 +1013,9 @@ type ThirdPartyLogisticInfo struct {
 	TwStoreName                   string                   `json:"tw_store_name"`                     // [Required] <p>[Only for TW channel_id:30005 ]&nbsp;Store name for 7-ELEVEN orders.<br /></p>
 	TwStoreNumber                 string                   `json:"tw_store_number"`                   // [Required] <p>[Only for TW channel_id:30005 ]Store number for 7-ELEVEN orders.<br /></p>
 	BuyerPreferDeliveryTime       *BuyerPreferDeliveryTime `json:"buyer_prefer_delivery_time"`        // [Required] <p>[Only for TW channel:30017]&nbsp;The time buyer prefers to receive the packages.<br /></p>
+	LmhubStationCode              string                   `json:"lmhub_station_code"`                // [Required]
+	LmhubStationName              string                   `json:"lmhub_station_name"`                // [Required]
+	OrderNo                       string                   `json:"order_no"`                          // [Required]
 }
 type TimeSlot struct {
 	Date         int64    `json:"date"`           // [Required] <p>The date of pickup time. In timestamp.<br /></p>
@@ -1052,10 +1088,10 @@ type UpdatedChannels struct {
 	UnsupportWarehouse []UnsupportWarehouse `json:"unsupport_warehouse"`  // [Required] <p>List details of unsupported warehouses<br /></p>
 }
 type UpdateOperatingHoursRequest struct {
-	InstantOperatingHour        *InstantOperatingHour `json:"instant_operating_hour,omitempty"`         // [Optional] <p>Details of Instant Operating Hours : You can skip this parameter if you are not creating/updating Instant Operating Hours or&nbsp;if you do not have access to create/update Instant Operating Hours</p>
-	RegularOperatingHour        *RegularOperatingHour `json:"regular_operating_hour,omitempty"`         // [Optional] <p>Details of Pickup Operating Hours / Preferred Pickup Hours: You can skip this parameter if you are not updating the Pickup Operating Hours / Preferred Pickup Hours<br /></p>
-	ShopCollectionOperatingHour *RegularOperatingHour `json:"shop_collection_operating_hour,omitempty"` // [Optional] <p>Details of Shop Collection Operating Hours : You can skip this parameter if you are not creating/updating Shop Collection Operating Hours or&nbsp;if you do not have access to create/update Shop Collection Operating Hours</p>
-	SpecialOperatingHour        *SpecialOperatingHour `json:"special_operating_hour,omitempty"`         // [Optional] <p>Details of Special Operating Hours : You can skip this parameter if you are not creating Special Operating Hours or&nbsp;if you do not have access to create&nbsp;Special Operating Hours&nbsp;</p>
+	InstantOperatingHour        *RequestInstantOperatingHour  `json:"instant_operating_hour,omitempty"`         // [Optional] <p>Details of Instant Operating Hours : You can skip this parameter if you are not creating/updating Instant Operating Hours or&nbsp;if you do not have access to create/update Instant Operating Hours</p>
+	RegularOperatingHour        *InstantOperatingHour         `json:"regular_operating_hour,omitempty"`         // [Optional] <p>Details of Pickup Operating Hours / Preferred Pickup Hours: You can skip this parameter if you are not updating the Pickup Operating Hours / Preferred Pickup Hours<br /></p>
+	ShopCollectionOperatingHour *InstantOperatingHour         `json:"shop_collection_operating_hour,omitempty"` // [Optional] <p>Details of Shop Collection Operating Hours : You can skip this parameter if you are not creating/updating Shop Collection Operating Hours or&nbsp;if you do not have access to create/update Shop Collection Operating Hours</p>
+	SpecialOperatingHour        *RepsonseSpecialOperatingHour `json:"special_operating_hour,omitempty"`         // [Optional] <p>Details of Special Operating Hours : You can skip this parameter if you are not creating Special Operating Hours or&nbsp;if you do not have access to create&nbsp;Special Operating Hours&nbsp;</p>
 }
 type UpdateOperatingHoursResponse struct {
 	BaseResponse                                  // Common response fields
@@ -1065,10 +1101,10 @@ type UpdateOperatingHoursResponseData struct {
 	ResultList *UpdateOperatingHoursResponseDataResult `json:"result_list"` // [Required]
 }
 type UpdateOperatingHoursResponseDataResult struct {
-	RegularOperatingHour        *ResultRegularOperatingHour `json:"regular_operating_hour"`         // [Required] <p>The result of create/update regular_operating_hour.&nbsp;</p>
-	SpecialOperatingHour        *ResultRegularOperatingHour `json:"special_operating_hour"`         // [Required] <p>The result of create/update speicial_operating_hour.</p>
-	InstantOperatingHour        *ResultRegularOperatingHour `json:"instant_operating_hour"`         // [Required] <p>The result of create/update instant_operating_hour.</p>
-	ShopCollectionOperatingHour *ResultRegularOperatingHour `json:"shop_collection_operating_hour"` // [Required] <p>The result of create/update shop_collection_operating_hour.</p>
+	RegularOperatingHour        *RegularOperatingHour `json:"regular_operating_hour"`         // [Required] <p>The result of create/update regular_operating_hour.&nbsp;</p>
+	SpecialOperatingHour        *RegularOperatingHour `json:"special_operating_hour"`         // [Required] <p>The result of create/update speicial_operating_hour.</p>
+	InstantOperatingHour        *RegularOperatingHour `json:"instant_operating_hour"`         // [Required] <p>The result of create/update instant_operating_hour.</p>
+	ShopCollectionOperatingHour *RegularOperatingHour `json:"shop_collection_operating_hour"` // [Required] <p>The result of create/update shop_collection_operating_hour.</p>
 }
 type UpdateSelfCollectionOrderLogisticsRequest struct {
 	EpocImageList                 []string `json:"epoc_image_list,omitempty"`        // [Optional] <p>List of image_id for the proof that buyer already collected the order at the store.&nbsp;</p><p>Required when self_collection_logistics_action is order_collected. Max: 3.</p><p>You can call the v2.media.upload_image to upload image and get the image_id, for this scenario, please pass the business = 1 and scene = 1.</p>

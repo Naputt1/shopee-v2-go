@@ -1,8 +1,10 @@
 package goshopee
 
 const (
+	Err                                                       = "."                                                                // product is not found : external error, source: marketplace.listing.item.itemmanagement.mpsku.fetch_vsku_for_edit, code: {id}
 	Err10002                                                  = "10002"                                                            // error_shop_not_exists
 	Err10011                                                  = "10011"                                                            // err_service_internal
+	Err1074                                                   = "1074"                                                             // json: cannot unmarshal number into Go struct field OpenGetDiscountListRequest.page_no of type string
 	ErrADDONDEALDTSERROR                                      = "ADD_ON_DEAL_DTS_ERROR"                                            // The Days to ship is longer than that of main item
 	ErrAddOnAddOnDealEndTimeError                             = "add_on.add_on_deal_end_time_error"                                // The end time should be 1 hour later than start time
 	ErrAddOnAddOnDealErrorUnknown                             = "add_on.add_on_deal_error_unknown"                                 // The add on deal created by admin can't be edited
@@ -38,6 +40,7 @@ const (
 	ErrAddOnAddOnStatusError                                  = "add_on.add_on_status_error"                                       // Please input correct promotion status: all, ongoing, upcoming, expired
 	ErrAddOnAddOnSubItemOverSize                              = "add_on.add_on_sub_item_over_size"                                 // A maximum of 100 sub item can be added
 	ErrAddOnAddOnUpdateError                                  = "add_on.add_on_update_error"                                       // The {value} of ongoing add on deal can't be edited
+	ErrAdmin                                                  = "admin."                                                           // external api error : call crossupload.api error:task not found
 	ErrAdsDeprecated                                          = "ads_deprecated"                                                   // This feature has been deprecated
 	ErrAdsErrorNotWhitelistedForProductGms                    = "ads_error_not_whitelisted_for_product_gms"                        // This shop is not whitelisted for Product GMS.
 	ErrAdsErrorProductGmsCampaignNotFound                     = "ads_error_product_gms_campaign_not_found"                         // Product GMS Campaign cannot be found.
@@ -73,6 +76,7 @@ const (
 	ErrAdsShopCampaignNotMatch                                = "ads.shop.campaign_not_match"                                      // Invalid campaign ID for this shop.
 	ErrAdsShopInHolidayMode                                   = "ads.shop.in_holiday_mode"                                         // Shop is in holiday mode.
 	ErrAdsShopStatusNotNormal                                 = "ads.shop.status_not_normal"                                       // Shop status is not normal.
+	ErrApiNotEnabled                                          = "api_not_enabled"                                                  // The inbound OpenAPI is not enabled for this shop under the current business scope.
 	ErrBatchProcessFailed                                     = "batch_process_failed"                                             // Please check failure_list for detailed reason
 	ErrBookingBookingListInvalidTime                          = "booking.booking_list_invalid_time"                                // Start time must be earlier than end time and diff in 15days.
 	ErrBundleBundeDealMultiTierInvalidDiscount                = "bundle.bunde_deal_multi_tier_invalid_discount"                    // Higher tier should have a higher or same discount or bundle price
@@ -146,12 +150,14 @@ const (
 	ErrClassificationCategoryInmetroMismatch                  = "classification.category.inmetro_mismatch"                         // The category does not match the INMETRO certification. Please verify.
 	ErrCnExportDeclaredPriceInvalid                           = "cn_export_declared_price_invalid"                                 // The cn_export_declared_price of %s must be greater than 0 and not more than %d.
 	ErrCommonBatchApiAllFailed                                = "common.batch_api_all_failed"                                      // Failed, please check result_list for more details.
+	ErrCommonEmptyParams                                      = "common.empty_params"                                              // Empty request params.
 	ErrCommonErrorNotFound                                    = "common.error_not_found"                                           // The information you queried is not found.
 	ErrCommonErrorParam                                       = "common.error_param"                                               // Wrong parameters, detail: {msg}.
 	ErrCommonErrorPermission                                  = "common.error_permission"                                          // You don't have permission for the operation
 	ErrCommonErrorServer                                      = "common.error_server"                                              // Something wrong. Please try later.
 	ErrCommonErrorShop                                        = "common.error_shop"                                                // Shopid is invalid
 	ErrCommonInvalidShop                                      = "common.invalid_shop"                                              // Shop id is invalid. Please check your shop.
+	ErrCommonRegionInvalid                                    = "common.region_invalid"                                            // Region is invalid.
 	ErrCopyrightNotAgree                                      = "copyright_not_agree"                                              // Not Agree Shopee videos Terms of Service
 	ErrCreateNotAllowed                                       = "create_not_allowed"                                               // The shop is not allowed to create inbound requests: %s.
 	ErrDataNotFoundAndSubmitTask                              = "data not found and submit task"                                   // data not found and submit task
@@ -211,6 +217,7 @@ const (
 	ErrDisputeRequestParamError                               = "dispute.request.param.error"                                      // Can't raise dispute because the dispute reason is empty
 	ErrDisputeRrNotAllow                                      = "dispute.rr.not.allow"                                             // dispute.rr.not.allow
 	ErrErrData                                                = "err_data"                                                         // Cannot accept your own offer.
+	ErrERRDATANOTFOUND                                        = "ERR_DATA_NOT_FOUND"                                               // The request_id you are searching for does not exist
 	ErrError                                                  = "error"                                                            // no supported warehouse address
 	ErrErrorAttribute                                         = "error attribute"                                                  // Your attribute info is invalid. Please fill in the category related attributes with correct attribute value.
 	ErrErrorBrand                                             = "error brand"                                                      // Your brand is invalid. Please use the valid brand under your category.
@@ -559,6 +566,7 @@ const (
 	ErrFollowPrizeUpdateStartTimeEarlier                      = "follow_prize.update_start_time_earlier"                           // Promotion start time can only be changed to a later timing.
 	ErrFollowPrizeUpdateStartTimeOngoing                      = "follow_prize.update_start_time_ongoing"                           // Cannot update start time which is ongoing
 	ErrFormatUnsupport                                        = "format.unsupport"                                                 // The Image Format Not Support
+	ErrGENERALPARAMERROR                                      = "GENERAL_PARAM_ERROR"                                              // dispute proof not exist
 	ErrGetItemErrorServer                                     = "get_item_error_server"                                            // Get item failed.
 	ErrIdInvalidError                                         = "id invalid error"                                                 // id invalid error
 	ErrImageUploadFail                                        = "image.upload.fail"                                                // image upload fail
@@ -569,7 +577,9 @@ const (
 	ErrInvalidCode                                            = "invalid_code"                                                     // The code is expired or used or invalid, please check the code.
 	ErrInvalidMainAcountId                                    = "invalid_main_acount_id"                                           // The code or main_accoount_id is wrong, please check the code or the main_account_id.
 	ErrInvalidParam                                           = "invalid_param"                                                    // Parameters in the request are invalid, {msg}
+	ErrINVALIDPARAM                                           = "INVALID_PARAM"                                                    // count must be greater than 0 and less than 40
 	ErrInvalidParameter                                       = "invalid_parameter"                                                // cycle period is required and must be valid
+	ErrInvalidPrincipalId                                     = "invalid_principal_id"                                             // The principal_id does not exist.
 	ErrInvalidRequest                                         = "invalid_request"                                                  // Parse the request failed
 	ErrInvalidShopId                                          = "invalid_shop_id"                                                  // The code or shop_id is wrong, please check the code or the shop_id.
 	ErrIrCancelling                                           = "ir_cancelling"                                                    // The cancellation is already in progress.
@@ -747,6 +757,8 @@ const (
 	ErrMerchantAccessExpired                                  = "merchant_access_expired"                                          // Your access to merchant has expired.
 	ErrMerchantNoLinked                                       = "merchant_no_linked"                                               // Partner and merchant has no linked.
 	ErrMerchantNotFound                                       = "merchant_not_found"                                               // The shop is not linked to a merchant. Contact Shopee support.
+	ErrNOBATCHDOWNLOAD                                        = "NO_BATCH_DOWNLOAD"                                                // Batch download is required
+	ErrNOREQUESTIDLIST                                        = "NO_REQUEST_ID_LIST"                                               // Request ID list is required
 	ErrNoProof                                                = "no.proof"                                                         // no proof
 	ErrNOTALLOWTOEDITADDRESSREGION                            = "NOT_ALLOW_TO_EDIT_ADDRESS_REGION"                                 // The param is invalid. not allow to edit address region.
 	ErrNumberError                                            = "number.error"                                                     // not support entry count
@@ -787,9 +799,35 @@ const (
 	ErrProductCommentLengthInvalid                            = "product.comment_length_invalid"                                   // Comment length should be between 1 and 500. Please update the comment.
 	ErrProductDuplicateCommentId                              = "product.duplicate_comment_id"                                     // Duplicate comment id { cmm_id}.
 	ErrProductDuplicateRequest                                = "product.duplicate_request"                                        // You has replied this comment already.
+	ErrProductErrorAuth                                       = "product.error_auth"                                               // shop is not upgraded or lack service fee rate
 	ErrProductErrorBusi                                       = "product.error_busi"                                               // The GTIN code is mandatory, please check and upload again.
+	ErrProductErrorBusiDeleteGlobalModelFalied                = "product.error_busi_delete_global_model_falied"                    // Delete global model failed, please try later, . : The default model status should be normal for item {id} of shop whgirld8.th , this might be system issue, please contact shopee to fix it
+	ErrProductErrorBusiDuplicated                             = "product.error_busi_duplicated"                                    // Brand already exists. If you want to add available category for this brand, you can change the category.
+	ErrProductErrorBusiItemStatusInvalid                      = "product.error_busi_item_status_invalid"                           // Invalid item status.
+	ErrProductErrorBusiUpdateStockFailed                      = "product.error_busi_update_stock_failed"                           // Update stock failed, please check failure_list for detailed reason
+	ErrProductErrorCanntDeleteInPromotion                     = "product.error_cannt_delete_in_promotion"                          // The product cannot be deleted because the product has promotion
+	ErrProductErrorCanntEditPreOrderInPromotion               = "product.error_cannt_edit_pre_order_in_promotion"                  // Cannot update days to ship because the product has promotion
+	ErrProductErrorCanntInitTierInPromotion                   = "product.error_cannt_init_tier_in_promotion"                       // The product cannot create new variation because the product has promotion
+	ErrProductErrorDescLenNoPass                              = "product.error_desc_len_no_pass"                                   // Product description length must be between 20 and 5000 characters. Please adjust it.
+	ErrProductErrorImageUnavailable                           = "product.error_image_unavailable"                                  // Product Image is required. Please fill in it.
+	ErrProductErrorIncalidAttribute                           = "product.error_incalid_attribute"                                  // Invalid attribute,invalid field|field_name=get_category_sale_attrs_request.global_cat_id|field_value=0|err=value must different to 0|: ERROR_PARAM
+	ErrProductErrorInvalidBrand                               = "product.error_invalid_brand"                                      // The brand is invalid. Please verify and update it.
+	ErrProductErrorInvalidCategory                            = "product.error_invalid_category"                                   // Invalid category ID
+	ErrProductErrorInvalidGlobalItemId                        = "product.error_invalid_global_item_id"                             // Invalid global_item_id.
+	ErrProductErrorInvalidLanguage                            = "product.error_invalid_language"                                   // Invalid language.
+	ErrProductErrorInvalidLogisticInfo                        = "product.error_invalid_logistic_info"                              // GTIN code is mandatory for model . Please fill in it.
+	ErrProductErrorItemNotFound                               = "product.error_item_not_found"                                     // Item_id is not found.
+	ErrProductErrorModelRemoveModelInPromotion                = "product.error_model_remove_model_in_promotion"                    // The variation Blue cannot be deleted because the product has promotion
 	ErrProductErrorNotExist                                   = "product.error_not_exist"                                          // The Comment you replied does not exist.
+	ErrProductErrorParam                                      = "product.error_param"                                              // invalid AddItemRequest.Image: Image is required
+	ErrProductErrorParamItemStatus                            = "product.error_param_item_status"                                  // Item status error.
 	ErrProductErrorPermission                                 = "product.error_permission"                                         // Reply comment failed. Shop token invalid, please try to re-auth to partner.
+	ErrProductErrorPriceRatio                                 = "product.error_price_ratio"                                        // The price of the most expensive variation divided by the price (including both oringinal price and promotion price) of the cheapest variation is out of limit 5 for item {id} of shop ccmat.th
+	ErrProductErrorServer                                     = "product.error_server"                                             // mtsku no found
+	ErrProductErrorTierVarLevelNotSame                        = "product.error_tier_var_level_not_same"                            // Item tier-variation level not same
+	ErrProductErrorUnlistItemAllFailed                        = "product.error_unlist_item_all_failed"                             // Unlist item all failed.
+	ErrProductErrorUpdatePriceFail                            = "product.error_update_price_fail"                                  // Update price failed, please try later.
+	ErrProductErrorWrongModelid                               = "product.error_wrong_modelid"                                      // The model_id is wrong or not related to this item, model_id: {id}
 	ErrProductGetCmtFailed                                    = "product.get_cmt_failed"                                           // Get comment failed. Please try again later.
 	ErrProductGetTokenFailed                                  = "product.get_token_failed"                                         // Get token failed.
 	ErrProductItemCmtCombineWrong                             = "product.item_cmt_combine_wrong"                                   // Item id of cmt is not the same as item id get from param.
@@ -850,6 +888,7 @@ const (
 	ErrShopManualOff                                          = "shop_manual_off"                                                  // Shop installment status is off.
 	ErrShopNoLinked                                           = "shop_no_linked"                                                   // Partner and shop has no linked.
 	ErrShopNotInWhitelist                                     = "shop_not_in_whitelist"                                            // Shop is not in credit card installment whitelist.
+	ErrShopErrorParam                                         = "shop.error_param"                                                 // brand does not support this region
 	ErrShopidInvalid                                          = "shopid_invalid"                                                   // Shopid is invalid.
 	ErrSIPDISCOUNTERRORDISCOUNTRATEFORVN                      = "SIP_DISCOUNT_ERROR_DISCOUNT_RATE_FOR_VN"                          // You can not give more than 50% off discount in VN
 	ErrSIPDISCOUNTERRORINVALIDREGION                          = "SIP_DISCOUNT_ERROR_INVALID_REGION"                                // Please input a valid region where you have opened a shop
@@ -882,6 +921,7 @@ const (
 	ErrVasBundleComponentInvalid                              = "vas_bundle_component_invalid"                                     // The bundle_component_qty must be greater than 0.
 	ErrVasRemarkRequired                                      = "vas_remark_required"                                              // The vas_remark is required for bundling.
 	ErrVasUnavailable                                         = "vas_unavailable"                                                  // The vas_type is not available.
+	ErrVideoDataNotFound                                      = "video data not found"                                             // video data not found
 	ErrVideoNotEligible                                       = "video_not_eligible"                                               // The video is not eligible for this action.
 	ErrVoucherOversizeList                                    = "voucher_oversize_list"                                            // You can only add up to 1000 products
 	ErrVoucherDeleteVoucherError                              = "voucher.delete_voucher_error"                                     // Can only delete upcoming voucher.

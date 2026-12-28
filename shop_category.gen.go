@@ -25,7 +25,7 @@ type ShopCategoryService interface {
 	// Path: /api/v2/shop_category/get_item_list
 	// https://open.shopee.com/documents/v2/v2.shop_category.get_item_list?module=101&type=1
 	GetItemList(ctx context.Context, sid uint64, mid uint64, tok string, req ShopCategoryGetItemListRequest) (*ShopCategoryGetItemListResponse, error)
-	// GetShopCategoryList Use this call to get list of shop categories
+	// GetShopCategoryList {"content":"<p>Use this call to get list of shop categories</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this call to get list of shop categories"}]}]}
 	// Path: /api/v2/shop_category/get_shop_category_list
 	// https://open.shopee.com/documents/v2/v2.shop_category.get_shop_category_list?module=101&type=1
 	GetShopCategoryList(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopCategoryListRequest) (*GetShopCategoryListResponse, error)
@@ -89,7 +89,7 @@ func (s *ShopCategoryServiceOp[T]) GetItemList(ctx context.Context, sid uint64, 
 	return resp, err
 }
 
-// GetShopCategoryList Use this call to get list of shop categories
+// GetShopCategoryList {"content":"<p>Use this call to get list of shop categories</p>","raw_content":[{"name":"paragraph","children":[{"data":"Use this call to get list of shop categories"}]}]}
 // Path: /api/v2/shop_category/get_shop_category_list
 // https://open.shopee.com/documents/v2/v2.shop_category.get_shop_category_list?module=101&type=1
 func (s *ShopCategoryServiceOp[T]) GetShopCategoryList(ctx context.Context, sid uint64, mid uint64, tok string, req GetShopCategoryListRequest) (*GetShopCategoryListResponse, error) {

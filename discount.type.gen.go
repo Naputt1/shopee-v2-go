@@ -9,9 +9,10 @@ type AddDiscountItemResponse struct {
 	Response     AddDiscountItemResponseData `json:"response"` // Response data
 }
 type AddDiscountItemResponseData struct {
-	DiscountId int64                                       `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
-	Count      int64                                       `json:"count"`       // [Required] The number of items that add successfully.
-	ErrorList  []DeleteAddOnDealSubItemResponseDataSubItem `json:"error_list"`  // [Required] Indicate error details.
+	DiscountId int64   `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
+	Count      int64   `json:"count"`       // [Required] The number of items that add successfully.
+	ErrorList  []Error `json:"error_list"`  // [Required] Indicate error details.
+	Warning    string  `json:"warning"`     // [Required]
 }
 type AddDiscountRequest struct {
 	DiscountName string `json:"discount_name"` // [Required] Title of the discount.
@@ -25,12 +26,6 @@ type AddDiscountResponse struct {
 type AddDiscountResponseData struct {
 	DiscountId int64 `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
 }
-type DeleteAddOnDealSubItemResponseDataSubItem struct {
-	ItemId      int64  `json:"item_id"`      // [Required] The items which have something error.
-	ModelId     int64  `json:"model_id"`     // [Required] The models which have something error.
-	FailMessage string `json:"fail_message"` // [Required] Indicate error details if one element hit error.
-	FailError   string `json:"fail_error"`   // [Required] Indicate error type if one element hit error.
-}
 type DeleteDiscountItemRequest struct {
 	DiscountId int64  `json:"discount_id"`        // [Required] Shopee's unique identifier for a discount activity.
 	ItemId     int64  `json:"item_id"`            // [Required] Shopee's unique identifier for an item.
@@ -41,8 +36,8 @@ type DeleteDiscountItemResponse struct {
 	Response     DeleteDiscountItemResponseData `json:"response"` // Response data
 }
 type DeleteDiscountItemResponseData struct {
-	DiscountId int64                                       `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
-	ErrorList  []DeleteAddOnDealSubItemResponseDataSubItem `json:"error_list"`  // [Required] Detail informations about error.
+	DiscountId int64   `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
+	ErrorList  []Error `json:"error_list"`  // [Required] Detail informations about error.
 }
 type DeleteDiscountRequest struct {
 	DiscountId int64 `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
@@ -84,9 +79,15 @@ type EndDiscountResponseData struct {
 	DiscountId int64 `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
 	ModifyTime int64 `json:"modify_time"` // [Required] The time to track the modified time.
 }
+type Error struct {
+	ItemId      int64  `json:"item_id"`      // [Required] The items which have something error.
+	ModelId     int64  `json:"model_id"`     // [Required] The models which have something error.
+	FailMessage string `json:"fail_message"` // [Required] Indicate error details if one element hit error.
+	FailError   string `json:"fail_error"`   // [Required] Indicate error type if one element hit error.
+}
 type GetDiscountListRequest struct {
 	DiscountStatus string `json:"discount_status"`            // [Required] The status filter for retriveing discount list. Available value: upcoming/ongoing/expired/all.
-	PageNo         int64  `json:"page_no"`                    // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
+	PageNo         *int64 `json:"page_no,omitempty"`          // [Optional] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
 	PageSize       int64  `json:"page_size"`                  // [Required] If many items are available to retrieve, you may need to call GetDiscountsList multiple times to retrieve all the data. Each result set is returned as a page of entries. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is used to specify the maximum number of entries to return in a single "page" of data.
 	UpdateTimeFrom *int64 `json:"update_time_from,omitempty"` // [Optional] The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.
 	UpdateTimeTo   *int64 `json:"update_time_to,omitempty"`   // [Optional] The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.
@@ -100,9 +101,9 @@ type GetDiscountListResponseData struct {
 	More         bool       `json:"more"`          // [Required] <p>This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.<br /></p>
 }
 type GetDiscountRequest struct {
-	DiscountId int64 `json:"discount_id" url:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
-	PageNo     int64 `json:"page_no" url:"page_no"`         // [Required] Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.
-	PageSize   int64 `json:"page_size" url:"page_size"`     // [Required] Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call), and the "page_no" to start next call. This integer value is used to specify the maximum number of entries to return in a single "page" of data.
+	DiscountId int64  `json:"discount_id" url:"discount_id"`                 // [Required] Shopee's unique identifier for a discount activity.
+	PageNo     *int64 `json:"page_no,omitempty" url:"page_no,omitempty"`     // [Optional] Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.
+	PageSize   *int64 `json:"page_size,omitempty" url:"page_size,omitempty"` // [Optional] Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call), and the "page_no" to start next call. This integer value is used to specify the maximum number of entries to return in a single "page" of data.
 }
 type GetDiscountResponse struct {
 	BaseResponse                         // Common response fields
@@ -116,6 +117,7 @@ type GetDiscountResponseData struct {
 	DiscountId   int64                         `json:"discount_id"`   // [Required] Shopee's unique identifier for a discount activity.
 	EndTime      int64                         `json:"end_time"`      // [Required] The time when discount activity end.
 	More         bool                          `json:"more"`          // [Required] This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.
+	Source       interface{}                   `json:"source"`        // [Required]
 }
 type GetDiscountResponseDataItem struct {
 	ItemId                            int64                   `json:"item_id"`                                // [Required] Shopee's unique identifier for an item.
@@ -153,7 +155,7 @@ type RequestItem struct {
 	ItemPromotionPrice *float64    `json:"item_promotion_price,omitempty"` // [Optional] The discount price of the item. If the item has no variation, this param is necessary.
 	ItemPromotionStock *int64      `json:"item_promotion_stock,omitempty"` // [Optional] The reserved stock of the item.
 	ModelList          []ItemModel `json:"model_list,omitempty"`           // [Optional] The models which belongs to this item.
-	PurchaseLimit      int64       `json:"purchase_limit"`                 // [Required] The max number of this product in the promotion price. If it's No Limit, please input the 0 for this request data.
+	PurchaseLimit      *int64      `json:"purchase_limit,omitempty"`       // [Optional] The max number of this product in the promotion price. If it's No Limit, please input the 0 for this request data.
 }
 type RequestItemModel struct {
 	ModelId             int64   `json:"model_id"`              // [Required] Shopee's unique identifier for a variation of an item. If there is no variation of this item, you don't need to input this param. Dafault is 0.
@@ -214,9 +216,10 @@ type UpdateDiscountItemResponse struct {
 	Response     UpdateDiscountItemResponseData `json:"response"` // Response data
 }
 type UpdateDiscountItemResponseData struct {
-	DiscountId int64                                       `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
-	Count      int64                                       `json:"count"`       // [Required] The number of items that modify successfully.
-	ErrorList  []DeleteAddOnDealSubItemResponseDataSubItem `json:"error_list"`  // [Required] Error list of this discount.
+	DiscountId int64   `json:"discount_id"` // [Required] Shopee's unique identifier for a discount activity.
+	Count      int64   `json:"count"`       // [Required] The number of items that modify successfully.
+	ErrorList  []Error `json:"error_list"`  // [Required] Error list of this discount.
+	Warning    string  `json:"warning"`     // [Required]
 }
 type UpdateDiscountRequest struct {
 	DiscountId   int64   `json:"discount_id"`             // [Required] Shopee's unique identifier for a discount activity.

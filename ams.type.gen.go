@@ -146,14 +146,14 @@ type FailAffiliate struct {
 	FailMessage string `json:"fail_message"` // [Required] <p>Indicate error details if hit error. Empty if no error happened.</p>
 }
 type GetAffiliatePerformanceRequest struct {
-	AffiliateId *int64 `json:"affiliate_id,omitempty" url:"affiliate_id,omitempty"` // [Optional] <p>Affiliate ID for query.</p>
-	Channel     string `json:"channel" url:"channel"`                               // [Required] <p>Channel. Applicable values:&nbsp;<br />- AllChannel<br />- SocialMedia<br />- ShopeeVideo<br />- LiveStreaming</p>
-	EndDate     string `json:"end_date" url:"end_date"`                             // [Required] <p>The end_date must be:&nbsp;</p><p>- Equal to start_date for "Day" period type</p><p>- Saturday for "Week" period type</p><p>- The last day of a Month for "Month" period type. If the selected month is the current month, the end_date should be the latest data date</p><p>- The latest data date for "Last7d" period type</p><p>- The latest data date for "Last30d" period type</p><p><br /></p><p>Note:&nbsp;</p><p>- The end_date must be later than the start_date and earlier than the latest data date</p><p>- The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
-	OrderType   string `json:"order_type" url:"order_type"`                         // [Required] <p>Order Type. Applicable values:&nbsp;</p><p>PlacedOrder<br />ConfirmedOrder:&nbsp;<br /><br />Note:&nbsp;</p><p>- Placed orders are orders (COD and non-COD) that buyers have successfully placed, including paid and unpaid orders.</p><p>- Confirmed orders are either non-COD orders that have been paid for or COD orders that have been confirmed for shipping (usually 30 mins after placing the order).</p>
-	PageNo      int64  `json:"page_no" url:"page_no"`                               // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
-	PageSize    int64  `json:"page_size" url:"page_size"`                           // [Required] <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single "page" of data. The limit of page_size if between 1 and 20.</p>
-	PeriodType  string `json:"period_type" url:"period_type"`                       // [Required] <p>Period Type. Applicable values:<br />Day<br />Week<br />Month<br />Last7d<br />Last30d<br /><br /></p><p>Note: The start date and end date must align with the Period Type.</p>
-	StartDate   string `json:"start_date" url:"start_date"`                         // [Required] <p>The start_date must be:</p><p>- Any day in the past three calendar months for "Day" period type</p><p>- Sunday for "Week" period type</p><p>- The 1st day of a Month for "Month" period type</p><p>- The date that is 6 days prior to the latest data date for "Last7d" period type</p><p>- The date that is 29 days prior to the latest data date for "Last30d" period type</p><p><br /></p><p>Note: The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
+	AffiliateId *int64  `json:"affiliate_id,omitempty" url:"affiliate_id,omitempty"` // [Optional] <p>Affiliate ID for query.</p>
+	Channel     *string `json:"channel,omitempty" url:"channel,omitempty"`           // [Optional] <p>Channel. Applicable values:&nbsp;<br />- AllChannel<br />- SocialMedia<br />- ShopeeVideo<br />- LiveStreaming</p>
+	EndDate     string  `json:"end_date" url:"end_date"`                             // [Required] <p>The end_date must be:&nbsp;</p><p>- Equal to start_date for "Day" period type</p><p>- Saturday for "Week" period type</p><p>- The last day of a Month for "Month" period type. If the selected month is the current month, the end_date should be the latest data date</p><p>- The latest data date for "Last7d" period type</p><p>- The latest data date for "Last30d" period type</p><p><br /></p><p>Note:&nbsp;</p><p>- The end_date must be later than the start_date and earlier than the latest data date</p><p>- The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
+	OrderType   string  `json:"order_type" url:"order_type"`                         // [Required] <p>Order Type. Applicable values:&nbsp;</p><p>PlacedOrder<br />ConfirmedOrder:&nbsp;<br /><br />Note:&nbsp;</p><p>- Placed orders are orders (COD and non-COD) that buyers have successfully placed, including paid and unpaid orders.</p><p>- Confirmed orders are either non-COD orders that have been paid for or COD orders that have been confirmed for shipping (usually 30 mins after placing the order).</p>
+	PageNo      int64   `json:"page_no" url:"page_no"`                               // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
+	PageSize    int64   `json:"page_size" url:"page_size"`                           // [Required] <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single "page" of data. The limit of page_size if between 1 and 20.</p>
+	PeriodType  string  `json:"period_type" url:"period_type"`                       // [Required] <p>Period Type. Applicable values:<br />Day<br />Week<br />Month<br />Last7d<br />Last30d<br /><br /></p><p>Note: The start date and end date must align with the Period Type.</p>
+	StartDate   string  `json:"start_date" url:"start_date"`                         // [Required] <p>The start_date must be:</p><p>- Any day in the past three calendar months for "Day" period type</p><p>- Sunday for "Week" period type</p><p>- The 1st day of a Month for "Month" period type</p><p>- The date that is 6 days prior to the latest data date for "Last7d" period type</p><p>- The date that is 29 days prior to the latest data date for "Last30d" period type</p><p><br /></p><p>Note: The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
 }
 type GetAffiliatePerformanceResponse struct {
 	BaseResponse                                     // Common response fields
@@ -186,17 +186,19 @@ type GetCampaignKeyMetricsPerformanceResponseData struct {
 	OpenCampaignKeyMetircs     *OpenCampaignKeyMetircs `json:"open_campaign_key_metircs"`     // [Required] <p>Performance data of Open Campaign.</p>
 	TargetedCampaignKeyMetircs *OpenCampaignKeyMetircs `json:"targeted_campaign_key_metircs"` // [Required] <p>Performance data of Target Campaign.</p>
 	FetchedDateRange           string                  `json:"fetched_date_range"`            // [Required] <p>Effective query date range. Invalid input ranges will be automatically shifted.</p>
+	OpenCampaignKeyMetrics     *OpenCampaignKeyMetrics `json:"open_campaign_key_metrics"`     // [Required]
+	TargetedCampaignKeyMetrics *OpenCampaignKeyMetrics `json:"targeted_campaign_key_metrics"` // [Required]
 }
 type GetContentPerformanceRequest struct {
-	AffiliateId *int64 `json:"affiliate_id,omitempty" url:"affiliate_id,omitempty"` // [Optional] <p>Search for the contents published by affiliates with the affiliate id entered.</p>
-	Channel     string `json:"channel" url:"channel"`                               // [Required] <p>Channel. Applicable values:&nbsp;<br />- ShopeeVideo<br />- LiveStreaming</p>
-	EndDate     string `json:"end_date" url:"end_date"`                             // [Required] <p>The end_date must be:&nbsp;</p><p>- Equal to start_date for "Day" period type</p><p>- Saturday for "Week" period type</p><p>- The last day of a Month for "Month" period type. If the selected month is the current month, the end_date should be the latest data date</p><p>- The latest data date for "Last7d" period type</p><p>- The latest data date for "Last30d" period type</p><p><br /></p><p>Note:&nbsp;</p><p>- The end_date must be later than the start_date and earlier than the latest data date</p><p>- The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
-	ItemId      *int64 `json:"item_id,omitempty" url:"item_id,omitempty"`           // [Optional] <p>Search for the contents with the searched product included (precise search).</p>
-	OrderType   string `json:"order_type" url:"order_type"`                         // [Required] <p>Order Type. Applicable values:&nbsp;</p><p>PlacedOrder<br />ConfirmedOrder:&nbsp;<br /><br />Note:&nbsp;</p><p>- Placed orders are orders (COD and non-COD) that buyers have successfully placed, including paid and unpaid orders.</p><p>- Confirmed orders are either non-COD orders that have been paid for or COD orders that have been confirmed for shipping (usually 30 mins after placing the order).</p>
-	PageNo      int64  `json:"page_no" url:"page_no"`                               // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
-	PageSize    int64  `json:"page_size" url:"page_size"`                           // [Required] <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single "page" of data. The limit of page_size if between 1 and 20.</p>
-	PeriodType  string `json:"period_type" url:"period_type"`                       // [Required] <p>Period Type. Applicable values:<br />Day<br />Week<br />Month<br />Last7d<br />Last30d<br /><br /></p><p>Note: The start date and end date must align with the Period Type.</p>
-	StartDate   string `json:"start_date" url:"start_date"`                         // [Required] <p>The start_date must be:</p><p>- Any day in the past three calendar months for "Day" period type</p><p>- Sunday for "Week" period type</p><p>- The 1st day of a Month for "Month" period type</p><p>- The date that is 6 days prior to the latest data date for "Last7d" period type</p><p>- The date that is 29 days prior to the latest data date for "Last30d" period type</p><p><br /></p><p>Note: The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
+	AffiliateId *int64  `json:"affiliate_id,omitempty" url:"affiliate_id,omitempty"` // [Optional] <p>Search for the contents published by affiliates with the affiliate id entered.</p>
+	Channel     *string `json:"channel,omitempty" url:"channel,omitempty"`           // [Optional] <p>Channel. Applicable values:&nbsp;<br />- ShopeeVideo<br />- LiveStreaming</p>
+	EndDate     string  `json:"end_date" url:"end_date"`                             // [Required] <p>The end_date must be:&nbsp;</p><p>- Equal to start_date for "Day" period type</p><p>- Saturday for "Week" period type</p><p>- The last day of a Month for "Month" period type. If the selected month is the current month, the end_date should be the latest data date</p><p>- The latest data date for "Last7d" period type</p><p>- The latest data date for "Last30d" period type</p><p><br /></p><p>Note:&nbsp;</p><p>- The end_date must be later than the start_date and earlier than the latest data date</p><p>- The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
+	ItemId      *int64  `json:"item_id,omitempty" url:"item_id,omitempty"`           // [Optional] <p>Search for the contents with the searched product included (precise search).</p>
+	OrderType   string  `json:"order_type" url:"order_type"`                         // [Required] <p>Order Type. Applicable values:&nbsp;</p><p>PlacedOrder<br />ConfirmedOrder:&nbsp;<br /><br />Note:&nbsp;</p><p>- Placed orders are orders (COD and non-COD) that buyers have successfully placed, including paid and unpaid orders.</p><p>- Confirmed orders are either non-COD orders that have been paid for or COD orders that have been confirmed for shipping (usually 30 mins after placing the order).</p>
+	PageNo      int64   `json:"page_no" url:"page_no"`                               // [Required] <p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>
+	PageSize    int64   `json:"page_size" url:"page_size"`                           // [Required] <p>Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single "page" of data. The limit of page_size if between 1 and 20.</p>
+	PeriodType  string  `json:"period_type" url:"period_type"`                       // [Required] <p>Period Type. Applicable values:<br />Day<br />Week<br />Month<br />Last7d<br />Last30d<br /><br /></p><p>Note: The start date and end date must align with the Period Type.</p>
+	StartDate   string  `json:"start_date" url:"start_date"`                         // [Required] <p>The start_date must be:</p><p>- Any day in the past three calendar months for "Day" period type</p><p>- Sunday for "Week" period type</p><p>- The 1st day of a Month for "Month" period type</p><p>- The date that is 6 days prior to the latest data date for "Last7d" period type</p><p>- The date that is 29 days prior to the latest data date for "Last30d" period type</p><p><br /></p><p>Note: The latest data date can be obtained by using "AmsMarker" in the v2.ams.get_performance_data_update_time API.</p>
 }
 type GetContentPerformanceResponse struct {
 	BaseResponse                                   // Common response fields
@@ -273,6 +275,7 @@ type GetManagedAffiliateListResponse struct {
 type GetManagedAffiliateListResponseData struct {
 	TotalCount    int64                   `json:"total_count"`    // [Required] <p>The total count of affiliates that managed by this seller.</p>
 	AffiliateList []ResponseDataAffiliate `json:"affiliate_list"` // [Required] <p>Affiliate list managed by seller.</p><p>Not all return fields will have values.</p>
+	HasMore       bool                    `json:"has_more"`       // [Required]
 }
 type GetOpenCampaignAddedProductRequest struct {
 	Cursor        *string `json:"cursor,omitempty" url:"cursor,omitempty"`                 // [Optional] <p>Specifies the starting entry of data to return in the current call. Default is "" or not passed. If data is more than one page, the cursor can be some entry to start next call.</p>
@@ -558,6 +561,7 @@ type GetTargetedCampaignSettingsResponseData struct {
 	PendingTerminatedTime int64                                         `json:"pending_terminated_time"` // [Required] <p>Pending Terminated Time.</p>
 	AffiliateList         []Affiliate                                   `json:"affiliate_list"`          // [Required] <p>The&nbsp;list of affiliates associated with the current campaign.</p>
 	ItemList              []GetTargetedCampaignSettingsResponseDataItem `json:"item_list"`               // [Required] <p>The&nbsp;list of items associated with the current campaign.</p>
+	CampaignStatus        CampaignStatus                                `json:"campaign_status"`         // [Required]
 }
 type GetTargetedCampaignSettingsResponseDataItem struct {
 	ItemId                      int64                  `json:"item_id"`                         // [Required] <p>Item ID.</p>
@@ -611,11 +615,11 @@ type Items struct {
 	L2CategoryId                       int64  `json:"l2_category_id"`                          // [Required] <p>Level-2 global category id classification of the item.</p>
 	L3CategoryId                       int64  `json:"l3_category_id"`                          // [Required] <p>Level-3 global category id classification of the item.</p>
 	PromotionId                        string `json:"promotion_id"`                            // [Required] <p>Identifier of the promotion campaign linked to the order.</p>
-	Price                              int64  `json:"price"`                                   // [Required] <p>Item price in cents (or smallest currency unit).</p>
+	Price                              string `json:"price"`                                   // [Required] <p>Item price in cents (or smallest currency unit).</p>
 	Qty                                int64  `json:"qty"`                                     // [Required] <p>Quantity of the item purchased.</p>
 	SellerCampaignType                 string `json:"seller_campaign_type"`                    // [Required] <p>Type of seller campaign:<br />1. Seller Open Campaign – Open to all affiliates.<br />2. Seller Target Campaign – Restricted to designated affiliates.</p>
 	AttrCampaignId                     int64  `json:"attr_campaign_id"`                        // [Required] <p>ID referencing the campaign rule applied.</p>
-	PurchaseValue                      int64  `json:"purchase_value"`                          // [Required] <p>Total purchase value of the order in cents (or smallest currency unit).</p>
+	PurchaseValue                      string `json:"purchase_value"`                          // [Required] <p>Total purchase value of the order in cents (or smallest currency unit).</p>
 	RefundAmount                       string `json:"refund_amount"`                           // [Required] <p>Amount refunded for the item.</p>
 	ItemBrandCommission                string `json:"item_brand_commission"`                   // [Required] <p>Commission (amount) for the item, paid by the seller.</p>
 	ItemBrandCommissionRateToAffiliate string `json:"item_brand_commission_rate_to_affiliate"` // [Required] <p>Commission rate allocated to the affiliate for the item.</p>
@@ -658,6 +662,12 @@ type OpenCampaignKeyMetircs struct {
 	Sales         string `json:"sales"`          // [Required] <p>Total value of orders from Targeted Campaigns.</p>
 	EstCommission string `json:"est_commission"` // [Required] <p>Total estimated commission for orders placed from Targeted Campaigns.</p>
 }
+type OpenCampaignKeyMetrics struct {
+	Affiliates    interface{} `json:"affiliates"`     // [Required]
+	EstCommission string      `json:"est_commission"` // [Required]
+	ItemsSold     interface{} `json:"items_sold"`     // [Required]
+	Sales         string      `json:"sales"`          // [Required]
+}
 type PopularSocialMedia struct {
 	Platform      string `json:"platform"`       // [Required] <p>The platform of this social media account.&nbsp;</p>
 	FollowerCount int64  `json:"follower_count"` // [Required] <p>The follower count of this account.</p>
@@ -672,8 +682,8 @@ type QueryAffiliateListResponse struct {
 	Response     QueryAffiliateListResponseData `json:"response"` // Response data
 }
 type QueryAffiliateListResponseData struct {
-	TotalCount    int64                                    `json:"total_count"`    // [Required] <p>The total count of affiliates by this query.</p><p>Max is 200.</p>
-	AffiliateList *QueryAffiliateListResponseDataAffiliate `json:"affiliate_list"` // [Required] <p>Affiliate list by this query.</p><p>Not all return fields will have values.</p>
+	TotalCount    int64                                     `json:"total_count"`    // [Required] <p>The total count of affiliates by this query.</p><p>Max is 200.</p>
+	AffiliateList []QueryAffiliateListResponseDataAffiliate `json:"affiliate_list"` // [Required] <p>Affiliate list by this query.</p><p>Not all return fields will have values.</p>
 }
 type QueryAffiliateListResponseDataAffiliate struct {
 	AffiliateId        int64                `json:"affiliate_id"`         // [Required] <p>The unique key for the current affiliate.</p>
